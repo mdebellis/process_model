@@ -1,0 +1,31 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?check .
+  ?check pp:correspondsToStep ?checkStep ; prov:endedAtTime ?checked .
+  ?checkStep a pm:Availability_Check_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?reportVariable .
+  ?report a pm:Availability_Report ; pp:correspondsToVariable ?reportVariable ;
+      prov:wasGeneratedBy ?check ; prov:generatedAtTime ?reportTime ;
+      pm:has_subject_order ?order ; pm:has_item_specification ?specification ;
+      pm:has_quantity ?quantity ; pm:has_outcome ?outcome .
+  FILTER (xsd:dateTime(STR(?reportTime)) <= xsd:dateTime(STR(?checked)) && xsd:dateTime(STR(?checked)) <= xsd:dateTime(STR(?cutoff)))
+  FILTER (?outcome = pm:Available)
+}

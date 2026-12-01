@@ -1,0 +1,1613 @@
+# Order and tender demonstrations; additive Turtle for process_model_with_examples.rdf.
+# All new entities use https://in2use.com/process_model/ .
+# Import into the same default graph as the baseline; do not append Turtle bytes to RDF/XML.
+# See README.md for scope, snapshot dates, queries, assumptions, and validation.
+
+# Additive shared snapshot vocabulary. No ontology import or base ontology declaration.
+# A Workflow_Snapshot identifies an execution, its plan, and an event-time cutoff.
+# It does not claim when the database learned a fact and is not a live status monitor.
+# Complete_Activity_Log asserts that start/end records for that execution are complete
+# through the cutoff. It does not make the entire knowledge graph closed-world.
+# Complete_For_Declared_Tests asserts complete, unambiguous evidence for the tests
+# referenced by this snapshot's assessments, through that cutoff, in this demo fixture.
+# Without that scoped contract, a false evidence query does not establish Unsatisfied.
+# Stored assessments are fixed demo results; changes to data require reevaluation.
+# No OWL axiom executes SPARQL strings or automatically updates assessments.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Complete_Activity_Log a owl:NamedIndividual,
+        pm:Evidence_Coverage ;
+    rdfs:label "Complete Activity Log"@en ;
+    skos:prefLabel "Complete Activity Log"@en .
+
+pm:Complete_For_Declared_Tests a owl:NamedIndividual,
+        pm:Evidence_Coverage ;
+    rdfs:label "Complete For Declared Tests"@en ;
+    skos:prefLabel "Complete For Declared Tests"@en .
+
+pm:has_activity_log_coverage a owl:ObjectProperty ;
+    rdfs:label "has activity log coverage"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range pm:Evidence_Coverage ;
+    owl:inverseOf pm:is_activity_log_coverage_of ;
+    skos:prefLabel "has activity log coverage"@en .
+
+pm:has_snapshot_assessment a owl:ObjectProperty ;
+    rdfs:label "has snapshot assessment"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range pm:State_Evaluation ;
+    owl:inverseOf pm:is_snapshot_assessment_of ;
+    skos:prefLabel "has snapshot assessment"@en .
+
+pm:has_snapshot_execution a owl:ObjectProperty ;
+    rdfs:label "has snapshot execution"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range prov:Activity ;
+    owl:inverseOf pm:is_snapshot_execution_of ;
+    skos:prefLabel "has snapshot execution"@en .
+
+pm:has_snapshot_plan a owl:ObjectProperty ;
+    rdfs:label "has snapshot plan"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range pp:Plan ;
+    owl:inverseOf pm:is_snapshot_plan_of ;
+    skos:prefLabel "has snapshot plan"@en .
+
+pm:has_snapshot_time a owl:DatatypeProperty ;
+    rdfs:label "has snapshot time"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range xsd:dateTime ;
+    skos:prefLabel "has snapshot time"@en .
+
+pm:has_state_evidence_coverage a owl:ObjectProperty ;
+    rdfs:label "has state evidence coverage"@en ;
+    rdfs:domain pm:Workflow_Snapshot ;
+    rdfs:range pm:Evidence_Coverage ;
+    owl:inverseOf pm:is_state_evidence_coverage_of ;
+    skos:prefLabel "has state evidence coverage"@en .
+
+pm:is_activity_log_coverage_of a owl:ObjectProperty ;
+    rdfs:label "is activity log coverage of"@en ;
+    rdfs:domain pm:Evidence_Coverage ;
+    rdfs:range pm:Workflow_Snapshot ;
+    skos:prefLabel "is activity log coverage of"@en .
+
+pm:is_snapshot_assessment_of a owl:ObjectProperty ;
+    rdfs:label "is snapshot assessment of"@en ;
+    rdfs:domain pm:State_Evaluation ;
+    rdfs:range pm:Workflow_Snapshot ;
+    skos:prefLabel "is snapshot assessment of"@en .
+
+pm:is_snapshot_execution_of a owl:ObjectProperty ;
+    rdfs:label "is snapshot execution of"@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range pm:Workflow_Snapshot ;
+    skos:prefLabel "is snapshot execution of"@en .
+
+pm:is_snapshot_plan_of a owl:ObjectProperty ;
+    rdfs:label "is snapshot plan of"@en ;
+    rdfs:domain pp:Plan ;
+    rdfs:range pm:Workflow_Snapshot ;
+    skos:prefLabel "is snapshot plan of"@en .
+
+pm:is_state_evidence_coverage_of a owl:ObjectProperty ;
+    rdfs:label "is state evidence coverage of"@en ;
+    rdfs:domain pm:Evidence_Coverage ;
+    rdfs:range pm:Workflow_Snapshot ;
+    skos:prefLabel "is state evidence coverage of"@en .
+
+pm:Evidence_Coverage a owl:Class ;
+    rdfs:label "Evidence Coverage"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "Evidence Coverage"@en .
+
+pm:Workflow_Snapshot a owl:Class ;
+    rdfs:label "Workflow Snapshot"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:prefLabel "Workflow Snapshot"@en .
+
+
+
+# Additive demonstration vocabulary and data. Load after the authoritative baseline and shared status schema.
+# All work, organizations, times, artifacts, and assessments in this example are synthetic.
+# The fixed snapshot is complete for the declared activity log and state tests through 2027-03-05T10:00:00Z.
+# No withdrawals, consumption, competing allocation, revocation, or conflicting evidence occur in this fixture.
+# Unavailable is a recorded scoped inventory-check outcome, not a conclusion from missing triples.
+# Unsatisfied assessments use this fixture's explicit completeness contract; production gaps require Unknown.
+# Article availability means receipt at the seller for this order, item, and exact quantity; it does not certify quality.
+# A sent procurement request does not establish receipt of the article or successful procurement.
+# Financial completion here means a scoped financial record after dispatch, not payment settlement or accounting compliance.
+# No shipping/finance execution, material receipt, physical article, dispatch record, or financial record is instantiated.
+# Existing property domains, ranges, disjointness, functionality, and rules remain unchanged.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sulo: <https://w3id.org/sulo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Availability_Check_Step a owl:Class ;
+    rdfs:label "Availability Check Step"@en ;
+    rdfs:subClassOf pm:Task_Step ;
+    skos:prefLabel "Availability Check Step"@en .
+
+pm:Availability_Report a owl:Class ;
+    rdfs:label "Availability Report"@en ;
+    rdfs:subClassOf pm:Decision_Result ;
+    skos:prefLabel "Availability Report"@en .
+
+pm:Available a owl:NamedIndividual,
+        pm:Decision_Outcome ;
+    rdfs:label "Available"@en ;
+    skos:prefLabel "Available"@en .
+
+pm:Financial_Record a owl:Class ;
+    rdfs:label "Financial Record"@en ;
+    rdfs:subClassOf pp:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Financial Record"@en .
+
+pm:Message_Event_Kind a owl:NamedIndividual,
+        pm:Event_Kind ;
+    rdfs:label "Message Event Kind"@en ;
+    skos:prefLabel "Message Event Kind"@en .
+
+pm:None_Event_Kind a owl:NamedIndividual,
+        pm:Event_Kind ;
+    rdfs:label "None Event Kind"@en ;
+    skos:prefLabel "None Event Kind"@en .
+
+pm:Order_Financial_Management_Step a owl:Class ;
+    rdfs:label "Order Financial Management Step"@en ;
+    rdfs:subClassOf pm:Task_Step ;
+    skos:prefLabel "Order Financial Management Step"@en .
+
+pm:Procurement_Step a owl:Class ;
+    rdfs:label "Procurement Step"@en ;
+    rdfs:subClassOf pm:Task_Step ;
+    skos:prefLabel "Procurement Step"@en .
+
+pm:Shipping_Step a owl:Class ;
+    rdfs:label "Shipping Step"@en ;
+    rdfs:subClassOf pm:Task_Step ;
+    skos:prefLabel "Shipping Step"@en .
+
+pm:Unavailable a owl:NamedIndividual,
+        pm:Decision_Outcome ;
+    rdfs:label "Unavailable"@en ;
+    skos:prefLabel "Unavailable"@en .
+
+pm:Unconditional_Transition a owl:Class ;
+    rdfs:label "Unconditional Transition"@en ;
+    rdfs:subClassOf pm:Step_Transition ;
+    skos:prefLabel "Unconditional Transition"@en .
+
+pm:has_dispatch_recipient a owl:ObjectProperty ;
+    rdfs:label "has dispatch recipient"@en ;
+    rdfs:domain pm:Dispatch_Record ;
+    rdfs:range prov:Agent ;
+    owl:inverseOf pm:is_dispatch_recipient_of ;
+    skos:prefLabel "has dispatch recipient"@en .
+
+pm:has_dispatched_resource a owl:ObjectProperty ;
+    rdfs:label "has dispatched resource"@en ;
+    rdfs:domain pm:Dispatch_Record ;
+    rdfs:range prov:Entity ;
+    owl:inverseOf pm:is_dispatched_resource_of ;
+    skos:prefLabel "has dispatched resource"@en .
+
+pm:has_event_execution a owl:ObjectProperty ;
+    rdfs:label "has event execution"@en ;
+    rdfs:domain pm:Event_Occurrence ;
+    rdfs:range prov:Activity ;
+    owl:inverseOf pm:is_event_execution_of ;
+    skos:prefLabel "has event execution"@en .
+
+pm:has_event_kind a owl:ObjectProperty ;
+    rdfs:label "has event kind"@en ;
+    rdfs:domain pm:Event_Step ;
+    rdfs:range pm:Event_Kind ;
+    owl:inverseOf pm:is_event_kind_of ;
+    skos:prefLabel "has event kind"@en .
+
+pm:has_event_message a owl:ObjectProperty ;
+    rdfs:label "has event message"@en ;
+    rdfs:domain pm:Event_Occurrence ;
+    rdfs:range pm:Message ;
+    owl:inverseOf pm:is_event_message_of ;
+    skos:prefLabel "has event message"@en .
+
+pm:has_event_step a owl:ObjectProperty ;
+    rdfs:label "has event step"@en ;
+    rdfs:domain pm:Event_Occurrence ;
+    rdfs:range pm:Event_Step ;
+    owl:inverseOf pm:is_event_step_of ;
+    skos:prefLabel "has event step"@en .
+
+pm:has_item_specification a owl:ObjectProperty ;
+    rdfs:label "has item specification"@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range pm:Item_Specification ;
+    owl:inverseOf pm:is_item_specification_of ;
+    skos:prefLabel "has item specification"@en .
+
+pm:has_order_customer a owl:ObjectProperty ;
+    rdfs:label "has order customer"@en ;
+    rdfs:domain pm:Order ;
+    rdfs:range prov:Agent ;
+    owl:inverseOf pm:is_order_customer_of ;
+    skos:prefLabel "has order customer"@en .
+
+pm:has_order_document a owl:ObjectProperty ;
+    rdfs:label "has order document"@en ;
+    rdfs:domain pp:Plan ;
+    rdfs:range pm:Order ;
+    owl:inverseOf pm:is_order_document_of ;
+    skos:prefLabel "has order document"@en .
+
+pm:has_order_line a owl:ObjectProperty ;
+    rdfs:label "has order line"@en ;
+    rdfs:domain pm:Order ;
+    rdfs:range pm:Order_Line ;
+    owl:inverseOf pm:is_order_line_of ;
+    skos:prefLabel "has order line"@en .
+
+pm:has_order_seller a owl:ObjectProperty ;
+    rdfs:label "has order seller"@en ;
+    rdfs:domain pm:Order ;
+    rdfs:range prov:Agent ;
+    owl:inverseOf pm:is_order_seller_of ;
+    skos:prefLabel "has order seller"@en .
+
+pm:has_quantity a owl:DatatypeProperty ;
+    rdfs:label "has quantity"@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "has quantity"@en .
+
+pm:has_subject_order a owl:ObjectProperty ;
+    rdfs:label "has subject order"@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range pm:Order ;
+    owl:inverseOf pm:is_subject_order_of ;
+    skos:prefLabel "has subject order"@en .
+
+pm:is_dispatch_recipient_of a owl:ObjectProperty ;
+    rdfs:label "is dispatch recipient of"@en ;
+    rdfs:domain prov:Agent ;
+    rdfs:range pm:Dispatch_Record ;
+    skos:prefLabel "is dispatch recipient of"@en .
+
+pm:is_dispatched_resource_of a owl:ObjectProperty ;
+    rdfs:label "is dispatched resource of"@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range pm:Dispatch_Record ;
+    skos:prefLabel "is dispatched resource of"@en .
+
+pm:is_event_execution_of a owl:ObjectProperty ;
+    rdfs:label "is event execution of"@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range pm:Event_Occurrence ;
+    skos:prefLabel "is event execution of"@en .
+
+pm:is_event_kind_of a owl:ObjectProperty ;
+    rdfs:label "is event kind of"@en ;
+    rdfs:domain pm:Event_Kind ;
+    rdfs:range pm:Event_Step ;
+    skos:prefLabel "is event kind of"@en .
+
+pm:is_event_message_of a owl:ObjectProperty ;
+    rdfs:label "is event message of"@en ;
+    rdfs:domain pm:Message ;
+    rdfs:range pm:Event_Occurrence ;
+    skos:prefLabel "is event message of"@en .
+
+pm:is_event_step_of a owl:ObjectProperty ;
+    rdfs:label "is event step of"@en ;
+    rdfs:domain pm:Event_Step ;
+    rdfs:range pm:Event_Occurrence ;
+    skos:prefLabel "is event step of"@en .
+
+pm:is_item_specification_of a owl:ObjectProperty ;
+    rdfs:label "is item specification of"@en ;
+    rdfs:domain pm:Item_Specification ;
+    rdfs:range prov:Entity ;
+    skos:prefLabel "is item specification of"@en .
+
+pm:is_order_customer_of a owl:ObjectProperty ;
+    rdfs:label "is order customer of"@en ;
+    rdfs:domain prov:Agent ;
+    rdfs:range pm:Order ;
+    skos:prefLabel "is order customer of"@en .
+
+pm:is_order_document_of a owl:ObjectProperty ;
+    rdfs:label "is order document of"@en ;
+    rdfs:domain pm:Order ;
+    rdfs:range pp:Plan ;
+    skos:prefLabel "is order document of"@en .
+
+pm:is_order_line_of a owl:ObjectProperty ;
+    rdfs:label "is order line of"@en ;
+    rdfs:domain pm:Order_Line ;
+    rdfs:range pm:Order ;
+    skos:prefLabel "is order line of"@en .
+
+pm:is_order_seller_of a owl:ObjectProperty ;
+    rdfs:label "is order seller of"@en ;
+    rdfs:domain prov:Agent ;
+    rdfs:range pm:Order ;
+    skos:prefLabel "is order seller of"@en .
+
+pm:is_subject_order_of a owl:ObjectProperty ;
+    rdfs:label "is subject order of"@en ;
+    rdfs:domain pm:Order ;
+    rdfs:range prov:Entity ;
+    skos:prefLabel "is subject order of"@en .
+
+pm:Item_Specification a owl:Class ;
+    rdfs:label "Item Specification"@en ;
+    rdfs:subClassOf pp:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Item Specification"@en .
+
+pm:Order_Line a owl:Class ;
+    rdfs:label "Order Line"@en ;
+    rdfs:subClassOf pp:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Order Line"@en .
+
+pm:Dispatch_Record a owl:Class ;
+    rdfs:label "Dispatch Record"@en ;
+    rdfs:subClassOf pp:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Dispatch Record"@en .
+
+pm:Event_Kind a owl:Class ;
+    rdfs:label "Event Kind"@en ;
+    rdfs:subClassOf prov:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Event Kind"@en .
+
+pm:Event_Occurrence a owl:Class ;
+    rdfs:label "Event Occurrence"@en ;
+    rdfs:subClassOf prov:InstantaneousEvent ;
+    skos:prefLabel "Event Occurrence"@en .
+
+pm:Order a owl:Class ;
+    rdfs:label "Order"@en ;
+    rdfs:subClassOf pp:Entity,
+        sulo:InformationObject ;
+    skos:prefLabel "Order"@en .
+
+
+
+# Additive demonstration vocabulary and data. Load after the authoritative baseline and shared status schema.
+# All work, organizations, times, artifacts, and assessments in this example are synthetic.
+# The fixed snapshot is complete for the declared activity log and state tests through 2027-03-05T10:00:00Z.
+# No withdrawals, consumption, competing allocation, revocation, or conflicting evidence occur in this fixture.
+# Unavailable is a recorded scoped inventory-check outcome, not a conclusion from missing triples.
+# Unsatisfied assessments use this fixture's explicit completeness contract; production gaps require Unknown.
+# Article availability means receipt at the seller for this order, item, and exact quantity; it does not certify quality.
+# A sent procurement request does not establish receipt of the article or successful procurement.
+# Financial completion here means a scoped financial record after dispatch, not payment settlement or accounting compliance.
+# No shipping/finance execution, material receipt, physical article, dispatch record, or financial record is instantiated.
+# Existing property domains, ranges, disjointness, functionality, and rules remain unchanged.
+
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sulo: <https://w3id.org/sulo/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Order_1001_Availability_Choice a pm:Exclusive_Choice ;
+    rdfs:label "Order 1001 Availability Choice"@en ;
+    skos:prefLabel "Order 1001 Availability Choice"@en ;
+    pm:has_alternative pm:Order_1001_Check_To_Procure,
+        pm:Order_1001_Check_To_Ship ;
+    pm:has_choice_source_step pm:Order_1001_Check_Availability .
+
+pm:Order_1001_Check_Availability_Assignment a pm:Planned_Assignment ;
+    rdfs:label "Order 1001 Check Availability Assignment"@en ;
+    skos:prefLabel "Order 1001 Check Availability Assignment"@en ;
+    pm:has_assigned_agent pm:Order_Seller ;
+    pm:has_assigned_role pm:Order_1001_Seller_Role ;
+    pm:has_assigned_step pm:Order_1001_Check_Availability .
+
+pm:Order_1001_Finances_To_End a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order 1001 Finances To End"@en ;
+    skos:prefLabel "Order 1001 Finances To End"@en ;
+    pm:has_source_step pm:Order_1001_Manage_Order_Finances ;
+    pm:has_target_step pm:Order_1001_Order_Ended .
+
+pm:Order_1001_Manage_Order_Finances_Assignment a pm:Planned_Assignment ;
+    rdfs:label "Order 1001 Manage Order Finances Assignment"@en ;
+    skos:prefLabel "Order 1001 Manage Order Finances Assignment"@en ;
+    pm:has_assigned_agent pm:Order_Seller ;
+    pm:has_assigned_role pm:Order_1001_Seller_Role ;
+    pm:has_assigned_step pm:Order_1001_Manage_Order_Finances .
+
+pm:Order_1001_Procure_Article_Assignment a pm:Planned_Assignment ;
+    rdfs:label "Order 1001 Procure Article Assignment"@en ;
+    skos:prefLabel "Order 1001 Procure Article Assignment"@en ;
+    pm:has_assigned_agent pm:Order_Seller ;
+    pm:has_assigned_role pm:Order_1001_Seller_Role ;
+    pm:has_assigned_step pm:Order_1001_Procure_Article .
+
+pm:Order_1001_Procure_To_Ship a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order 1001 Procure To Ship"@en ;
+    skos:prefLabel "Order 1001 Procure To Ship"@en ;
+    pm:has_source_step pm:Order_1001_Procure_Article ;
+    pm:has_target_step pm:Order_1001_Ship_Article .
+
+pm:Order_1001_Procurement_Message a pm:Message ;
+    rdfs:label "Order 1001 Procurement Message"@en ;
+    pp:correspondsToVariable pm:Order_1001_Procurement_Message_Var ;
+    skos:prefLabel "Order 1001 Procurement Message"@en ;
+    prov:generatedAtTime "2027-03-05T09:13:00+00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy pm:Order_1001_Procure_Article_Execution ;
+    pm:has_payload pm:Order_1001_Procurement_Request ;
+    pm:has_recipient pm:Order_Supplier ;
+    pm:has_sender pm:Order_Seller .
+
+pm:Order_1001_Receipt_Event a pm:Event_Occurrence ;
+    rdfs:label "Order 1001 Receipt Event"@en ;
+    skos:prefLabel "Order 1001 Receipt Event"@en ;
+    prov:atTime "2027-03-05T09:00:01+00:00"^^xsd:dateTime ;
+    pm:has_event_execution pm:Order_1001_Execution ;
+    pm:has_event_message pm:Order_1001_Message ;
+    pm:has_event_step pm:Order_1001_Order_Received .
+
+pm:Order_1001_Received_To_Check a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order 1001 Received To Check"@en ;
+    skos:prefLabel "Order 1001 Received To Check"@en ;
+    pm:has_source_step pm:Order_1001_Order_Received ;
+    pm:has_target_step pm:Order_1001_Check_Availability .
+
+pm:Order_1001_Ship_Article_Assignment a pm:Planned_Assignment ;
+    rdfs:label "Order 1001 Ship Article Assignment"@en ;
+    skos:prefLabel "Order 1001 Ship Article Assignment"@en ;
+    pm:has_assigned_agent pm:Order_Seller ;
+    pm:has_assigned_role pm:Order_1001_Seller_Role ;
+    pm:has_assigned_step pm:Order_1001_Ship_Article .
+
+pm:Order_1001_Ship_To_Finances a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order 1001 Ship To Finances"@en ;
+    skos:prefLabel "Order 1001 Ship To Finances"@en ;
+    pm:has_source_step pm:Order_1001_Ship_Article ;
+    pm:has_target_step pm:Order_1001_Manage_Order_Finances .
+
+pm:Order_Method_Availability_Choice a pm:Exclusive_Choice ;
+    rdfs:label "Order Method Availability Choice"@en ;
+    skos:prefLabel "Order Method Availability Choice"@en ;
+    pm:has_alternative pm:Order_Method_Check_To_Procure,
+        pm:Order_Method_Check_To_Ship ;
+    pm:has_choice_source_step pm:Order_Method_Check_Availability .
+
+pm:Order_Method_Finances_To_End a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order Method Finances To End"@en ;
+    skos:prefLabel "Order Method Finances To End"@en ;
+    pm:has_source_step pm:Order_Method_Manage_Order_Finances ;
+    pm:has_target_step pm:Order_Method_Order_Ended .
+
+pm:Order_Method_Procure_To_Ship a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order Method Procure To Ship"@en ;
+    skos:prefLabel "Order Method Procure To Ship"@en ;
+    pm:has_source_step pm:Order_Method_Procure_Article ;
+    pm:has_target_step pm:Order_Method_Ship_Article .
+
+pm:Order_Method_Received_To_Check a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order Method Received To Check"@en ;
+    skos:prefLabel "Order Method Received To Check"@en ;
+    pm:has_source_step pm:Order_Method_Order_Received ;
+    pm:has_target_step pm:Order_Method_Check_Availability .
+
+pm:Order_Method_Ship_To_Finances a pm:Step_Transition,
+        pm:Unconditional_Transition ;
+    rdfs:label "Order Method Ship To Finances"@en ;
+    skos:prefLabel "Order Method Ship To Finances"@en ;
+    pm:has_source_step pm:Order_Method_Ship_Article ;
+    pm:has_target_step pm:Order_Method_Manage_Order_Finances .
+
+pm:Order_1001_Article_Var a pp:Variable ;
+    rdfs:label "Order 1001 Article Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Article Var"@en .
+
+pm:Order_1001_Availability_Checked a pm:State_Description ;
+    rdfs:label "Order 1001 Availability Checked"@en ;
+    skos:prefLabel "Order 1001 Availability Checked"@en ;
+    pm:has_state_evaluation pm:Order_1001_Availability_Checked_Evaluation ;
+    pm:has_state_test pm:Order_1001_Availability_Checked_Test .
+
+pm:Order_1001_Check_Availability_Execution_Association a prov:Association ;
+    rdfs:label "Order 1001 Check Availability Execution Association"@en ;
+    skos:prefLabel "Order 1001 Check Availability Execution Association"@en ;
+    prov:agent pm:Order_Seller ;
+    prov:hadPlan pm:Order_1001_Plan ;
+    prov:hadRole pm:Order_1001_Seller_Role .
+
+pm:Order_1001_Check_Availability_Execution_Interval a time:ProperInterval ;
+    rdfs:label "Order 1001 Check Availability Execution Interval"@en ;
+    skos:prefLabel "Order 1001 Check Availability Execution Interval"@en ;
+    time:hasBeginning pm:Order_1001_Check_Availability_Execution_Interval_Start ;
+    time:hasEnd pm:Order_1001_Check_Availability_Execution_Interval_End .
+
+pm:Order_1001_Check_Availability_Execution_Interval_End a time:Instant ;
+    rdfs:label "Order 1001 Check Availability Execution Interval End"@en ;
+    skos:prefLabel "Order 1001 Check Availability Execution Interval End"@en ;
+    time:inXSDDateTimeStamp "2027-03-05T09:10:00+00:00"^^xsd:dateTimeStamp .
+
+pm:Order_1001_Check_Availability_Execution_Interval_Start a time:Instant ;
+    rdfs:label "Order 1001 Check Availability Execution Interval Start"@en ;
+    skos:prefLabel "Order 1001 Check Availability Execution Interval Start"@en ;
+    time:inXSDDateTimeStamp "2027-03-05T09:05:00+00:00"^^xsd:dateTimeStamp .
+
+pm:Order_1001_Check_To_Procure a pm:Conditional_Transition,
+        pm:Step_Transition ;
+    rdfs:label "Order 1001 Check To Procure"@en ;
+    skos:prefLabel "Order 1001 Check To Procure"@en ;
+    pm:has_condition pm:Order_1001_Stock_Unavailable ;
+    pm:has_source_step pm:Order_1001_Check_Availability ;
+    pm:has_target_step pm:Order_1001_Procure_Article .
+
+pm:Order_1001_Check_To_Ship a pm:Conditional_Transition,
+        pm:Step_Transition ;
+    rdfs:label "Order 1001 Check To Ship"@en ;
+    skos:prefLabel "Order 1001 Check To Ship"@en ;
+    pm:has_condition pm:Order_1001_Stock_Available ;
+    pm:has_source_step pm:Order_1001_Check_Availability ;
+    pm:has_target_step pm:Order_1001_Ship_Article .
+
+pm:Order_1001_Customer_Role a pm:Collaboration_Role ;
+    rdfs:label "Order 1001 Customer Role"@en ;
+    skos:prefLabel "Order 1001 Customer Role"@en .
+
+pm:Order_1001_Execution_Association a prov:Association ;
+    rdfs:label "Order 1001 Execution Association"@en ;
+    skos:prefLabel "Order 1001 Execution Association"@en ;
+    prov:agent pm:Order_Seller ;
+    prov:hadPlan pm:Order_1001_Plan ;
+    prov:hadRole pm:Order_1001_Seller_Role .
+
+pm:Order_1001_Financial_Record_Var a pp:Variable ;
+    rdfs:label "Order 1001 Financial Record Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Financial Record Var"@en .
+
+pm:Order_1001_Line_1 a pm:Order_Line ;
+    rdfs:label "Order 1001 Line 1"@en ;
+    skos:prefLabel "Order 1001 Line 1"@en ;
+    pm:has_item_specification pm:Frame_Kit ;
+    pm:has_quantity 5 .
+
+pm:Order_1001_Order_Received_State a pm:State_Description ;
+    rdfs:label "Order 1001 Order Received State"@en ;
+    skos:prefLabel "Order 1001 Order Received State"@en ;
+    pm:has_state_evaluation pm:Order_1001_Order_Received_State_Evaluation ;
+    pm:has_state_test pm:Order_1001_Order_Received_State_Test .
+
+pm:Order_1001_Procure_Article_Execution_Association a prov:Association ;
+    rdfs:label "Order 1001 Procure Article Execution Association"@en ;
+    skos:prefLabel "Order 1001 Procure Article Execution Association"@en ;
+    prov:agent pm:Order_Seller ;
+    prov:hadPlan pm:Order_1001_Plan ;
+    prov:hadRole pm:Order_1001_Seller_Role .
+
+pm:Order_1001_Procure_Article_Execution_Interval a time:ProperInterval ;
+    rdfs:label "Order 1001 Procure Article Execution Interval"@en ;
+    skos:prefLabel "Order 1001 Procure Article Execution Interval"@en ;
+    time:hasBeginning pm:Order_1001_Procure_Article_Execution_Interval_Start .
+
+pm:Order_1001_Procure_Article_Execution_Interval_Start a time:Instant ;
+    rdfs:label "Order 1001 Procure Article Execution Interval Start"@en ;
+    skos:prefLabel "Order 1001 Procure Article Execution Interval Start"@en ;
+    time:inXSDDateTimeStamp "2027-03-05T09:12:00+00:00"^^xsd:dateTimeStamp .
+
+pm:Order_1001_Procurement_Request a pp:Entity,
+        sulo:InformationObject ;
+    rdfs:label "Order 1001 Procurement Request"@en ;
+    pp:correspondsToVariable pm:Order_1001_Procurement_Request_Var ;
+    skos:prefLabel "Order 1001 Procurement Request"@en ;
+    prov:generatedAtTime "2027-03-05T09:13:00+00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy pm:Order_1001_Procure_Article_Execution ;
+    pm:has_item_specification pm:Frame_Kit ;
+    pm:has_quantity 5 ;
+    pm:has_subject_order pm:Order_1001 .
+
+pm:Order_1001_Receipt_Var a pp:Variable ;
+    rdfs:label "Order 1001 Receipt Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Receipt Var"@en .
+
+pm:Order_1001_Stock_Available a pm:Decision_Condition ;
+    rdfs:label "Order 1001 Stock Available"@en ;
+    skos:prefLabel "Order 1001 Stock Available"@en ;
+    pm:has_condition_variable pm:Order_1001_Availability_Report_Var ;
+    pm:has_expected_outcome pm:Available ;
+    pm:has_state_evaluation pm:Order_1001_Stock_Available_Evaluation ;
+    pm:has_state_test pm:Order_1001_Stock_Available_Test .
+
+pm:Order_1001_Supplier_Role a pm:Collaboration_Role ;
+    rdfs:label "Order 1001 Supplier Role"@en ;
+    skos:prefLabel "Order 1001 Supplier Role"@en .
+
+pm:Order_Method_Check_To_Procure a pm:Conditional_Transition,
+        pm:Step_Transition ;
+    rdfs:label "Order Method Check To Procure"@en ;
+    skos:prefLabel "Order Method Check To Procure"@en ;
+    pm:has_condition pm:Order_Method_Stock_Unavailable ;
+    pm:has_source_step pm:Order_Method_Check_Availability ;
+    pm:has_target_step pm:Order_Method_Procure_Article .
+
+pm:Order_Method_Check_To_Ship a pm:Conditional_Transition,
+        pm:Step_Transition ;
+    rdfs:label "Order Method Check To Ship"@en ;
+    skos:prefLabel "Order Method Check To Ship"@en ;
+    pm:has_condition pm:Order_Method_Stock_Available ;
+    pm:has_source_step pm:Order_Method_Check_Availability ;
+    pm:has_target_step pm:Order_Method_Ship_Article .
+
+pm:Order_Method_Stock_Available a pm:Decision_Condition ;
+    rdfs:label "Order Method Stock Available"@en ;
+    skos:prefLabel "Order Method Stock Available"@en ;
+    pm:has_expected_outcome pm:Available .
+
+pm:Order_Method_Stock_Unavailable a pm:Decision_Condition ;
+    rdfs:label "Order Method Stock Unavailable"@en ;
+    skos:prefLabel "Order Method Stock Unavailable"@en ;
+    pm:has_expected_outcome pm:Unavailable .
+
+pm:Order_Supplier a prov:Agent,
+        prov:Organization ;
+    rdfs:label "Order Supplier"@en ;
+    skos:prefLabel "Order Supplier"@en .
+
+pm:Order_1001_Article_Available_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Article Available Evaluation"@en ;
+    skos:prefLabel "Order 1001 Article Available Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Article_Available_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Article_Available_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Article Available Test"@en ;
+    skos:prefLabel "Order 1001 Article Available Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  VALUES ?articleVariable { pm:Order_1001_Article_Var }
+  ?shipStep a pm:Shipping_Step ; pp:isStepOfPlan ?plan ; pp:hasInputVar ?articleVariable .
+  ?articleVariable pp:isVariableOfPlan ?plan .
+  ?article pp:correspondsToVariable ?articleVariable ;
+      pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?receipt a pm:Resource_Receipt ; pm:has_subject_order ?order ;
+      pm:has_received_resource ?article ; pm:has_receiving_agent ?seller ;
+      prov:generatedAtTime ?receiptTime .
+  FILTER (xsd:dateTime(STR(?receiptTime)) <= xsd:dateTime(STR(?cutoff)))
+}
+"""^^xsd:string .
+
+pm:Order_1001_Availability_Checked_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Availability Checked Evaluation"@en ;
+    skos:prefLabel "Order 1001 Availability Checked Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Availability_Checked_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Satisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Availability_Checked_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Availability Checked Test"@en ;
+    skos:prefLabel "Order 1001 Availability Checked Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?check .
+  ?check pp:correspondsToStep ?checkStep ; prov:endedAtTime ?checked .
+  ?checkStep a pm:Availability_Check_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?reportVariable .
+  ?report a pm:Availability_Report ; pp:correspondsToVariable ?reportVariable ;
+      prov:wasGeneratedBy ?check ; prov:generatedAtTime ?reportTime ;
+      pm:has_subject_order ?order ; pm:has_item_specification ?specification ;
+      pm:has_quantity ?quantity ; pm:has_outcome ?outcome .
+  FILTER (xsd:dateTime(STR(?reportTime)) <= xsd:dateTime(STR(?checked)) && xsd:dateTime(STR(?checked)) <= xsd:dateTime(STR(?cutoff)))
+  VALUES ?outcome { pm:Available pm:Unavailable }
+}
+"""^^xsd:string .
+
+pm:Order_1001_Check_Availability_Execution a pp:Activity,
+        prov:Activity,
+        pm:Step_Execution ;
+    rdfs:label "Order 1001 Check Availability Execution"@en ;
+    pp:correspondsToStep pm:Order_1001_Check_Availability ;
+    skos:prefLabel "Order 1001 Check Availability Execution"@en ;
+    time:hasTime pm:Order_1001_Check_Availability_Execution_Interval ;
+    prov:endedAtTime "2027-03-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Order_1001_Check_Availability_Execution_Association ;
+    prov:startedAtTime "2027-03-05T09:05:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Order_1001 .
+
+pm:Order_1001_Dispatch_Record_Var a pp:Variable ;
+    rdfs:label "Order 1001 Dispatch Record Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Dispatch Record Var"@en .
+
+pm:Order_1001_Order_Dispatched_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Order Dispatched Evaluation"@en ;
+    skos:prefLabel "Order 1001 Order Dispatched Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Order_Dispatched_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Order_Dispatched_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Order Dispatched Test"@en ;
+    skos:prefLabel "Order 1001 Order Dispatched Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?shipping .
+  ?shipping pp:correspondsToStep ?shippingStep ; prov:endedAtTime ?shipped .
+  ?shippingStep a pm:Shipping_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?dispatchVariable .
+  ?dispatch a pm:Dispatch_Record ; pp:correspondsToVariable ?dispatchVariable ;
+      pm:has_subject_order ?order ; pm:has_dispatched_resource ?dispatchedArticle ;
+      pm:has_dispatch_recipient ?customer ;
+      prov:wasGeneratedBy ?shipping ; prov:generatedAtTime ?dispatchTime .
+  ?dispatchedArticle pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  FILTER (xsd:dateTime(STR(?dispatchTime)) <= xsd:dateTime(STR(?shipped)) && xsd:dateTime(STR(?shipped)) <= xsd:dateTime(STR(?cutoff)))
+}
+"""^^xsd:string .
+
+pm:Order_1001_Order_Ended a pp:Step,
+        pm:Collaboration_Step,
+        pm:End_Event_Step ;
+    rdfs:label "Order 1001 Order Ended"@en ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Order Ended"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Order_Ended ;
+    pm:has_event_kind pm:None_Event_Kind ;
+    pm:has_event_role pm:Order_1001_Seller_Role .
+
+pm:Order_1001_Order_Finances_Recorded_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Order Finances Recorded Evaluation"@en ;
+    skos:prefLabel "Order 1001 Order Finances Recorded Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Order_Finances_Recorded_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Order_Finances_Recorded_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Order Finances Recorded Test"@en ;
+    skos:prefLabel "Order 1001 Order Finances Recorded Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?shipping .
+  ?shipping pp:correspondsToStep ?shippingStep ; prov:endedAtTime ?shipped .
+  ?shippingStep a pm:Shipping_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?dispatchVariable .
+  ?dispatch a pm:Dispatch_Record ; pp:correspondsToVariable ?dispatchVariable ;
+      pm:has_subject_order ?order ; pm:has_dispatched_resource ?dispatchedArticle ;
+      pm:has_dispatch_recipient ?customer ;
+      prov:wasGeneratedBy ?shipping ; prov:generatedAtTime ?dispatchTime .
+  ?dispatchedArticle pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  FILTER (xsd:dateTime(STR(?dispatchTime)) <= xsd:dateTime(STR(?shipped)) && xsd:dateTime(STR(?shipped)) <= xsd:dateTime(STR(?cutoff)))
+  ?run sulo:hasPart ?financialWork .
+  ?financialWork pp:correspondsToStep ?financialStep ; prov:endedAtTime ?financialEnd ;
+      prov:used ?dispatch .
+  ?financialStep a pm:Order_Financial_Management_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?financialVariable .
+  ?financialRecord a pm:Financial_Record ; pp:correspondsToVariable ?financialVariable ;
+      pm:has_subject_order ?order ; prov:wasGeneratedBy ?financialWork ;
+      prov:generatedAtTime ?financialTime .
+  FILTER (xsd:dateTime(STR(?financialTime)) <= xsd:dateTime(STR(?financialEnd)) && xsd:dateTime(STR(?financialEnd)) <= xsd:dateTime(STR(?cutoff)))
+}
+"""^^xsd:string .
+
+pm:Order_1001_Order_Message_Var a pp:Variable,
+        pm:Message_Variable ;
+    rdfs:label "Order 1001 Order Message Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Order Message Var"@en ;
+    pm:has_message_payload_variable pm:Order_1001_Order_Document_Var ;
+    pm:has_planned_receiver_role pm:Order_1001_Seller_Role ;
+    pm:has_planned_sender_role pm:Order_1001_Customer_Role .
+
+pm:Order_1001_Order_Received_State_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Order Received State Evaluation"@en ;
+    skos:prefLabel "Order 1001 Order Received State Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Order_Received_State_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Satisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Message,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Order_Received_State_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Order Received State Test"@en ;
+    skos:prefLabel "Order 1001 Order Received State Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?event a pm:Event_Occurrence ; pm:has_event_execution ?run ;
+      pm:has_event_step ?eventStep ; pm:has_event_message ?message ; prov:atTime ?received .
+  ?eventStep a pm:Start_Event_Step ; pp:isStepOfPlan ?plan .
+  ?message a pm:Message ; pm:has_payload ?order ; pm:has_recipient ?seller ;
+      prov:generatedAtTime ?sent .
+  FILTER (xsd:dateTime(STR(?sent)) <= xsd:dateTime(STR(?received)) && xsd:dateTime(STR(?received)) <= xsd:dateTime(STR(?cutoff)))
+}
+"""^^xsd:string .
+
+pm:Order_1001_Procurement_Message_Var a pp:Variable,
+        pm:Message_Variable ;
+    rdfs:label "Order 1001 Procurement Message Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Procurement Message Var"@en ;
+    pm:has_message_payload_variable pm:Order_1001_Procurement_Request_Var ;
+    pm:has_planned_receiver_role pm:Order_1001_Supplier_Role ;
+    pm:has_planned_sender_role pm:Order_1001_Seller_Role .
+
+pm:Order_1001_Stock_Available_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Stock Available Evaluation"@en ;
+    skos:prefLabel "Order 1001 Stock Available Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Stock_Available_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Stock_Available_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Stock Available Test"@en ;
+    skos:prefLabel "Order 1001 Stock Available Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?check .
+  ?check pp:correspondsToStep ?checkStep ; prov:endedAtTime ?checked .
+  ?checkStep a pm:Availability_Check_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?reportVariable .
+  ?report a pm:Availability_Report ; pp:correspondsToVariable ?reportVariable ;
+      prov:wasGeneratedBy ?check ; prov:generatedAtTime ?reportTime ;
+      pm:has_subject_order ?order ; pm:has_item_specification ?specification ;
+      pm:has_quantity ?quantity ; pm:has_outcome ?outcome .
+  FILTER (xsd:dateTime(STR(?reportTime)) <= xsd:dateTime(STR(?checked)) && xsd:dateTime(STR(?checked)) <= xsd:dateTime(STR(?cutoff)))
+  FILTER (?outcome = pm:Available)
+}
+"""^^xsd:string .
+
+pm:Order_1001_Stock_Unavailable a pm:Decision_Condition ;
+    rdfs:label "Order 1001 Stock Unavailable"@en ;
+    skos:prefLabel "Order 1001 Stock Unavailable"@en ;
+    pm:has_condition_variable pm:Order_1001_Availability_Report_Var ;
+    pm:has_expected_outcome pm:Unavailable ;
+    pm:has_state_evaluation pm:Order_1001_Stock_Unavailable_Evaluation ;
+    pm:has_state_test pm:Order_1001_Stock_Unavailable_Test .
+
+pm:Order_1001_Stock_Unavailable_Evaluation a pm:State_Evaluation ;
+    rdfs:label "Order 1001 Stock Unavailable Evaluation"@en ;
+    skos:prefLabel "Order 1001 Stock Unavailable Evaluation"@en ;
+    pm:has_applied_state_test pm:Order_1001_Stock_Unavailable_Test ;
+    pm:has_evaluated_entity pm:Order_1001 ;
+    pm:has_evaluated_execution pm:Order_1001_Execution ;
+    pm:has_evaluation_result pm:Satisfied ;
+    pm:has_evaluation_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_evidence pm:Order_1001,
+        pm:Order_1001_Availability_Report,
+        pm:Order_1001_Snapshot .
+
+pm:Order_1001_Stock_Unavailable_Test a pm:State_Test ;
+    rdfs:label "Order 1001 Stock Unavailable Test"@en ;
+    skos:prefLabel "Order 1001 Stock Unavailable Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?check .
+  ?check pp:correspondsToStep ?checkStep ; prov:endedAtTime ?checked .
+  ?checkStep a pm:Availability_Check_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?reportVariable .
+  ?report a pm:Availability_Report ; pp:correspondsToVariable ?reportVariable ;
+      prov:wasGeneratedBy ?check ; prov:generatedAtTime ?reportTime ;
+      pm:has_subject_order ?order ; pm:has_item_specification ?specification ;
+      pm:has_quantity ?quantity ; pm:has_outcome ?outcome .
+  FILTER (xsd:dateTime(STR(?reportTime)) <= xsd:dateTime(STR(?checked)) && xsd:dateTime(STR(?checked)) <= xsd:dateTime(STR(?cutoff)))
+  FILTER (?outcome = pm:Unavailable)
+}
+"""^^xsd:string .
+
+pm:Frame_Kit a pm:Item_Specification ;
+    rdfs:label "Frame Kit"@en ;
+    skos:prefLabel "Frame Kit"@en .
+
+pm:Order_1001_Article_Available a pm:Goal ;
+    rdfs:label "Order 1001 Article Available"@en ;
+    skos:prefLabel "Order 1001 Article Available"@en ;
+    pm:has_responsible_agent pm:Order_Seller ;
+    pm:has_state_evaluation pm:Order_1001_Article_Available_Evaluation ;
+    pm:has_state_test pm:Order_1001_Article_Available_Test .
+
+pm:Order_1001_Message a pm:Message ;
+    rdfs:label "Order 1001 Message"@en ;
+    pp:correspondsToVariable pm:Order_1001_Order_Message_Var ;
+    skos:prefLabel "Order 1001 Message"@en ;
+    prov:generatedAtTime "2027-03-05T09:00:00+00:00"^^xsd:dateTime ;
+    pm:has_payload pm:Order_1001 ;
+    pm:has_recipient pm:Order_Seller ;
+    pm:has_sender pm:Order_Customer .
+
+pm:Order_1001_Order_Dispatched a pm:Goal ;
+    rdfs:label "Order 1001 Order Dispatched"@en ;
+    skos:prefLabel "Order 1001 Order Dispatched"@en ;
+    pm:has_responsible_agent pm:Order_Seller ;
+    pm:has_state_evaluation pm:Order_1001_Order_Dispatched_Evaluation ;
+    pm:has_state_test pm:Order_1001_Order_Dispatched_Test .
+
+pm:Order_1001_Order_Finances_Recorded a pm:Goal ;
+    rdfs:label "Order 1001 Order Finances Recorded"@en ;
+    skos:prefLabel "Order 1001 Order Finances Recorded"@en ;
+    pm:has_responsible_agent pm:Order_Seller ;
+    pm:has_state_evaluation pm:Order_1001_Order_Finances_Recorded_Evaluation ;
+    pm:has_state_test pm:Order_1001_Order_Finances_Recorded_Test .
+
+pm:Order_1001_Order_Received a pp:Step,
+        pm:Collaboration_Step,
+        pm:Start_Event_Step ;
+    rdfs:label "Order 1001 Order Received"@en ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Order Received"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Order_Received ;
+    pm:has_event_kind pm:Message_Event_Kind ;
+    pm:has_event_role pm:Order_1001_Seller_Role ;
+    pm:has_trigger_variable pm:Order_1001_Order_Message_Var .
+
+pm:Order_1001_Procure_Article_Execution a pp:Activity,
+        prov:Activity,
+        pm:Step_Execution ;
+    rdfs:label "Order 1001 Procure Article Execution"@en ;
+    pp:correspondsToStep pm:Order_1001_Procure_Article ;
+    skos:prefLabel "Order 1001 Procure Article Execution"@en ;
+    time:hasTime pm:Order_1001_Procure_Article_Execution_Interval ;
+    prov:qualifiedAssociation pm:Order_1001_Procure_Article_Execution_Association ;
+    prov:startedAtTime "2027-03-05T09:12:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Order_1001,
+        pm:Order_1001_Availability_Report .
+
+pm:Order_1001_Procurement_Request_Var a pp:Variable ;
+    rdfs:label "Order 1001 Procurement Request Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Procurement Request Var"@en .
+
+pm:Order_Customer a prov:Agent,
+        prov:Organization ;
+    rdfs:label "Order Customer"@en ;
+    skos:prefLabel "Order Customer"@en .
+
+pm:Order_Method_Order_Ended a pp:Step,
+        pm:Collaboration_Step,
+        pm:End_Event_Step ;
+    rdfs:label "Order Method Order Ended"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Order Ended"@en ;
+    pm:has_event_kind pm:None_Event_Kind .
+
+pm:Order_Method_Order_Received a pp:Step,
+        pm:Collaboration_Step,
+        pm:Start_Event_Step ;
+    rdfs:label "Order Method Order Received"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Order Received"@en ;
+    pm:has_event_kind pm:Message_Event_Kind .
+
+pm:Order_1001_Manage_Order_Finances a pp:Step,
+        pm:Collaboration_Step,
+        pm:Order_Financial_Management_Step,
+        pm:Task_Step ;
+    rdfs:label "Order 1001 Manage Order Finances"@en ;
+    pp:hasInputVar pm:Order_1001_Dispatch_Record_Var,
+        pm:Order_1001_Order_Document_Var ;
+    pp:hasOutputVar pm:Order_1001_Financial_Record_Var ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Manage Order Finances"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Manage_Order_Finances ;
+    pm:has_goal pm:Order_1001_Order_Finances_Recorded ;
+    pm:has_postcondition pm:Order_1001_Order_Finances_Recorded ;
+    pm:has_precondition pm:Order_1001_Order_Dispatched .
+
+pm:Order_Method_Manage_Order_Finances a pp:Step,
+        pm:Collaboration_Step,
+        pm:Order_Financial_Management_Step,
+        pm:Task_Step ;
+    rdfs:label "Order Method Manage Order Finances"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Manage Order Finances"@en .
+
+pm:Order_Method_Procure_Article a pp:Step,
+        pm:Collaboration_Step,
+        pm:Procurement_Step,
+        pm:Task_Step ;
+    rdfs:label "Order Method Procure Article"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Procure Article"@en .
+
+pm:Order_1001_Availability_Report_Var a pp:Variable,
+        pm:Decision_Variable ;
+    rdfs:label "Order 1001 Availability Report Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Availability Report Var"@en .
+
+pm:Order_1001_Procure_Article a pp:Step,
+        pm:Collaboration_Step,
+        pm:Procurement_Step,
+        pm:Task_Step ;
+    rdfs:label "Order 1001 Procure Article"@en ;
+    pp:hasInputVar pm:Order_1001_Availability_Report_Var,
+        pm:Order_1001_Order_Document_Var ;
+    pp:hasOutputVar pm:Order_1001_Procurement_Message_Var,
+        pm:Order_1001_Procurement_Request_Var,
+        pm:Order_1001_Receipt_Var ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Procure Article"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Procure_Article ;
+    pm:has_goal pm:Order_1001_Article_Available ;
+    pm:has_postcondition pm:Order_1001_Article_Available ;
+    pm:has_precondition pm:Order_1001_Stock_Unavailable .
+
+pm:Order_1001_Ship_Article a pp:Step,
+        pm:Collaboration_Step,
+        pm:Shipping_Step,
+        pm:Task_Step ;
+    rdfs:label "Order 1001 Ship Article"@en ;
+    pp:hasInputVar pm:Order_1001_Article_Var,
+        pm:Order_1001_Order_Document_Var ;
+    pp:hasOutputVar pm:Order_1001_Dispatch_Record_Var ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Ship Article"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Ship_Article ;
+    pm:has_goal pm:Order_1001_Order_Dispatched ;
+    pm:has_postcondition pm:Order_1001_Order_Dispatched ;
+    pm:has_precondition pm:Order_1001_Article_Available .
+
+pm:Order_Method_Ship_Article a pp:Step,
+        pm:Collaboration_Step,
+        pm:Shipping_Step,
+        pm:Task_Step ;
+    rdfs:label "Order Method Ship Article"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Ship Article"@en .
+
+pm:Order_1001_Order_Document_Var a pp:Variable ;
+    rdfs:label "Order 1001 Order Document Var"@en ;
+    pp:isVariableOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Order Document Var"@en .
+
+pm:Order_Method_Check_Availability a pp:Step,
+        pm:Availability_Check_Step,
+        pm:Collaboration_Step,
+        pm:Task_Step ;
+    rdfs:label "Order Method Check Availability"@en ;
+    pp:isStepOfPlan pm:Order_Processing_Methodology ;
+    skos:prefLabel "Order Method Check Availability"@en .
+
+pm:Order_1001_Availability_Report a pm:Availability_Report,
+        pm:Decision_Result ;
+    rdfs:label "Order 1001 Availability Report"@en ;
+    pp:correspondsToVariable pm:Order_1001_Availability_Report_Var ;
+    skos:prefLabel "Order 1001 Availability Report"@en ;
+    prov:generatedAtTime "2027-03-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy pm:Order_1001_Check_Availability_Execution ;
+    pm:has_item_specification pm:Frame_Kit ;
+    pm:has_outcome pm:Unavailable ;
+    pm:has_quantity 5 ;
+    pm:has_subject_order pm:Order_1001 .
+
+pm:Order_1001_Check_Availability a pp:Step,
+        pm:Availability_Check_Step,
+        pm:Collaboration_Step,
+        pm:Task_Step ;
+    rdfs:label "Order 1001 Check Availability"@en ;
+    pp:hasInputVar pm:Order_1001_Order_Document_Var ;
+    pp:hasOutputVar pm:Order_1001_Availability_Report_Var ;
+    pp:isStepOfPlan pm:Order_1001_Plan ;
+    skos:prefLabel "Order 1001 Check Availability"@en ;
+    prov:wasDerivedFrom pm:Order_Method_Check_Availability ;
+    pm:has_postcondition pm:Order_1001_Availability_Checked ;
+    pm:has_precondition pm:Order_1001_Order_Received_State .
+
+pm:Order_1001_Snapshot a pm:Workflow_Snapshot ;
+    rdfs:label "Order 1001 Snapshot"@en ;
+    skos:prefLabel "Order 1001 Snapshot"@en ;
+    pm:has_activity_log_coverage pm:Complete_Activity_Log ;
+    pm:has_snapshot_assessment pm:Order_1001_Article_Available_Evaluation,
+        pm:Order_1001_Availability_Checked_Evaluation,
+        pm:Order_1001_Order_Dispatched_Evaluation,
+        pm:Order_1001_Order_Finances_Recorded_Evaluation,
+        pm:Order_1001_Order_Received_State_Evaluation,
+        pm:Order_1001_Stock_Available_Evaluation,
+        pm:Order_1001_Stock_Unavailable_Evaluation ;
+    pm:has_snapshot_execution pm:Order_1001_Execution ;
+    pm:has_snapshot_plan pm:Order_1001_Plan ;
+    pm:has_snapshot_time "2027-03-05T10:00:00+00:00"^^xsd:dateTime ;
+    pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+
+pm:Order_Processing_Methodology a pp:Plan,
+        pm:Collaboration_Plan ;
+    rdfs:label "Order Processing Methodology"@en ;
+    skos:prefLabel "Order Processing Methodology"@en ;
+    pm:has_step pm:Order_Method_Check_Availability,
+        pm:Order_Method_Manage_Order_Finances,
+        pm:Order_Method_Order_Ended,
+        pm:Order_Method_Order_Received,
+        pm:Order_Method_Procure_Article,
+        pm:Order_Method_Ship_Article .
+
+pm:Order_1001_Execution a prov:Activity ;
+    rdfs:label "Order 1001 Execution"@en ;
+    skos:prefLabel "Order 1001 Execution"@en ;
+    prov:qualifiedAssociation pm:Order_1001_Execution_Association ;
+    prov:startedAtTime "2027-03-05T09:00:01+00:00"^^xsd:dateTime ;
+    prov:wasStartedBy pm:Order_1001_Message ;
+    sulo:hasPart pm:Order_1001_Check_Availability_Execution,
+        pm:Order_1001_Procure_Article_Execution .
+
+pm:Order_1001_Seller_Role a pm:Collaboration_Role ;
+    rdfs:label "Order 1001 Seller Role"@en ;
+    skos:prefLabel "Order 1001 Seller Role"@en .
+
+pm:Order_Seller a prov:Agent,
+        prov:Organization ;
+    rdfs:label "Order Seller"@en ;
+    skos:prefLabel "Order Seller"@en .
+
+pm:Order_1001_Plan a pp:Plan,
+        pm:Collaboration_Plan ;
+    rdfs:label "Order 1001 Plan"@en ;
+    skos:prefLabel "Order 1001 Plan"@en ;
+    prov:wasDerivedFrom pm:Order_Processing_Methodology ;
+    pm:has_client pm:Order_Customer ;
+    pm:has_goal pm:Order_1001_Order_Finances_Recorded ;
+    pm:has_order_document pm:Order_1001 ;
+    pm:has_step pm:Order_1001_Check_Availability,
+        pm:Order_1001_Manage_Order_Finances,
+        pm:Order_1001_Order_Ended,
+        pm:Order_1001_Order_Received,
+        pm:Order_1001_Procure_Article,
+        pm:Order_1001_Ship_Article .
+
+pm:Order_1001 a pm:Order ;
+    rdfs:label "Order 1001"@en ;
+    pp:correspondsToVariable pm:Order_1001_Order_Document_Var ;
+    skos:prefLabel "Order 1001"@en ;
+    prov:generatedAtTime "2027-03-05T08:59:00+00:00"^^xsd:dateTime ;
+    pm:has_order_customer pm:Order_Customer ;
+    pm:has_order_line pm:Order_1001_Line_1 ;
+    pm:has_order_seller pm:Order_Seller .
+
+
+
+# Additive tender snapshot; load together with the shared snapshot schema and
+# the existing process_model_with_examples.rdf. No baseline triples are removed.
+# This is a synthetic historical event-time view, not a record of when facts
+# became known. Complete_For_Declared_Tests is scoped to the three tests below.
+# The wait's successful-completion condition is reply used AND activity ended;
+# this is an explicit demonstration refinement of the existing communication task.
+# A reply can contain Approved or Rejected; it does not itself select a branch.
+# Evaluations are reproducible synthetic records, not claims of an evaluator
+# actually running at the historical time. A false ASK is Unsatisfied here only
+# under the declared complete, unambiguous test-evidence assumption.
+# Future generation/use/end times in the baseline must not leak into this view.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:T11_Send_Tender_For_Voting_Task pm:has_postcondition pm:Tender_Vote_Wait_Completed .
+
+pm:Tender_Vote_Reply_Used a owl:NamedIndividual,
+        pm:State_Description ;
+    rdfs:label "Tender Vote Reply Used"@en ;
+    skos:prefLabel "Tender Vote Reply Used"@en ;
+    pm:has_state_evaluation pm:Tender_Vote_Reply_Used_Snapshot_Evaluation ;
+    pm:has_state_test pm:Tender_Vote_Reply_Used_Test .
+
+pm:Tender_Vote_Wait_Completed a owl:NamedIndividual,
+        pm:State_Description ;
+    rdfs:label "Tender Vote Wait Completed"@en ;
+    skos:prefLabel "Tender Vote Wait Completed"@en ;
+    pm:has_state_evaluation pm:Tender_Vote_Wait_Completed_Snapshot_Evaluation ;
+    pm:has_state_test pm:Tender_Vote_Wait_Completed_Test ;
+    pm:has_sub_state pm:Tender_Vote_Reply_Used,
+        pm:Tender_Vote_Wait_Ended .
+
+pm:Tender_Vote_Wait_Ended a owl:NamedIndividual,
+        pm:State_Description ;
+    rdfs:label "Tender Vote Wait Ended"@en ;
+    skos:prefLabel "Tender Vote Wait Ended"@en ;
+    pm:has_state_evaluation pm:Tender_Vote_Wait_Ended_Snapshot_Evaluation ;
+    pm:has_state_test pm:Tender_Vote_Wait_Ended_Test .
+
+pm:Tender_Vote_Reply_Used_Snapshot_Evaluation a owl:NamedIndividual,
+        pm:State_Evaluation ;
+    rdfs:label "Tender Vote Reply Used Snapshot Evaluation"@en ;
+    skos:prefLabel "Tender Vote Reply Used Snapshot Evaluation"@en ;
+    pm:has_applied_state_test pm:Tender_Vote_Reply_Used_Test ;
+    pm:has_evaluated_entity pm:Run_01_Revised_Tender,
+        pm:Tender_Workflow_Snapshot ;
+    pm:has_evaluated_execution pm:Tender_Run_01 ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2026-11-02T17:05:00Z"^^xsd:dateTime ;
+    pm:has_evidence pm:Run_01_Decision,
+        pm:Run_01_Revised_Tender,
+        pm:Run_01_Vote_Message,
+        pm:Tender_Workflow_Snapshot .
+
+pm:Tender_Vote_Reply_Used_Test a owl:NamedIndividual,
+        pm:State_Test ;
+    rdfs:label "Tender Vote Reply Used Test"@en ;
+    skos:prefLabel "Tender Vote Reply Used Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ;
+            pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation ?run_association .
+  ?run_association prov:hadPlan ?plan .
+  ?run sulo:hasPart ?wait .
+  ?wait pp:correspondsToStep pm:T11_Send_Tender_For_Voting_Task ;
+        prov:startedAtTime ?wait_start .
+  pm:T11_Send_Tender_For_Voting_Task pp:isStepOfPlan ?plan .
+  FILTER(xsd:dateTime(?wait_start) <= ?as_of)
+  ?run sulo:hasPart ?review .
+  ?review pp:correspondsToStep pm:T12_Vote_For_Tender_Task ;
+          prov:startedAtTime ?review_start ;
+          prov:endedAtTime ?review_end ;
+          prov:qualifiedUsage ?review_use .
+  pm:T12_Vote_For_Tender_Task pp:isStepOfPlan ?plan .
+  ?review_use prov:entity pm:Run_01_Revised_Tender ; prov:atTime ?review_use_time .
+  pm:Run_01_Revised_Tender pp:correspondsToVariable pm:Revised_Tender_Var ;
+                           prov:generatedAtTime ?version_time .
+  ?decision a pm:Decision_Result ;
+            pp:correspondsToVariable pm:Partner_Decision_Var ;
+            pm:has_subject_version pm:Run_01_Revised_Tender ;
+            pm:has_outcome ?outcome ;
+            prov:wasGeneratedBy ?review ;
+            prov:generatedAtTime ?decision_time .
+  VALUES ?outcome { pm:Approved pm:Rejected }
+  FILTER NOT EXISTS {
+    ?decision pm:has_outcome ?other_outcome .
+    FILTER(?other_outcome != ?outcome)
+  }
+  ?reply a pm:Message ;
+         pp:correspondsToVariable pm:Vote_To_Lead_Message_Var ;
+         pm:has_sender pm:Invited_Partner ;
+         pm:has_recipient pm:Lead_Supplier ;
+         pm:has_payload ?decision ;
+         prov:wasGeneratedBy ?review ;
+         prov:generatedAtTime ?reply_time .
+  ?wait prov:qualifiedUsage ?reply_use .
+  ?reply_use prov:entity ?reply ; prov:atTime ?reply_use_time .
+  FILTER(xsd:dateTime(?version_time) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_start) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_use_time) <= xsd:dateTime(?decision_time))
+  FILTER(xsd:dateTime(?decision_time) <= xsd:dateTime(?reply_time))
+  FILTER(xsd:dateTime(?reply_time) <= xsd:dateTime(?review_end))
+  FILTER(xsd:dateTime(?review_end) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?reply_use_time) <= ?as_of)
+}
+"""^^xsd:string .
+
+pm:Tender_Vote_Wait_Completed_Snapshot_Evaluation a owl:NamedIndividual,
+        pm:State_Evaluation ;
+    rdfs:label "Tender Vote Wait Completed Snapshot Evaluation"@en ;
+    skos:prefLabel "Tender Vote Wait Completed Snapshot Evaluation"@en ;
+    pm:has_applied_state_test pm:Tender_Vote_Wait_Completed_Test ;
+    pm:has_evaluated_entity pm:Run_01_Revised_Tender,
+        pm:Tender_Workflow_Snapshot ;
+    pm:has_evaluated_execution pm:Tender_Run_01 ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2026-11-02T17:05:00Z"^^xsd:dateTime ;
+    pm:has_evidence pm:Run_01_Decision,
+        pm:Run_01_Revised_Tender,
+        pm:Run_01_Vote_Message,
+        pm:Tender_Workflow_Snapshot .
+
+pm:Tender_Vote_Wait_Completed_Test a owl:NamedIndividual,
+        pm:State_Test ;
+    rdfs:label "Tender Vote Wait Completed Test"@en ;
+    skos:prefLabel "Tender Vote Wait Completed Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ;
+            pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation ?run_association .
+  ?run_association prov:hadPlan ?plan .
+  ?run sulo:hasPart ?wait .
+  ?wait pp:correspondsToStep pm:T11_Send_Tender_For_Voting_Task ;
+        prov:startedAtTime ?wait_start .
+  pm:T11_Send_Tender_For_Voting_Task pp:isStepOfPlan ?plan .
+  FILTER(xsd:dateTime(?wait_start) <= ?as_of)
+  ?run sulo:hasPart ?review .
+  ?review pp:correspondsToStep pm:T12_Vote_For_Tender_Task ;
+          prov:startedAtTime ?review_start ;
+          prov:endedAtTime ?review_end ;
+          prov:qualifiedUsage ?review_use .
+  pm:T12_Vote_For_Tender_Task pp:isStepOfPlan ?plan .
+  ?review_use prov:entity pm:Run_01_Revised_Tender ; prov:atTime ?review_use_time .
+  pm:Run_01_Revised_Tender pp:correspondsToVariable pm:Revised_Tender_Var ;
+                           prov:generatedAtTime ?version_time .
+  ?decision a pm:Decision_Result ;
+            pp:correspondsToVariable pm:Partner_Decision_Var ;
+            pm:has_subject_version pm:Run_01_Revised_Tender ;
+            pm:has_outcome ?outcome ;
+            prov:wasGeneratedBy ?review ;
+            prov:generatedAtTime ?decision_time .
+  VALUES ?outcome { pm:Approved pm:Rejected }
+  FILTER NOT EXISTS {
+    ?decision pm:has_outcome ?other_outcome .
+    FILTER(?other_outcome != ?outcome)
+  }
+  ?reply a pm:Message ;
+         pp:correspondsToVariable pm:Vote_To_Lead_Message_Var ;
+         pm:has_sender pm:Invited_Partner ;
+         pm:has_recipient pm:Lead_Supplier ;
+         pm:has_payload ?decision ;
+         prov:wasGeneratedBy ?review ;
+         prov:generatedAtTime ?reply_time .
+  ?wait prov:qualifiedUsage ?reply_use .
+  ?reply_use prov:entity ?reply ; prov:atTime ?reply_use_time .
+  FILTER(xsd:dateTime(?version_time) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_start) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_use_time) <= xsd:dateTime(?decision_time))
+  FILTER(xsd:dateTime(?decision_time) <= xsd:dateTime(?reply_time))
+  FILTER(xsd:dateTime(?reply_time) <= xsd:dateTime(?review_end))
+  FILTER(xsd:dateTime(?review_end) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?reply_use_time) <= ?as_of)
+  ?wait prov:endedAtTime ?wait_end .
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?wait_end))
+  FILTER(xsd:dateTime(?wait_end) <= ?as_of)
+  FILTER(xsd:dateTime(?reply_use_time) <= xsd:dateTime(?wait_end))
+}
+"""^^xsd:string .
+
+pm:Tender_Vote_Wait_Ended_Snapshot_Evaluation a owl:NamedIndividual,
+        pm:State_Evaluation ;
+    rdfs:label "Tender Vote Wait Ended Snapshot Evaluation"@en ;
+    skos:prefLabel "Tender Vote Wait Ended Snapshot Evaluation"@en ;
+    pm:has_applied_state_test pm:Tender_Vote_Wait_Ended_Test ;
+    pm:has_evaluated_entity pm:Run_01_Revised_Tender,
+        pm:Tender_Workflow_Snapshot ;
+    pm:has_evaluated_execution pm:Tender_Run_01 ;
+    pm:has_evaluation_result pm:Unsatisfied ;
+    pm:has_evaluation_time "2026-11-02T17:05:00Z"^^xsd:dateTime ;
+    pm:has_evidence pm:Tender_Workflow_Snapshot .
+
+pm:Tender_Vote_Wait_Ended_Test a owl:NamedIndividual,
+        pm:State_Test ;
+    rdfs:label "Tender Vote Wait Ended Test"@en ;
+    skos:prefLabel "Tender Vote Wait Ended Test"@en ;
+    pm:has_evaluation_method pm:SPARQL_Evaluation ;
+    pm:has_sparql_query """PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ;
+            pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation ?run_association .
+  ?run_association prov:hadPlan ?plan .
+  ?run sulo:hasPart ?wait .
+  ?wait pp:correspondsToStep pm:T11_Send_Tender_For_Voting_Task ;
+        prov:startedAtTime ?wait_start .
+  pm:T11_Send_Tender_For_Voting_Task pp:isStepOfPlan ?plan .
+  FILTER(xsd:dateTime(?wait_start) <= ?as_of)
+  ?wait prov:endedAtTime ?wait_end .
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?wait_end))
+  FILTER(xsd:dateTime(?wait_end) <= ?as_of)
+}
+"""^^xsd:string .
+
+pm:Tender_Workflow_Snapshot a owl:NamedIndividual,
+        pm:Workflow_Snapshot ;
+    rdfs:label "Tender Workflow Snapshot"@en ;
+    skos:prefLabel "Tender Workflow Snapshot"@en ;
+    pm:has_activity_log_coverage pm:Complete_Activity_Log ;
+    pm:has_snapshot_assessment pm:Tender_Vote_Reply_Used_Snapshot_Evaluation,
+        pm:Tender_Vote_Wait_Completed_Snapshot_Evaluation,
+        pm:Tender_Vote_Wait_Ended_Snapshot_Evaluation ;
+    pm:has_snapshot_execution pm:Tender_Run_01 ;
+    pm:has_snapshot_plan pm:Tendering_Plan ;
+    pm:has_snapshot_time "2026-11-02T17:05:00Z"^^xsd:dateTime ;
+    pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+

@@ -1,0 +1,31 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Fixed snapshot assessments; this is not an automatic state-test execution engine.
+# Current tasks need successful postconditions AND a recorded actual completion.
+SELECT DISTINCT ?activity ?step ?postcondition ?condition_label ?result ?test ?as_of
+WHERE {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ; pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff ; pm:has_activity_log_coverage pm:Complete_Activity_Log .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan ; sulo:hasPart ?activity .
+  ?activity pp:correspondsToStep ?step ; prov:startedAtTime ?started .
+  ?step pp:isStepOfPlan ?plan ; pm:has_postcondition ?postcondition .
+  FILTER(xsd:dateTime(?started) <= ?as_of)
+  FILTER NOT EXISTS { ?activity prov:endedAtTime ?ended . FILTER(xsd:dateTime(?ended) <= ?as_of) }
+  ?postcondition rdfs:label ?condition_label ; pm:has_state_test ?test .
+  OPTIONAL {
+    ?snapshot pm:has_snapshot_assessment ?evaluation .
+    ?evaluation pm:has_applied_state_test ?test ; pm:has_evaluated_execution ?run ;
+                pm:has_evaluation_result ?recorded_result ; pm:has_evaluation_time ?evaluated_at .
+    FILTER(xsd:dateTime(?evaluated_at) = ?as_of)
+  }
+  BIND(IF(!BOUND(?recorded_result), pm:Unknown,
+       IF(?recorded_result = pm:Unsatisfied && NOT EXISTS {
+            ?snapshot pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests
+       }, pm:Unknown, ?recorded_result)) AS ?result)
+}

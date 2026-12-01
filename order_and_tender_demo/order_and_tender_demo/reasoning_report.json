@@ -1,0 +1,26 @@
+{
+  "source_sha256": "25aa03543cd3e282baa529abc42e1e1ce0a94a80f1c7b99f441c72c7e5ac2141",
+  "loader": "OWLAPI 3.4.3",
+  "reasoner": "Pellet 2.3.1",
+  "source": "order_demo_work/validation_work/combined_for_validation.rdf",
+  "logical_preservation": {
+    "baseline_logical_axioms": 2923,
+    "baseline_rule_count": 10,
+    "passed": true,
+    "removed_logical_axioms": [],
+    "swrl_rules_equal": true,
+    "updated_logical_axioms": 3545,
+    "updated_rule_count": 10,
+    "elapsed_seconds": 0.921
+  },
+  "identity_check": {
+    "consistent": true,
+    "named_individuals_checked": 692,
+    "passed": true,
+    "same_individual_pairs": [],
+    "unsatisfiable_named_classes": [],
+    "elapsed_seconds": 30.911
+  },
+  "source_unchanged": true,
+  "passed": true
+}

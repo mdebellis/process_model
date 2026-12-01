@@ -1,0 +1,277 @@
+{
+  "01_task_status.rq": [
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "step": "https://in2use.com/process_model/Order_1001_Check_Availability",
+      "step_label": "Order 1001 Check Availability",
+      "activity": "https://in2use.com/process_model/Order_1001_Check_Availability_Execution",
+      "started": "2027-03-05T09:05:00+00:00",
+      "ended": "2027-03-05T09:10:00+00:00",
+      "status": "Completed by snapshot",
+      "branch_note": "",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "step": "https://in2use.com/process_model/Order_1001_Manage_Order_Finances",
+      "step_label": "Order 1001 Manage Order Finances",
+      "status": "Not started by snapshot",
+      "branch_note": "",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "step": "https://in2use.com/process_model/Order_1001_Procure_Article",
+      "step_label": "Order 1001 Procure Article",
+      "activity": "https://in2use.com/process_model/Order_1001_Procure_Article_Execution",
+      "started": "2027-03-05T09:12:00+00:00",
+      "status": "Running at snapshot",
+      "branch_note": "",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "step": "https://in2use.com/process_model/Order_1001_Ship_Article",
+      "step_label": "Order 1001 Ship Article",
+      "status": "Not started by snapshot",
+      "branch_note": "",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task",
+      "step_label": "T11 Send Tender For Voting Task",
+      "activity": "https://in2use.com/process_model/Run_01_Send_And_Await_Vote",
+      "started": "2026-11-02T15:00:00+00:00",
+      "status": "Running at snapshot",
+      "branch_note": "",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T12_Vote_For_Tender_Task",
+      "step_label": "T12 Vote For Tender Task",
+      "activity": "https://in2use.com/process_model/Run_01_Vote",
+      "started": "2026-11-02T15:15:00+00:00",
+      "ended": "2026-11-02T17:00:00+00:00",
+      "status": "Completed by snapshot",
+      "branch_note": "",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T13_Replace_Supplier_Task",
+      "step_label": "T13 Replace Supplier Task",
+      "status": "Not started by snapshot",
+      "branch_note": "Conditional rejection alternative; do not treat as required remaining work",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T1_Create_Tender_Draft_Task",
+      "step_label": "T1 Create Tender Draft Task",
+      "activity": "https://in2use.com/process_model/Run_01_Create_Draft",
+      "started": "2026-11-02T09:00:00+00:00",
+      "ended": "2026-11-02T11:00:00+00:00",
+      "status": "Completed by snapshot",
+      "branch_note": "",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T222_Make_Input_Task",
+      "step_label": "T222 Make Input Task",
+      "activity": "https://in2use.com/process_model/Run_01_Provide_Input",
+      "started": "2026-11-02T11:30:00+00:00",
+      "ended": "2026-11-02T13:00:00+00:00",
+      "status": "Completed by snapshot",
+      "branch_note": "",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T2_Incorporate_Inputs_Task",
+      "step_label": "T2 Incorporate Inputs Task",
+      "activity": "https://in2use.com/process_model/Run_01_Incorporate_Input",
+      "started": "2026-11-02T13:00:00+00:00",
+      "ended": "2026-11-02T15:00:00+00:00",
+      "status": "Completed by snapshot",
+      "branch_note": "",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "step": "https://in2use.com/process_model/T3_Submit_Tender_Task",
+      "step_label": "T3 Submit Tender Task",
+      "status": "Not started by snapshot",
+      "branch_note": "Conditional approval alternative; requires qualifying approval and completed wait",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    }
+  ],
+  "02_workflow_status.rq": [
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "run": "https://in2use.com/process_model/Order_1001_Execution",
+      "plan": "https://in2use.com/process_model/Order_1001_Plan",
+      "started": "2027-03-05T09:00:01+00:00",
+      "status": "Running at snapshot",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "run": "https://in2use.com/process_model/Tender_Run_01",
+      "plan": "https://in2use.com/process_model/Tendering_Plan",
+      "started": "2026-11-02T09:00:00+00:00",
+      "status": "Running at snapshot",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    }
+  ],
+  "03_snapshot_state_assessments.rq": [
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Article_Available",
+      "state_label": "Order 1001 Article Available",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Article_Available_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Article_Available_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Availability_Checked",
+      "state_label": "Order 1001 Availability Checked",
+      "result": "https://in2use.com/process_model/Satisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Availability_Checked_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Availability_Checked_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Order_Dispatched",
+      "state_label": "Order 1001 Order Dispatched",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Order_Dispatched_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Order_Dispatched_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Order_Finances_Recorded",
+      "state_label": "Order 1001 Order Finances Recorded",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Order_Finances_Recorded_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Order_Finances_Recorded_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Order_Received_State",
+      "state_label": "Order 1001 Order Received State",
+      "result": "https://in2use.com/process_model/Satisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Order_Received_State_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Order_Received_State_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Stock_Available",
+      "state_label": "Order 1001 Stock Available",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Stock_Available_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Stock_Available_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Order_1001_Snapshot",
+      "state": "https://in2use.com/process_model/Order_1001_Stock_Unavailable",
+      "state_label": "Order 1001 Stock Unavailable",
+      "result": "https://in2use.com/process_model/Satisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Stock_Unavailable_Test",
+      "evaluation": "https://in2use.com/process_model/Order_1001_Stock_Unavailable_Evaluation",
+      "evaluated_at": "2027-03-05T10:00:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "state": "https://in2use.com/process_model/Tender_Vote_Reply_Used",
+      "state_label": "Tender Vote Reply Used",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Tender_Vote_Reply_Used_Test",
+      "evaluation": "https://in2use.com/process_model/Tender_Vote_Reply_Used_Snapshot_Evaluation",
+      "evaluated_at": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "state": "https://in2use.com/process_model/Tender_Vote_Wait_Completed",
+      "state_label": "Tender Vote Wait Completed",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Tender_Vote_Wait_Completed_Test",
+      "evaluation": "https://in2use.com/process_model/Tender_Vote_Wait_Completed_Snapshot_Evaluation",
+      "evaluated_at": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Tender_Workflow_Snapshot",
+      "state": "https://in2use.com/process_model/Tender_Vote_Wait_Ended",
+      "state_label": "Tender Vote Wait Ended",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Tender_Vote_Wait_Ended_Test",
+      "evaluation": "https://in2use.com/process_model/Tender_Vote_Wait_Ended_Snapshot_Evaluation",
+      "evaluated_at": "2026-11-02T17:05:00+00:00"
+    }
+  ],
+  "04_order_current_task_requirements.rq": [
+    {
+      "activity": "https://in2use.com/process_model/Order_1001_Procure_Article_Execution",
+      "step": "https://in2use.com/process_model/Order_1001_Procure_Article",
+      "postcondition": "https://in2use.com/process_model/Order_1001_Article_Available",
+      "condition_label": "Order 1001 Article Available",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "test": "https://in2use.com/process_model/Order_1001_Article_Available_Test",
+      "as_of": "2027-03-05T10:00:00+00:00"
+    }
+  ],
+  "05_order_graph.rq": {
+    "triples": 305,
+    "asserted_edges_only": true
+  },
+  "06_tender_current_task_requirements.rq": [
+    {
+      "step": "https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task",
+      "activity": "https://in2use.com/process_model/Run_01_Send_And_Await_Vote",
+      "condition": "https://in2use.com/process_model/Tender_Vote_Reply_Used",
+      "condition_label": "Tender Vote Reply Used",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    },
+    {
+      "step": "https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task",
+      "activity": "https://in2use.com/process_model/Run_01_Send_And_Await_Vote",
+      "condition": "https://in2use.com/process_model/Tender_Vote_Wait_Ended",
+      "condition_label": "Tender Vote Wait Ended",
+      "result": "https://in2use.com/process_model/Unsatisfied",
+      "as_of": "2026-11-02T17:05:00+00:00"
+    }
+  ],
+  "state_tests": {
+    "01_order_received.rq": true,
+    "02_availability_checked.rq": true,
+    "03_stock_available.rq": false,
+    "04_stock_unavailable.rq": true,
+    "05_article_available.rq": false,
+    "06_order_dispatched.rq": false,
+    "07_finances_recorded.rq": false,
+    "tender_vote_reply_used_test.rq": false,
+    "tender_vote_wait_completed_test.rq": false,
+    "tender_vote_wait_ended_test.rq": false
+  },
+  "validation": {
+    "baseline_triples": 9336,
+    "additive_triples": 1003,
+    "combined_triples": 10339,
+    "new_named_subjects": 157,
+    "additively_annotated_existing_subjects": [
+      "https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task"
+    ],
+    "naming_and_labels": "passed",
+    "unknown_and_stale_assessment_checks": "passed"
+  }
+}

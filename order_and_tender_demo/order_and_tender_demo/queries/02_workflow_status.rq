@@ -1,0 +1,33 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Overall lifecycle status is not a claim of goal achievement.
+SELECT DISTINCT ?snapshot ?run ?plan ?started ?ended ?status ?as_of
+WHERE {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot pm:Order_1001_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ; pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  OPTIONAL { ?snapshot pm:has_activity_log_coverage ?coverage }
+  OPTIONAL {
+    ?snapshot pm:has_snapshot_execution ?run ; pm:has_snapshot_time ?start_cutoff .
+    ?run prov:startedAtTime ?start_value .
+    BIND(xsd:dateTime(?start_value) AS ?started)
+    FILTER(?started <= xsd:dateTime(?start_cutoff))
+    OPTIONAL {
+      ?snapshot pm:has_snapshot_time ?end_cutoff ; pm:has_snapshot_execution ?run .
+      ?run prov:startedAtTime ?end_start ; prov:endedAtTime ?end_value .
+      BIND(xsd:dateTime(?end_value) AS ?ended)
+      FILTER(xsd:dateTime(?end_start) <= ?ended && ?ended <= xsd:dateTime(?end_cutoff))
+    }
+  }
+  BIND(IF(BOUND(?ended), "Completed by snapshot",
+       IF(BOUND(?started),
+          IF(?coverage = pm:Complete_Activity_Log, "Running at snapshot", "Started; no end recorded by snapshot"),
+          IF(?coverage = pm:Complete_Activity_Log, "Not started by snapshot", "No start recorded by snapshot"))) AS ?status)
+}
+ORDER BY ?snapshot

@@ -1,0 +1,14 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Gruff: return actual graph predicates. No invented property-path edges.
+# Fixed synthetic order fixture only; it contains no future executions or artifacts.
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  ?s ?p ?o .
+  FILTER(STRSTARTS(STR(?s), STR(pm:Order_1001)))
+  FILTER(isIRI(?o) && STRSTARTS(STR(?o), STR(pm:)))
+}

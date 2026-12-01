@@ -1,0 +1,89 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Only currently running communication work and its declared child requirements.
+# Recompute from dated evidence, rather than trusting unqualified prov:used or
+# listing every unstarted task as required. The fixed example has one occurrence.
+SELECT DISTINCT ?step ?activity ?condition ?condition_label ?result ?as_of
+WHERE {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ;
+            pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation ?run_association .
+  ?run_association prov:hadPlan ?plan .
+  ?run sulo:hasPart ?wait .
+  ?wait pp:correspondsToStep pm:T11_Send_Tender_For_Voting_Task ;
+        prov:startedAtTime ?wait_start .
+  pm:T11_Send_Tender_For_Voting_Task pp:isStepOfPlan ?plan .
+  FILTER(xsd:dateTime(?wait_start) <= ?as_of)
+  BIND(pm:T11_Send_Tender_For_Voting_Task AS ?step)
+  ?snapshot pm:has_activity_log_coverage pm:Complete_Activity_Log .
+  FILTER NOT EXISTS {
+    ?wait prov:endedAtTime ?known_end .
+    FILTER(xsd:dateTime(?known_end) <= ?as_of)
+  }
+  BIND(?wait AS ?activity)
+  ?step pm:has_postcondition pm:Tender_Vote_Wait_Completed .
+  pm:Tender_Vote_Wait_Completed pm:has_sub_state ?condition .
+  ?condition rdfs:label ?condition_label ; pm:has_state_test ?test .
+  VALUES ?condition { pm:Tender_Vote_Reply_Used pm:Tender_Vote_Wait_Ended }
+  BIND(IF(?condition = pm:Tender_Vote_Reply_Used,
+    EXISTS {
+  ?run sulo:hasPart ?review .
+  ?review pp:correspondsToStep pm:T12_Vote_For_Tender_Task ;
+          prov:startedAtTime ?review_start ;
+          prov:endedAtTime ?review_end ;
+          prov:qualifiedUsage ?review_use .
+  pm:T12_Vote_For_Tender_Task pp:isStepOfPlan ?plan .
+  ?review_use prov:entity pm:Run_01_Revised_Tender ; prov:atTime ?review_use_time .
+  pm:Run_01_Revised_Tender pp:correspondsToVariable pm:Revised_Tender_Var ;
+                           prov:generatedAtTime ?version_time .
+  ?decision a pm:Decision_Result ;
+            pp:correspondsToVariable pm:Partner_Decision_Var ;
+            pm:has_subject_version pm:Run_01_Revised_Tender ;
+            pm:has_outcome ?outcome ;
+            prov:wasGeneratedBy ?review ;
+            prov:generatedAtTime ?decision_time .
+  VALUES ?outcome { pm:Approved pm:Rejected }
+  FILTER NOT EXISTS {
+    ?decision pm:has_outcome ?other_outcome .
+    FILTER(?other_outcome != ?outcome)
+  }
+  ?reply a pm:Message ;
+         pp:correspondsToVariable pm:Vote_To_Lead_Message_Var ;
+         pm:has_sender pm:Invited_Partner ;
+         pm:has_recipient pm:Lead_Supplier ;
+         pm:has_payload ?decision ;
+         prov:wasGeneratedBy ?review ;
+         prov:generatedAtTime ?reply_time .
+  ?wait prov:qualifiedUsage ?reply_use .
+  ?reply_use prov:entity ?reply ; prov:atTime ?reply_use_time .
+  FILTER(xsd:dateTime(?version_time) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_start) <= xsd:dateTime(?review_use_time))
+  FILTER(xsd:dateTime(?review_use_time) <= xsd:dateTime(?decision_time))
+  FILTER(xsd:dateTime(?decision_time) <= xsd:dateTime(?reply_time))
+  FILTER(xsd:dateTime(?reply_time) <= xsd:dateTime(?review_end))
+  FILTER(xsd:dateTime(?review_end) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?reply_use_time))
+  FILTER(xsd:dateTime(?reply_use_time) <= ?as_of)
+    },
+    EXISTS {
+  ?wait prov:endedAtTime ?wait_end .
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?wait_end))
+  FILTER(xsd:dateTime(?wait_end) <= ?as_of)
+    }) AS ?satisfied)
+  BIND(EXISTS {
+    ?snapshot pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests ;
+              pm:has_snapshot_assessment ?record .
+    ?record pm:has_applied_state_test ?test .
+  } AS ?complete_for_test)
+  BIND(IF(?satisfied, pm:Satisfied,
+          IF(?complete_for_test, pm:Unsatisfied, pm:Unknown)) AS ?result)
+  FILTER(?result != pm:Satisfied)
+}
+ORDER BY ?condition

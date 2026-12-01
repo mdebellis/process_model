@@ -1,0 +1,40 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Synthetic fixed snapshot; Complete_For_Declared_Tests is an explicit scoped assumption.
+# ASK false is not a general closed-world conclusion outside that contract.
+ASK {
+  VALUES ?snapshot { pm:Order_1001_Snapshot }
+  ?snapshot a pm:Workflow_Snapshot ;
+      pm:has_snapshot_execution ?run ;
+      pm:has_snapshot_plan ?plan ;
+      pm:has_snapshot_time ?cutoff ;
+      pm:has_state_evidence_coverage pm:Complete_For_Declared_Tests .
+  ?run prov:qualifiedAssociation/prov:hadPlan ?plan .
+  ?plan pm:has_order_document ?order .
+  ?order pm:has_order_line ?line ; pm:has_order_seller ?seller ;
+      pm:has_order_customer ?customer .
+  ?line pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  ?run sulo:hasPart ?shipping .
+  ?shipping pp:correspondsToStep ?shippingStep ; prov:endedAtTime ?shipped .
+  ?shippingStep a pm:Shipping_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?dispatchVariable .
+  ?dispatch a pm:Dispatch_Record ; pp:correspondsToVariable ?dispatchVariable ;
+      pm:has_subject_order ?order ; pm:has_dispatched_resource ?dispatchedArticle ;
+      pm:has_dispatch_recipient ?customer ;
+      prov:wasGeneratedBy ?shipping ; prov:generatedAtTime ?dispatchTime .
+  ?dispatchedArticle pm:has_item_specification ?specification ; pm:has_quantity ?quantity .
+  FILTER (xsd:dateTime(STR(?dispatchTime)) <= xsd:dateTime(STR(?shipped)) && xsd:dateTime(STR(?shipped)) <= xsd:dateTime(STR(?cutoff)))
+  ?run sulo:hasPart ?financialWork .
+  ?financialWork pp:correspondsToStep ?financialStep ; prov:endedAtTime ?financialEnd ;
+      prov:used ?dispatch .
+  ?financialStep a pm:Order_Financial_Management_Step ; pp:isStepOfPlan ?plan ;
+      pp:hasOutputVar ?financialVariable .
+  ?financialRecord a pm:Financial_Record ; pp:correspondsToVariable ?financialVariable ;
+      pm:has_subject_order ?order ; prov:wasGeneratedBy ?financialWork ;
+      prov:generatedAtTime ?financialTime .
+  FILTER (xsd:dateTime(STR(?financialTime)) <= xsd:dateTime(STR(?financialEnd)) && xsd:dateTime(STR(?financialEnd)) <= xsd:dateTime(STR(?cutoff)))
+}

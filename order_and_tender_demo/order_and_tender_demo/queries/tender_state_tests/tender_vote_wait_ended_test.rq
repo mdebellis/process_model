@@ -1,0 +1,23 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+  VALUES ?snapshot { pm:Tender_Workflow_Snapshot }
+  ?snapshot pm:has_snapshot_execution ?run ;
+            pm:has_snapshot_plan ?plan ;
+            pm:has_snapshot_time ?cutoff .
+  BIND(xsd:dateTime(?cutoff) AS ?as_of)
+  ?run prov:qualifiedAssociation ?run_association .
+  ?run_association prov:hadPlan ?plan .
+  ?run sulo:hasPart ?wait .
+  ?wait pp:correspondsToStep pm:T11_Send_Tender_For_Voting_Task ;
+        prov:startedAtTime ?wait_start .
+  pm:T11_Send_Tender_For_Voting_Task pp:isStepOfPlan ?plan .
+  FILTER(xsd:dateTime(?wait_start) <= ?as_of)
+  ?wait prov:endedAtTime ?wait_end .
+  FILTER(xsd:dateTime(?wait_start) <= xsd:dateTime(?wait_end))
+  FILTER(xsd:dateTime(?wait_end) <= ?as_of)
+}
