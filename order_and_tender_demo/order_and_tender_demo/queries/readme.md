@@ -6,3 +6,7 @@
 ## Query 4 Order Current Task Requirements
 <img width="542" height="522" alt="image" src="https://github.com/user-attachments/assets/0fb4e3a5-3286-4848-9189-8e69732d381d" />
 
+## Query 6 Tender Current Task
+<img width="586" height="437" alt="image" src="https://github.com/user-attachments/assets/ccef68ea-0739-40df-b66c-29403778a960" />
+
+
