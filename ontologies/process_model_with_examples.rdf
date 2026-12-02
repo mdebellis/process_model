@@ -1882,7 +1882,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Collection"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:label xml:lang="en">had member  (Prov: hadMember)</rdfs:label>
+        <rdfs:label xml:lang="en">had member (prov:hadMember)</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2162,7 +2162,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
                 </owl:unionOf>
             </owl:Class>
         </rdfs:range>
-        <rdfs:label xml:lang="en">was influenced by (PROV:wasInfluencedBy)</rdfs:label>
+        <rdfs:label xml:lang="en">was influenced by (prov:wasInfluencedBy)</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -5963,11 +5963,11 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
         <rdfs:label xml:lang="en">Process Specification Object</rdfs:label>
         <skos:definition xml:lang="en">An information object that specifies all or part of the intended structure, behavior, participation, resource requirements, or conditions of a process, or specifies how those conditions are to be assessed. A process specification element may describe a complete process, an individual step, a planned event, an input or output slot, a possible transition, a choice between alternatives, an intended responsibility assignment, a goal or other condition, or an assessment procedure.
 
-Process specification elements can form part of either a reusable methodology or a project-specific plan. Their specifications may describe mandatory, optional, conditional, deferred, or repeated work. Classification as a process specification element does not by itself identify the particular methodology or plan to which the element belongs; that relationship is represented separately.
+Process specification objects can form part of either a reusable methodology or a project-specific plan. Their specifications may describe mandatory, optional, conditional, deferred, or repeated work. Classification as a process specification element does not by itself identify the particular methodology or plan to which the element belongs; that relationship is represented separately.
 
-A process specification element describes intended or permitted behavior and the criteria used to assess it. Its existence does not establish that an activity has occurred, a transition has been taken, a resource has been received, or a condition has been satisfied. Such conclusions require appropriate execution evidence and, where applicable, an evaluation.
+A process specification object describes intended or permitted behavior and the criteria used to assess it. Its existence does not establish that an activity has occurred, a transition has been taken, a resource has been received, or a condition has been satisfied. Such conclusions require appropriate execution evidence and, where applicable, an evaluation.
 
-A process specification element is itself an information artifact and may be created, used, revised, or superseded by actual activities. Its classification depends on its specification content, rather than on whether the work it describes has started or finished. Referencing an agent, role, product description, vocabulary value, or evidence artifact does not automatically classify the referenced object as a process specification element.</skos:definition>
+A process specification object is itself an information artifact and may be created, used, revised, or superseded by actual activities. Its classification depends on its specification content, rather than on whether the work it describes has started or finished. Referencing an agent, role, product description, vocabulary value, or evidence artifact does not automatically classify the referenced object as a process specification object.</skos:definition>
     </owl:Class>
     
 
