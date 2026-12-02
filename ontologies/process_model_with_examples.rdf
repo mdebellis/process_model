@@ -1793,6 +1793,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
     <!-- http://www.w3.org/ns/prov#agent -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#agent">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#influencer"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#AgentInfluence"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Agent"/>
     </owl:ObjectProperty>
@@ -1861,6 +1862,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
     <!-- http://www.w3.org/ns/prov#generated -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#generated">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#influenced"/>
         <owl:inverseOf rdf:resource="http://www.w3.org/ns/prov#wasGeneratedBy"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Activity"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Entity"/>
@@ -1950,6 +1952,15 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
     
 
 
+    <!-- http://www.w3.org/ns/prov#influenced -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#influenced">
+        <owl:inverseOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
+        <rdfs:label xml:lang="en">influenced (prov:influenced)</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.w3.org/ns/prov#influencer -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#influencer">
@@ -1965,6 +1976,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
     <!-- http://www.w3.org/ns/prov#invalidated -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#invalidated">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#influenced"/>
         <owl:inverseOf rdf:resource="http://www.w3.org/ns/prov#wasInvalidatedBy"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Activity"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Entity"/>
@@ -1981,6 +1993,7 @@ DBPedia provides a set of resources corresponding to the IANA timezones, with a 
     <!-- http://www.w3.org/ns/prov#qualifiedAssociation -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#qualifiedAssociation">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#qualifiedInfluence"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Activity"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Association"/>
         <dcterms:description>A relation from an activity to an association qualifying the involvement of an agent in the activity.</dcterms:description>
