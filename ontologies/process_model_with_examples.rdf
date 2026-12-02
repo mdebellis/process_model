@@ -4,32 +4,32 @@
      xmlns:dc="http://purl.org/dc/elements/1.1/"
      xmlns:fn="http://www.w3.org/2005/xpath-functions#"
      xmlns:nd="http://franz.com/ns/allegrograph/5.0/geo/nd#"
+     xmlns:pm="https://in2use.com/process_model/"
+     xmlns:pp="http://purl.org/net/p-plan#"
      xmlns:sh="http://www.w3.org/ns/shacl#"
      xmlns:err="http://www.w3.org/2005/xqt-errors#"
      xmlns:fti="http://franz.com/ns/allegrograph/2.2/textindex/"
      xmlns:llm="http://franz.com/ns/allegrograph/8.0.0/llm/"
-     xmlns:ns4="http://purl.org/net/p-plan#"
-     xmlns:ns5="https://in2use.com/process_model/"
-     xmlns:ns6="http://purl.org/vocab/vann/"
-     xmlns:ns7="http://www.w3.org/ns/dcat#"
-     xmlns:ns8="https://schema.org/"
-     xmlns:ns9="https://w3id.org/mod#"
+     xmlns:mod="https://w3id.org/mod#"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:pav="http://purl.org/pav/"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:sch="https://schema.org/"
      xmlns:vdb="http://franz.com/vdb/gen/"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:dcam="http://purl.org/dc/dcam/"
+     xmlns:dcat="http://www.w3.org/ns/dcat#"
      xmlns:foaf="http://xmlns.com/foaf/0.1/"
      xmlns:ndfn="http://franz.com/ns/allegrograph/5.0/geo/nd/fn#"
-     xmlns:ns11="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
      xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:sulo="https://w3id.org/sulo/"
      xmlns:swrl="http://www.w3.org/2003/11/swrl#"
      xmlns:time="http://www.w3.org/2006/time#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
      xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
      xmlns:vdbid="http://franz.com/vdb/id/"
      xmlns:dcterms="http://purl.org/dc/terms/"
@@ -4357,6 +4357,7 @@ The range of this property is not specified, so can be replaced by any specific 
 
     <owl:Class rdf:about="http://purl.org/net/p-plan#Plan">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Plan"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/net/p-plan#"/>
         <rdfs:label>Plan</rdfs:label>
         <prov:definition>A p-plan:Plan is a specific type of prov:Plan. It is composed of smaller steps that use and produce Variables.</prov:definition>
@@ -4367,6 +4368,7 @@ The range of this property is not specified, so can be replaced by any specific 
     <!-- http://purl.org/net/p-plan#Step -->
 
     <owl:Class rdf:about="http://purl.org/net/p-plan#Step">
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/net/p-plan#"/>
         <rdfs:label>Step</rdfs:label>
         <prov:definition>A p-plan:Step represents the planned execution activity</prov:definition>
@@ -4377,6 +4379,7 @@ The range of this property is not specified, so can be replaced by any specific 
     <!-- http://purl.org/net/p-plan#Variable -->
 
     <owl:Class rdf:about="http://purl.org/net/p-plan#Variable">
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/net/p-plan#"/>
         <rdfs:label>Variable</rdfs:label>
         <prov:definition>A p-plan:Variable represents a description of the input of the planned Activity (p-plan:Step)</prov:definition>
@@ -5685,8 +5688,7 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
     <!-- https://in2use.com/process_model/Exclusive_Choice -->
 
     <owl:Class rdf:about="https://in2use.com/process_model/Exclusive_Choice">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:comment xml:lang="en">An explicitly modeled choice grouping alternative ConditionalTransitions. The alternatives should share the stated has_choice_source_step and have explicit conditions. Runtime branch selection and completeness checks belong to a controller or human.</rdfs:comment>
         <rdfs:label xml:lang="en">Exclusive Choice</rdfs:label>
         <skos:altLabel xml:lang="en">Exclusive choice</skos:altLabel>
@@ -5892,11 +5894,29 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
     <!-- https://in2use.com/process_model/Planned_Assignment -->
 
     <owl:Class rdf:about="https://in2use.com/process_model/Planned_Assignment">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:comment xml:lang="en">An intended agent/role assignment for a planned step. Use has_assigned_step, has_assigned_agent and assignedRole. This is not a PROV Association and creates no actual wasAssociatedWith assertion.</rdfs:comment>
         <rdfs:label xml:lang="en">Planned Assignment</rdfs:label>
         <skos:altLabel xml:lang="en">Planned assignment</skos:altLabel>
+    </owl:Class>
+    
+
+
+    <!-- https://in2use.com/process_model/Process_Specification_Element -->
+
+    <owl:Class rdf:about="https://in2use.com/process_model/Process_Specification_Element">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T20:47:39Z</dcterms:created>
+        <dcterms:creator>Michael DeBellis</dcterms:creator>
+        <skos:prefLabel xml:lang="en">Process Specification Element</skos:prefLabel>
+        <prov:definition xml:lang="en">An information object that specifies all or part of the intended structure, behavior, participation, resource requirements, or conditions of a process, or specifies how those conditions are to be assessed. A process specification element may describe a complete process, an individual step, a planned event, an input or output slot, a possible transition, a choice between alternatives, an intended responsibility assignment, a goal or other condition, or an assessment procedure.
+
+Process specification elements can form part of either a reusable methodology or a project-specific plan. Their specifications may describe mandatory, optional, conditional, deferred, or repeated work. Classification as a process specification element does not by itself identify the particular methodology or plan to which the element belongs; that relationship is represented separately.
+
+A process specification element describes intended or permitted behavior and the criteria used to assess it. Its existence does not establish that an activity has occurred, a transition has been taken, a resource has been received, or a condition has been satisfied. Such conclusions require appropriate execution evidence and, where applicable, an evaluation.
+
+A process specification element is itself an information artifact and may be created, used, revised, or superseded by actual activities. Its classification depends on its specification content, rather than on whether the work it describes has started or finished. Referencing an agent, role, product description, vocabulary value, or evidence artifact does not automatically classify the referenced object as a process specification element.</prov:definition>
     </owl:Class>
     
 
@@ -5972,8 +5992,7 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
     <!-- https://in2use.com/process_model/State_Description -->
 
     <owl:Class rdf:about="https://in2use.com/process_model/State_Description">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">State Description</rdfs:label>
         <skos:definition xml:lang="en">An information object describing a condition that can hold for specified entities in a specified context. The description does not assert that the condition holds.</skos:definition>
@@ -5998,8 +6017,7 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
     <!-- https://in2use.com/process_model/State_Test -->
 
     <owl:Class rdf:about="https://in2use.com/process_model/State_Test">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">State Test</rdfs:label>
         <skos:definition xml:lang="en">An information object specifying how to assess a state description for explicitly supplied inputs and evidence. SPARQL is the provisional executable representation; an LLM invocation is an assessment procedure, not a formal logical definition.</skos:definition>
@@ -6022,8 +6040,7 @@ It is deprecated in this edition of OWL-Time. </skos:historyNote>
     <!-- https://in2use.com/process_model/Step_Transition -->
 
     <owl:Class rdf:about="https://in2use.com/process_model/Step_Transition">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/sulo/InformationObject"/>
+        <rdfs:subClassOf rdf:resource="https://in2use.com/process_model/Process_Specification_Element"/>
         <rdfs:comment xml:lang="en">An explicitly modeled possible control-flow transition from has_source_step to transitionTo. It does not assert actual execution or temporal precedence.</rdfs:comment>
         <rdfs:label xml:lang="en">Step Transition</rdfs:label>
         <skos:altLabel xml:lang="en">Step transition</skos:altLabel>
@@ -6980,11 +6997,11 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Assemble_Module">
         <rdf:type rdf:resource="https://in2use.com/process_model/Assemble_Product_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Receipt_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Other_Components_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Module_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Receipt_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Other_Components_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Module_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Module_Assembled"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Module_Assembled"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/B2B_Assembly_Inputs_Ready"/>
@@ -7039,7 +7056,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Assign_Subgoals_To_Suppliers">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Assign Subgoals To Suppliers</rdfs:label>
         <skos:definition xml:lang="en">T2: allocate subgoal responsibility using supplier capabilities and procurement requirements.</skos:definition>
@@ -7084,10 +7101,10 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Coordinate_Frame_Transfer">
         <rdf:type rdf:resource="https://in2use.com/process_model/Coordination_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Transport_Proposal_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Transfer_Decision_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Transport_Proposal_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Transfer_Decision_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Frame_Transfer_Arranged"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Transfer_Arranged"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Manufactured"/>
@@ -7141,7 +7158,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Cover_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Cover Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Cover Var</skos:prefLabel>
@@ -7154,7 +7171,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Decompose_Goals">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Decompose Goals</rdfs:label>
         <skos:definition xml:lang="en">T1: decompose a procurement goal into subgoals; revise the decomposition as capabilities and dependencies become known.</skos:definition>
@@ -7167,7 +7184,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Decompose_Processes">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Decompose Processes</rdfs:label>
         <skos:definition xml:lang="en">T4: refine selected processes when constraints require outsourcing or deferred decisions.</skos:definition>
@@ -7180,7 +7197,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Define_Coordination_Mechanisms">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Define Coordination Mechanisms</rdfs:label>
         <skos:definition xml:lang="en">T5: arrange coordination for discretionary work and resource dependencies in the operational context.</skos:definition>
@@ -7193,10 +7210,10 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Deliver_Module">
         <rdf:type rdf:resource="https://in2use.com/process_model/Deliver_Product_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Cover_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Module_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Delivery_Receipt_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Cover_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Module_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Delivery_Receipt_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Module_Delivered"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Module_Delivered"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/B2B_Delivery_Inputs_Ready"/>
@@ -7225,7 +7242,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Delivery_Receipt_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Delivery Receipt Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Delivery Receipt Var</skos:prefLabel>
@@ -7264,7 +7281,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Frame_Design_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Frame Design Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Frame Design Var</skos:prefLabel>
@@ -7301,7 +7318,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Frame_Receipt_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Frame Receipt Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Frame Receipt Var</skos:prefLabel>
@@ -7329,7 +7346,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Frame_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Frame Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Frame Var</skos:prefLabel>
@@ -7364,9 +7381,9 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Make_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Make_Part_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Frame_Manufactured"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Manufactured"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Ready"/>
@@ -7396,8 +7413,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Make_Transport_Cover">
         <rdf:type rdf:resource="https://in2use.com/process_model/Make_Part_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Cover_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Cover_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Cover_Ready"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Cover_Ready"/>
         <precedes rdf:resource="https://in2use.com/process_model/B2B_Deliver_Module"/>
@@ -7454,7 +7471,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Module_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Module Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Module Var</skos:prefLabel>
@@ -7467,7 +7484,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Operationalize_Subgoals">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Collaboration_Design_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Operationalize Subgoals</rdfs:label>
         <skos:definition xml:lang="en">T3: select supplier processes capable of achieving assigned subgoals.</skos:definition>
@@ -7492,7 +7509,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Other_Components_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Other Components Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Other Components Var</skos:prefLabel>
@@ -7505,8 +7522,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Plan_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Ready"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Ready"/>
         <precedes rdf:resource="https://in2use.com/process_model/B2B_Make_Frame"/>
@@ -7535,7 +7552,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Transfer_Decision_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Transfer Decision Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Transfer Decision Var</skos:prefLabel>
@@ -7548,10 +7565,10 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Transfer_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Coordination_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Transfer_Decision_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Receipt_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/B2B_Transfer_Decision_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/B2B_Frame_Receipt_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <has_goal rdf:resource="https://in2use.com/process_model/B2B_Frame_Available"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Available"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/B2B_Frame_Manufactured"/>
@@ -7582,7 +7599,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/B2B_Transport_Proposal_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/B2B_Collaboration_Methodology"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">B2B Transport Proposal Var</rdfs:label>
         <skos:prefLabel xml:lang="en">B2B Transport Proposal Var</skos:prefLabel>
@@ -7625,7 +7642,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/CFT_Received">
         <rdf:type rdf:resource="https://in2use.com/process_model/Start_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
         <has_trigger_variable rdf:resource="https://in2use.com/process_model/Call_For_Tender_Var"/>
         <rdfs:label xml:lang="en">CFT Received</rdfs:label>
@@ -7638,7 +7655,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Call_For_Tender_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">External input. No step in this plan produces the call for tender.</rdfs:comment>
         <rdfs:label xml:lang="en">Call For Tender Var</rdfs:label>
         <skos:altLabel xml:lang="en">External call for tender</skos:altLabel>
@@ -7701,7 +7718,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Contribution_To_Lead_Message_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
@@ -7731,9 +7748,9 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Project_Narrative"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Project_Narrative"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Use_Cases"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Wireframes"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Requirements_Ready_For_Review"/>
@@ -7747,7 +7764,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Create_Detailed_Requirements_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Reusable decomposition of Create Detailed Requirements. The contextual MultiStep retains its position and dependencies in its containing Plan.</rdfs:comment>
         <rdfs:label xml:lang="en">Create Detailed Requirements Plan</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Detailed Requirements Plan</skos:prefLabel>
@@ -7773,8 +7790,8 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Create_Project_Narrative">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Kickoff_Meeting"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Kickoff_Meeting"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:label xml:lang="en">Create Project Narrative</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Project Narrative</skos:prefLabel>
     </owl:NamedIndividual>
@@ -7800,10 +7817,10 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Use_Cases"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Wireframes"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Use_Cases"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Wireframes"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
         <rdfs:label xml:lang="en">Create Use Cases</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Use Cases</skos:prefLabel>
     </owl:NamedIndividual>
@@ -7814,7 +7831,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Create_Use_Cases_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
         <rdfs:comment xml:lang="en">Reusable decomposition of Create Use Cases. The contextual MultiStep retains its position and dependencies in its containing Plan.</rdfs:comment>
         <rdfs:label xml:lang="en">Create Use Cases Plan</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Use Cases Plan</skos:prefLabel>
@@ -7828,9 +7845,9 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Wireframes"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Wireframes"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
         <rdfs:label xml:lang="en">Create Wireframes</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Wireframes</skos:prefLabel>
     </owl:NamedIndividual>
@@ -7841,7 +7858,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Create_Wireframes_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
         <rdfs:comment xml:lang="en">Reusable decomposition of Create Wireframes. The contextual MultiStep retains its position and dependencies in its containing Plan.</rdfs:comment>
         <rdfs:label xml:lang="en">Create Wireframes Plan</rdfs:label>
         <skos:prefLabel xml:lang="en">Create Wireframes Plan</skos:prefLabel>
@@ -7976,8 +7993,8 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Develop_Wireframes">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/User_Wireframe_Interviews"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/User_Wireframe_Interviews"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
         <rdfs:label xml:lang="en">Develop Wireframes</rdfs:label>
         <skos:prefLabel xml:lang="en">Develop Wireframes</skos:prefLabel>
     </owl:NamedIndividual>
@@ -7988,7 +8005,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Draft_Received">
         <rdf:type rdf:resource="https://in2use.com/process_model/Start_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
         <has_trigger_variable rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
         <rdfs:label xml:lang="en">Draft Received</rdfs:label>
@@ -8013,7 +8030,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Draft_To_Partner_Message_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
@@ -8075,8 +8092,8 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Technical_Design"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Technical_Design"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:comment xml:lang="en">Unexpanded MultiStep in the supplied excerpt. Its detailed decomposition is intentionally unspecified; no empty or invented body Plan is asserted.</rdfs:comment>
         <rdfs:label xml:lang="en">Implementation</rdfs:label>
         <skos:prefLabel xml:lang="en">Implementation</skos:prefLabel>
@@ -8113,7 +8130,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Initial_Draft_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Initial document version produced by the lead supplier; distinct from both partner contributions and the revised tender.</rdfs:comment>
         <rdfs:label xml:lang="en">Initial Draft Var</rdfs:label>
         <skos:altLabel xml:lang="en">Initial tender draft</skos:altLabel>
@@ -8195,7 +8212,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Kickoff_Meeting">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:label xml:lang="en">Kickoff Meeting</rdfs:label>
         <skos:prefLabel xml:lang="en">Kickoff Meeting</skos:prefLabel>
     </owl:NamedIndividual>
@@ -8219,11 +8236,11 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Assemble_Module">
         <rdf:type rdf:resource="https://in2use.com/process_model/Assemble_Product_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Other_Components_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Module_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Other_Components_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Module_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Assemble_Module"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Module_Assembled"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Module_Assembled"/>
@@ -8255,7 +8272,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Assemble_Module_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Assemble_Module"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Assemble_Module"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Assemble_Module_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Assemble_Module_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Lavatory_Assemble_Module_Uses_Frame"/>
@@ -8646,10 +8663,10 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer">
         <rdf:type rdf:resource="https://in2use.com/process_model/Coordination_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transport_Proposal_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transport_Proposal_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Coordinate_Frame_Transfer"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Transfer_Arranged"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Transfer_Arranged"/>
@@ -8681,7 +8698,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer_Uses_Frame"/>
@@ -8876,7 +8893,7 @@ FILTER(xsd:dateTime(STR(?cover_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Cover_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Cover_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Cover Var</rdfs:label>
@@ -8890,10 +8907,10 @@ FILTER(xsd:dateTime(STR(?cover_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Deliver_Module">
         <rdf:type rdf:resource="https://in2use.com/process_model/Deliver_Product_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Module_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Delivery_Receipt_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Module_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Delivery_Receipt_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Deliver_Module"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Module_Delivered"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Module_Delivered"/>
@@ -9036,7 +9053,7 @@ FILTER(xsd:dateTime(STR(?cover_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Delivery_Receipt_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Delivery_Receipt_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Delivery Receipt Var</rdfs:label>
@@ -9070,7 +9087,7 @@ FILTER(xsd:dateTime(STR(?cover_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_01">
         <rdf:type rdf:resource="https://in2use.com/process_model/Frame"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame_Execution"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-03-02T17:00:00+00:00</prov:generatedAtTime>
@@ -9233,7 +9250,7 @@ FILTER(xsd:dateTime(STR(?frame_design_generated)) &lt;= xsd:dateTime(STR(?as_of)
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Design_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Lavatory_Plan_Frame_Execution"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Series"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-03-01T12:00:00+00:00</prov:generatedAtTime>
@@ -9248,7 +9265,7 @@ FILTER(xsd:dateTime(STR(?frame_design_generated)) &lt;= xsd:dateTime(STR(?as_of)
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Design_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Frame_Design_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Frame Design Var</rdfs:label>
@@ -9334,7 +9351,7 @@ FILTER(xsd:dateTime(STR(?frame_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Receipt_01">
         <rdf:type rdf:resource="https://in2use.com/process_model/Resource_Receipt"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Lavatory_Frame_01"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Transfer_Decision_01"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame_Execution"/>
@@ -9352,7 +9369,7 @@ FILTER(xsd:dateTime(STR(?frame_generated)) &lt;= xsd:dateTime(STR(?as_of)))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Frame_Receipt_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Frame Receipt Var</rdfs:label>
@@ -9418,7 +9435,7 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Transfer_Decision_01">
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Result"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Lavatory_Frame_01"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Transport_Proposal_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Lavatory_Coordinate_Frame_Transfer_Execution"/>
@@ -9447,7 +9464,7 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Transport_Proposal_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Transport_Proposal_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Transport_Proposal_Var"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Transport_Proposal_Series"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-03-03T09:00:00+00:00</prov:generatedAtTime>
         <rdfs:comment xml:lang="en">Externally supplied input. Its producer is outside this bounded execution trace.</rdfs:comment>
@@ -9488,7 +9505,7 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Frame_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Frame_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Frame Var</rdfs:label>
@@ -9502,9 +9519,9 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Make_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Make_Part_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Make_Frame"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Manufactured"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Manufactured"/>
@@ -9536,7 +9553,7 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Make_Frame_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Lavatory_Make_Frame_Uses_Frame_Design"/>
@@ -9670,8 +9687,8 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Make_Transport_Cover">
         <rdf:type rdf:resource="https://in2use.com/process_model/Make_Part_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Make_Transport_Cover"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Ready"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Ready"/>
@@ -9702,7 +9719,7 @@ FILTER NOT EXISTS { pm:Lavatory_Frame_Transfer_Decision_01 pm:has_outcome ?confl
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Make_Transport_Cover_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Make_Transport_Cover"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Make_Transport_Cover"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Make_Transport_Cover_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Make_Transport_Cover_Execution_Association"/>
         <prov:wasAssociatedWith rdf:resource="https://in2use.com/process_model/Cover_Co"/>
@@ -10031,7 +10048,7 @@ FILTER(xsd:dateTime(STR(?delivery_receipt_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Module_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Module_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Module Var</rdfs:label>
@@ -10045,7 +10062,7 @@ FILTER(xsd:dateTime(STR(?delivery_receipt_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Other_Components_01">
         <rdf:type rdf:resource="https://in2use.com/process_model/Component_Batch"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Other_Components_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Other_Components_Var"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-03-01T07:00:00+00:00</prov:generatedAtTime>
         <rdfs:comment xml:lang="en">Externally supplied input. Its producer is outside this bounded execution trace.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
@@ -10118,7 +10135,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Other_Components_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Other_Components_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Other Components Var</rdfs:label>
@@ -10132,8 +10149,8 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Plan_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Plan_Frame"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Ready"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Design_Ready"/>
@@ -10164,7 +10181,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Plan_Frame_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Plan_Frame"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Plan_Frame"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Plan_Frame_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Plan_Frame_Execution_Association"/>
         <prov:wasAssociatedWith rdf:resource="https://in2use.com/process_model/Turbo_Co"/>
@@ -10309,7 +10326,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Transfer_Decision_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Transfer Decision Var</rdfs:label>
@@ -10323,10 +10340,10 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Transfer_Frame">
         <rdf:type rdf:resource="https://in2use.com/process_model/Coordination_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Decision_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Receipt_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Transfer_Frame"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Available"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Lavatory_Frame_Available"/>
@@ -10359,7 +10376,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Transfer_Frame_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Lavatory_Transfer_Frame_Uses_Frame"/>
@@ -10508,7 +10525,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Transport_Cover_01">
         <rdf:type rdf:resource="https://in2use.com/process_model/Transport_Cover"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Lavatory_Cover_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Lavatory_Make_Transport_Cover_Execution"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-03-03T12:00:00+00:00</prov:generatedAtTime>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
@@ -10522,7 +10539,7 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Lavatory_Transport_Proposal_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Lavatory_Collaboration_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/B2B_Transport_Proposal_Var"/>
         <rdfs:isDefinedBy rdf:resource="https://in2use.com/process_model"/>
         <rdfs:label xml:lang="en">Lavatory Transport Proposal Var</rdfs:label>
@@ -10598,10 +10615,10 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
         <dcterms:title xml:lang="en">Simplified Upper Level Ontology</dcterms:title>
         <dcterms:title xml:lang="en">The P-Plan ontology</dcterms:title>
         <pav:authoredBy rdf:resource="https://orcid.org/0000-0003-4727-9435"/>
-        <ns6:preferredNamespacePrefix>p-plan</ns6:preferredNamespacePrefix>
-        <ns6:preferredNamespacePrefix>sulo</ns6:preferredNamespacePrefix>
-        <ns6:preferredNamespaceUri rdf:resource="https://w3id.org/sulo/"/>
-        <ns6:preferredNamespaceUri>http://purl.org/net/p-plan#</ns6:preferredNamespaceUri>
+        <vann:preferredNamespacePrefix>p-plan</vann:preferredNamespacePrefix>
+        <vann:preferredNamespacePrefix>sulo</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:resource="https://w3id.org/sulo/"/>
+        <vann:preferredNamespaceUri>http://purl.org/net/p-plan#</vann:preferredNamespaceUri>
         <rdfs:comment xml:lang="en">Historical metadata copied unchanged from the uploaded merged ontology header. This record retains upstream attribution, license statements, version notes and merge history; it is not a declaration of interchangeable licenses for the combined ontology.</rdfs:comment>
         <rdfs:comment>PROV extension for linking Plans and parts of plans to their respective executions. Created by Daniel Garijo and Yolanda Gil</rdfs:comment>
         <rdfs:comment xml:lang="en">Subset of the W3C PROV-O ontology containing only the terms needed by the Basic Reusable Ontology (Big Bro). IRIs of PROV terms are preserved; content not required by Big Bro has been omitted.</rdfs:comment>
@@ -10653,15 +10670,15 @@ Michael DeBellis mdebellissf@gmail.com</skos:historyNote>
 
 Ontology engineering by Simon J D Cox</skos:historyNote>
         <skos:note xml:lang="en">Basic_Bro reuses annotation and datatype properties from the SKOS and DCTERMS vocabularies. All classes and object properties from imported vocabularies have been removed to provide a clean metadata-only reusable layer.</skos:note>
-        <ns7:accessURL rdf:resource="https://w3id.org/sulo/sulo.ttl"/>
+        <dcat:accessURL rdf:resource="https://w3id.org/sulo/sulo.ttl"/>
         <foaf:homepage rdf:resource="https://github.com/AIDAVA-DEV/sulo"/>
-        <ns8:funding xml:lang="en">This work is partially supported by the AIDAVA project (GA 101057062), as part of the European Union&apos;s Horizon Europe research and innovation programme.</ns8:funding>
-        <ns8:includedInDataCatalog rdf:resource="https://lov.linkeddata.es/dataset/lov/vocabs/sulo"/>
-        <ns9:definitionProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
-        <ns9:hasRepresentationLanguage rdf:resource="http://omv.ontoware.org/2005/05/ontology#OWL"/>
-        <ns9:hasSyntax rdf:resource="http://www.w3.org/ns/formats/Turtle"/>
-        <ns9:prefLabelProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
-        <ns9:status>active</ns9:status>
+        <sch:funding xml:lang="en">This work is partially supported by the AIDAVA project (GA 101057062), as part of the European Union&apos;s Horizon Europe research and innovation programme.</sch:funding>
+        <sch:includedInDataCatalog rdf:resource="https://lov.linkeddata.es/dataset/lov/vocabs/sulo"/>
+        <mod:definitionProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <mod:hasRepresentationLanguage rdf:resource="http://omv.ontoware.org/2005/05/ontology#OWL"/>
+        <mod:hasSyntax rdf:resource="http://www.w3.org/ns/formats/Turtle"/>
+        <mod:prefLabelProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <mod:status>active</mod:status>
     </owl:NamedIndividual>
     
 
@@ -10732,7 +10749,7 @@ Ontology engineering by Simon J D Cox</skos:historyNote>
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001">
         <rdf:type rdf:resource="https://in2use.com/process_model/Order"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
         <has_order_customer rdf:resource="https://in2use.com/process_model/Order_Customer"/>
         <has_order_line rdf:resource="https://in2use.com/process_model/Order_1001_Line_1"/>
         <has_order_seller rdf:resource="https://in2use.com/process_model/Order_Seller"/>
@@ -10820,7 +10837,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Article_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Article Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Article Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -10918,7 +10935,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Availability_Report">
         <rdf:type rdf:resource="https://in2use.com/process_model/Availability_Report"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Result"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Order_1001_Check_Availability_Execution"/>
         <has_item_specification rdf:resource="https://in2use.com/process_model/Frame_Kit"/>
         <has_outcome rdf:resource="https://in2use.com/process_model/Unavailable"/>
@@ -10936,7 +10953,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Availability_Report_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Availability Report Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Availability Report Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -10950,9 +10967,9 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Availability_Check_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Check_Availability"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Checked"/>
         <has_precondition rdf:resource="https://in2use.com/process_model/Order_1001_Order_Received_State"/>
@@ -10981,7 +10998,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Activity"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Order_1001_Check_Availability"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Order_1001_Check_Availability"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Order_1001_Check_Availability_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Order_1001_Check_Availability_Execution_Association"/>
         <prov:used rdf:resource="https://in2use.com/process_model/Order_1001"/>
@@ -11082,7 +11099,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Dispatch_Record_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Dispatch Record Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Dispatch Record Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -11134,7 +11151,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Financial_Record_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Financial Record Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Financial Record Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -11160,10 +11177,10 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Order_Financial_Management_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Dispatch_Record_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Financial_Record_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Dispatch_Record_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Financial_Record_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Manage_Order_Finances"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Order_1001_Order_Finances_Recorded"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Order_1001_Order_Finances_Recorded"/>
@@ -11191,7 +11208,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Message">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Order_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Order_Message_Var"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Order_1001"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Order_Seller"/>
         <has_sender rdf:resource="https://in2use.com/process_model/Order_Customer"/>
@@ -11280,7 +11297,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Order_Document_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Order Document Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Order Document Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -11293,7 +11310,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Order_Ended"/>
         <has_event_kind rdf:resource="https://in2use.com/process_model/None_Event_Kind"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Order_1001_Seller_Role"/>
@@ -11391,7 +11408,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Order_Message_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Order_1001_Seller_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Order_1001_Customer_Role"/>
@@ -11407,7 +11424,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Start_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Order_Received"/>
         <has_event_kind rdf:resource="https://in2use.com/process_model/Message_Event_Kind"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Order_1001_Seller_Role"/>
@@ -11515,12 +11532,12 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Procurement_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Message_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Receipt_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Availability_Report_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Message_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Receipt_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Procure_Article"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Order_1001_Article_Available"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Order_1001_Article_Available"/>
@@ -11550,7 +11567,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Activity"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article_Execution_Association"/>
         <prov:used rdf:resource="https://in2use.com/process_model/Order_1001"/>
@@ -11614,7 +11631,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Procurement_Message">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Message_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article_Execution"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Order_Supplier"/>
@@ -11631,7 +11648,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Procurement_Message_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Order_1001_Supplier_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Order_1001_Seller_Role"/>
@@ -11646,7 +11663,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Procurement_Request">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Entity"/>
         <rdf:type rdf:resource="https://w3id.org/sulo/InformationObject"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Order_1001_Procurement_Request_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Order_1001_Procure_Article_Execution"/>
         <has_item_specification rdf:resource="https://in2use.com/process_model/Frame_Kit"/>
         <has_subject_order rdf:resource="https://in2use.com/process_model/Order_1001"/>
@@ -11662,7 +11679,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Procurement_Request_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Procurement Request Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Procurement Request Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -11687,7 +11704,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Order_1001_Receipt_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <rdfs:label xml:lang="en">Order 1001 Receipt Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Order 1001 Receipt Var</skos:prefLabel>
     </owl:NamedIndividual>
@@ -11724,10 +11741,10 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Shipping_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Article_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Dispatch_Record_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Article_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Order_1001_Order_Document_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Order_1001_Dispatch_Record_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_1001_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Order_Method_Ship_Article"/>
         <has_goal rdf:resource="https://in2use.com/process_model/Order_1001_Order_Dispatched"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Order_1001_Order_Dispatched"/>
@@ -11977,7 +11994,7 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Availability_Check_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <rdfs:label xml:lang="en">Order Method Check Availability</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Check Availability</skos:prefLabel>
     </owl:NamedIndividual>
@@ -12032,7 +12049,7 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Order_Financial_Management_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <rdfs:label xml:lang="en">Order Method Manage Order Finances</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Manage Order Finances</skos:prefLabel>
     </owl:NamedIndividual>
@@ -12045,7 +12062,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <has_event_kind rdf:resource="https://in2use.com/process_model/None_Event_Kind"/>
         <rdfs:label xml:lang="en">Order Method Order Ended</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Order Ended</skos:prefLabel>
@@ -12059,7 +12076,7 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Start_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <has_event_kind rdf:resource="https://in2use.com/process_model/Message_Event_Kind"/>
         <rdfs:label xml:lang="en">Order Method Order Received</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Order Received</skos:prefLabel>
@@ -12074,7 +12091,7 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Procurement_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <rdfs:label xml:lang="en">Order Method Procure Article</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Procure Article</skos:prefLabel>
     </owl:NamedIndividual>
@@ -12114,7 +12131,7 @@ ASK {
         <rdf:type rdf:resource="https://in2use.com/process_model/Collaboration_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Shipping_Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Order_Processing_Methodology"/>
         <rdfs:label xml:lang="en">Order Method Ship Article</rdfs:label>
         <skos:prefLabel xml:lang="en">Order Method Ship Article</skos:prefLabel>
     </owl:NamedIndividual>
@@ -12199,7 +12216,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Partner_Contribution_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Partner input as its own document/artifact slot, not a second producer of the initial draft.</rdfs:comment>
         <rdfs:label xml:lang="en">Partner Contribution Var</rdfs:label>
         <skos:altLabel xml:lang="en">Partner contribution</skos:altLabel>
@@ -12211,7 +12228,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Partner_Decision_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">One planned decision slot produced by the partner vote. The two branch conditions inspect its realized outcome; neither outcome is asserted in this plan.</rdfs:comment>
         <rdfs:label xml:lang="en">Partner Decision Var</rdfs:label>
         <skos:altLabel xml:lang="en">Partner decision on submission</skos:altLabel>
@@ -12235,7 +12252,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Partner_Vote_End">
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
         <rdfs:label xml:lang="en">Partner Vote End</rdfs:label>
         <skos:altLabel xml:lang="en">End after partner vote</skos:altLabel>
@@ -12259,7 +12276,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Application_Build_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <rdfs:comment xml:lang="en">Expected deployable application build, not an actual generated software artifact. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Application Build Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Application Build Var</skos:prefLabel>
@@ -12300,10 +12317,10 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
@@ -12335,7 +12352,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Execution_Uses_Project_Narrative"/>
@@ -12403,7 +12420,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Scheduled_Interval"/>
         <has_step rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases"/>
@@ -12469,10 +12486,10 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Project_Narrative">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Project_Narrative"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
@@ -12501,7 +12518,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Project_Narrative_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative_Execution_Uses_Kickoff_Notes"/>
@@ -12631,10 +12648,10 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Use_Cases"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Scheduled_Interval"/>
@@ -12663,7 +12680,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Use_Cases_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Execution_Uses_Wireframes"/>
@@ -12731,7 +12748,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Scheduled_Interval"/>
         <has_step rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews"/>
@@ -12784,8 +12801,8 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Wireframes"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Scheduled_Interval"/>
@@ -12815,7 +12832,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Wireframes_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Execution_Association"/>
         <prov:wasAssociatedWith rdf:resource="https://in2use.com/process_model/Jordan_Lee"/>
@@ -12882,7 +12899,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Create_Wireframes_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Scheduled_Interval"/>
         <has_step rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes"/>
@@ -12947,7 +12964,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Deployment_Record_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <rdfs:comment xml:lang="en">Expected deployment and handover record, not evidence that rollout has occurred. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Deployment Record Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Deployment Record Var</skos:prefLabel>
@@ -12960,10 +12977,10 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Develop_Wireframes">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Develop_Wireframes"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes_Scheduled_Interval"/>
         <rdfs:comment xml:lang="en">A project-specific planned step in Customer Portal Plan. Its scheduled time and responsibility describe intended work, not an actual performance.</rdfs:comment>
@@ -12991,7 +13008,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Develop_Wireframes_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes_Execution_Uses_Wireframe_Interview_Notes"/>
@@ -13118,10 +13135,10 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Technical_Design"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Technical_Design"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Implementation"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Implementation_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Testing"/>
@@ -13200,9 +13217,9 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Kickoff_Meeting">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Kickoff_Meeting"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative"/>
@@ -13231,7 +13248,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Kickoff_Meeting_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting_Execution_Uses_Project_Brief"/>
@@ -13369,7 +13386,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Kickoff_Notes_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Meeting_Execution"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_Document_Series"/>
@@ -13385,8 +13402,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Kickoff_Notes_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Expected notes recording scope, stakeholders, and open questions from the kickoff. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Kickoff Notes Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Kickoff Notes Var</skos:prefLabel>
@@ -13408,7 +13425,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Project_Brief_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_Var"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Portal_Project_Brief_Document_Series"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-02-01T08:00:00-08:00</prov:generatedAtTime>
         <rdfs:comment xml:lang="en">Externally supplied project brief available before kickoff. Its producing activity and author are outside this example.</rdfs:comment>
@@ -13423,8 +13440,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Project_Brief_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Externally supplied project-brief slot; this Plan does not assign it an internal producer. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Project Brief Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Project Brief Var</skos:prefLabel>
@@ -13457,7 +13474,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Project_Narrative_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Kickoff_Notes_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Portal_Create_Project_Narrative_Execution"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Document_Series"/>
@@ -13473,10 +13490,10 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Project_Narrative_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Expected project narrative used to guide detailed requirements work and interviews. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Project Narrative Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Project Narrative Var</skos:prefLabel>
@@ -13518,8 +13535,8 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Requirements_Acquisition"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
         <has_exposed_output_variable rdf:resource="https://in2use.com/process_model/Portal_Requirements_Review_Decision"/>
@@ -13553,7 +13570,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Requirements_Acquisition_Completed">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Completed"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Requirements_Completion_Scheduled_Instant"/>
         <rdfs:comment xml:lang="en">A project-specific planned step in Customer Portal Plan. Its scheduled time and responsibility describe intended work, not an actual performance.</rdfs:comment>
@@ -13567,7 +13584,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Requirements_Acquisition_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Execution_Association"/>
         <prov:wasAssociatedWith rdf:resource="https://in2use.com/process_model/Priya_Shah"/>
@@ -13622,7 +13639,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Scheduled_Interval"/>
         <has_step rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
@@ -13745,8 +13762,8 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Requirements_Review_Decision">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Requirements_Review_Decision"/>
         <rdfs:comment xml:lang="en">Expected requirements-review decision slot. It has no actual Approved or Rejected value in this plan. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Requirements Review Decision</rdfs:label>
@@ -13760,11 +13777,11 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Review_Requirements">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Requirements_Review_Decision"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Requirements_Review_Decision"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Review_Requirements"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Review_Requirements_Scheduled_Interval"/>
         <rdfs:comment xml:lang="en">A project-specific planned step in Customer Portal Plan. Its scheduled time and responsibility describe intended work, not an actual performance.</rdfs:comment>
@@ -13829,11 +13846,11 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Test_Report_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Deployment_Record_Var"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Testing"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Test_Report_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Deployment_Record_Var"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Testing"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Rollout"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Rollout_Scheduled_Interval"/>
         <rdfs:comment xml:lang="en">A project-specific planned step in Customer Portal Plan. Its scheduled time and responsibility describe intended work, not an actual performance.</rdfs:comment>
@@ -13898,12 +13915,12 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Requirements_Review_Decision"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Var"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Requirements_Review_Decision"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Var"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Technical_Design"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Implementation"/>
@@ -13932,7 +13949,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Technical_Design_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Technical_Design"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Technical_Design"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Technical_Design_Execution_Uses_Project_Narrative"/>
@@ -14062,7 +14079,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Technical_Design_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <rdfs:comment xml:lang="en">Expected technical design covering portal components, data, and interfaces. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Technical Design Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Technical Design Var</skos:prefLabel>
@@ -14074,7 +14091,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Test_Report_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <rdfs:comment xml:lang="en">Expected test report; the plan does not assert a passing test result. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Test Report Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Test Report Var</skos:prefLabel>
@@ -14088,10 +14105,10 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Test_Report_Var"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Implementation"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Application_Build_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Test_Report_Var"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Implementation"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Testing"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Testing_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Rollout"/>
@@ -14179,7 +14196,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_V1"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Wireframes_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews_Execution"/>
@@ -14196,8 +14213,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
         <rdfs:comment xml:lang="en">Expected notes about user goals, alternative flows, and error cases. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Use Case Interview Notes Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Use Case Interview Notes Var</skos:prefLabel>
@@ -14210,10 +14227,10 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Use_Case_Interviews">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Use_Case_Interviews"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases"/>
@@ -14242,7 +14259,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Use_Case_Interviews_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews_Execution_Uses_Project_Narrative"/>
@@ -14384,10 +14401,10 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Use_Cases">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Use_Cases"/>
         <rdfs:comment xml:lang="en">Expected use cases. This project assigns production to Write Use Cases; the enclosing composite steps expose this same Variable without becoming additional producers. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Use Cases</rdfs:label>
@@ -14412,9 +14429,9 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_User_Wireframe_Interviews">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/User_Wireframe_Interviews"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Scheduled_Interval"/>
         <precedes rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes"/>
@@ -14443,7 +14460,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Execution_Uses_Project_Narrative"/>
@@ -14581,7 +14598,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Project_Narrative_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Portal_User_Wireframe_Interviews_Execution"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Document_Series"/>
@@ -14597,8 +14614,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_Var">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
         <rdfs:comment xml:lang="en">Expected interview notes about portal screens and user interactions. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Wireframe Interview Notes Var</rdfs:label>
         <skos:prefLabel xml:lang="en">Portal Wireframe Interview Notes Var</skos:prefLabel>
@@ -14610,11 +14627,11 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Wireframes">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Customer_Portal_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Detailed_Requirements_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Wireframes_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Portal_Requirements_Acquisition_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Wireframes"/>
         <rdfs:comment xml:lang="en">Expected wireframes. This project refines the template by assigning production to Develop Wireframes; the enclosing composite steps expose this same Variable without becoming additional producers. Using these wireframes as input to the use-case work is also a project-specific refinement; it is not a dependency asserted by the reusable Method Omega model. This is a planned resource slot, not a document instance.</rdfs:comment>
         <rdfs:label xml:lang="en">Portal Wireframes</rdfs:label>
@@ -14637,7 +14654,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Wireframes_V1">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Portal_Wireframe_Interview_Notes_V1"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Portal_Develop_Wireframes_Execution"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Portal_Wireframes_Document_Series"/>
@@ -14654,11 +14671,11 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Write_Use_Cases">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interview_Notes_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Portal_Wireframes"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Portal_Use_Cases"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Portal_Use_Case_Interviews"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Portal_Create_Use_Cases_Plan"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Write_Use_Cases"/>
         <has_scheduled_time rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases_Scheduled_Interval"/>
         <rdfs:comment xml:lang="en">A project-specific planned step in Customer Portal Plan. Its scheduled time and responsibility describe intended work, not an actual performance.</rdfs:comment>
@@ -14686,7 +14703,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Portal_Write_Use_Cases_Execution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases_Execution_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases_Execution_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Portal_Write_Use_Cases_Execution_Uses_Use_Case_Interview_Notes"/>
@@ -14876,8 +14893,8 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isDecomposedAsPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:label xml:lang="en">Requirements Acquisition</rdfs:label>
         <skos:prefLabel xml:lang="en">Requirements Acquisition</skos:prefLabel>
     </owl:NamedIndividual>
@@ -14889,7 +14906,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Requirements_Acquisition_Completed">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Planned completion event reached only on approval. It belongs to Requirements Acquisition Plan. Completing the containing Requirements Acquisition MultiStep enables Technical Design at the outer level; no unconditional cross-level shortcut is added.</rdfs:comment>
         <rdfs:label xml:lang="en">Requirements Acquisition Completed</rdfs:label>
         <skos:prefLabel xml:lang="en">Requirements Acquisition Completed</skos:prefLabel>
@@ -14901,7 +14918,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Requirements_Acquisition_Plan">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Plan"/>
-        <ns4:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isSubPlanOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:comment xml:lang="en">Reusable decomposition of Requirements Acquisition. The contextual MultiStep retains its position and dependencies in its containing Plan.</rdfs:comment>
         <rdfs:label xml:lang="en">Requirements Acquisition Plan</rdfs:label>
         <skos:prefLabel xml:lang="en">Requirements Acquisition Plan</skos:prefLabel>
@@ -15023,7 +15040,7 @@ SELECT ?response WHERE {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Requirements_Review_Decision">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Planned decision slot introduced to express the diagram&apos;s Yes/No conditions. It is not an actual recorded approval or rejection.</rdfs:comment>
         <rdfs:label xml:lang="en">Requirements Review Decision</rdfs:label>
         <skos:prefLabel xml:lang="en">Requirements Review Decision</skos:prefLabel>
@@ -15036,11 +15053,11 @@ SELECT ?response WHERE {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Review_Requirements">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Use_Cases"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Wireframes"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Requirements_Review_Decision"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Use_Cases"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Wireframes"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Requirements_Review_Decision"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Review uses the Wireframes and Use Cases exposed by Create Detailed Requirements and produces the decision for the exclusive choice. Rejection returns to Create Detailed Requirements for another pass. The diamond is the choice, not an extra work Step.</rdfs:comment>
         <rdfs:label xml:lang="en">Review Requirements</rdfs:label>
         <skos:prefLabel xml:lang="en">Review Requirements</skos:prefLabel>
@@ -15052,7 +15069,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Revised_Tender_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Revised document version produced by incorporation and subsequently circulated for voting and submission.</rdfs:comment>
         <rdfs:label xml:lang="en">Revised Tender Var</rdfs:label>
         <skos:altLabel xml:lang="en">Tender revised with partner input</skos:altLabel>
@@ -15066,8 +15083,8 @@ SELECT ?response WHERE {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Testing"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Testing"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:comment xml:lang="en">Unexpanded MultiStep in the supplied excerpt. Its detailed decomposition is intentionally unspecified; no empty or invented body Plan is asserted.</rdfs:comment>
         <rdfs:label xml:lang="en">Rollout</rdfs:label>
         <skos:prefLabel xml:lang="en">Rollout</skos:prefLabel>
@@ -15079,7 +15096,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Call_For_Tender">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Call_For_Tender_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Call_For_Tender_Var"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T08:45:00Z</prov:generatedAtTime>
         <rdfs:comment xml:lang="en">External input, generated before this illustrative run; its producing activity is outside the example.</rdfs:comment>
         <rdfs:label xml:lang="en">Run 01 Call For Tender</rdfs:label>
@@ -15092,7 +15109,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Contribution">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Provide_Input"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T12:55:00Z</prov:generatedAtTime>
         <rdfs:label xml:lang="en">Run 01 Contribution</rdfs:label>
@@ -15105,7 +15122,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Contribution_Message">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Provide_Input"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Run_01_Contribution"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Lead_Supplier"/>
@@ -15121,7 +15138,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Create_Draft">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T1_Create_Tender_Draft_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T1_Create_Tender_Draft_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Create_Draft_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Create_Draft_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Create_Draft_Uses_Call_For_Tender"/>
@@ -15197,7 +15214,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Decision">
         <rdf:type rdf:resource="https://in2use.com/process_model/Decision_Result"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Vote"/>
         <has_outcome rdf:resource="https://in2use.com/process_model/Approved"/>
         <has_subject_version rdf:resource="https://in2use.com/process_model/Run_01_Revised_Tender"/>
@@ -15212,7 +15229,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Draft_Message">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Create_Draft"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Run_01_Initial_Draft"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Invited_Partner"/>
@@ -15228,7 +15245,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Incorporate_Input">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T2_Incorporate_Inputs_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T2_Incorporate_Inputs_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Incorporate_Input_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Incorporate_Input_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Incorporate_Input_Uses_Contribution"/>
@@ -15332,7 +15349,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Initial_Draft">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Create_Draft"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Run_01_Tender_Documents"/>
         <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T10:55:00Z</prov:generatedAtTime>
@@ -15347,7 +15364,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Provide_Input">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T222_Make_Input_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T222_Make_Input_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Provide_Input_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Provide_Input_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Provide_Input_Uses_Draft_Message"/>
@@ -15437,7 +15454,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Revised_Tender">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Run_01_Contribution"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Incorporate_Input"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Run_01_Tender_Documents"/>
@@ -15454,7 +15471,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Send_And_Await_Vote">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Send_And_Await_Vote_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Send_And_Await_Vote_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Send_And_Await_Vote_Uses_Revised_Tender"/>
@@ -15545,7 +15562,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Submit">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T3_Submit_Tender_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T3_Submit_Tender_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Submit_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Submit_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Submit_Uses_Decision"/>
@@ -15635,7 +15652,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Submitted_Tender">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Version"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Submitted_Tender_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Submitted_Tender_Var"/>
         <prov:wasDerivedFrom rdf:resource="https://in2use.com/process_model/Run_01_Revised_Tender"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Submit"/>
         <has_document_series rdf:resource="https://in2use.com/process_model/Run_01_Tender_Documents"/>
@@ -15661,7 +15678,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Vote">
         <rdf:type rdf:resource="https://in2use.com/process_model/Step_Execution"/>
-        <ns4:correspondsToStep rdf:resource="https://in2use.com/process_model/T12_Vote_For_Tender_Task"/>
+        <pp:correspondsToStep rdf:resource="https://in2use.com/process_model/T12_Vote_For_Tender_Task"/>
         <time:hasTime rdf:resource="https://in2use.com/process_model/Run_01_Vote_Interval"/>
         <prov:qualifiedAssociation rdf:resource="https://in2use.com/process_model/Run_01_Vote_Association"/>
         <prov:qualifiedUsage rdf:resource="https://in2use.com/process_model/Run_01_Vote_Uses_Revised_Tender"/>
@@ -15716,7 +15733,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Vote_Message">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Vote"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Run_01_Decision"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Lead_Supplier"/>
@@ -15767,7 +15784,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Run_01_Voting_Request">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message"/>
-        <ns4:correspondsToVariable rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
+        <pp:correspondsToVariable rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
         <prov:wasGeneratedBy rdf:resource="https://in2use.com/process_model/Run_01_Send_And_Await_Vote"/>
         <has_payload rdf:resource="https://in2use.com/process_model/Run_01_Revised_Tender"/>
         <has_recipient rdf:resource="https://in2use.com/process_model/Invited_Partner"/>
@@ -15920,7 +15937,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Submitted_Tender_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Document_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Modeling detail: the copy or record produced by submission, distinct from the revised draft slot. No actual artifact is asserted.</rdfs:comment>
         <rdfs:label xml:lang="en">Submitted Tender Var</rdfs:label>
         <skos:altLabel xml:lang="en">Submitted tender artifact</skos:altLabel>
@@ -15932,7 +15949,7 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Supplier_Replaced_End">
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
         <rdfs:label xml:lang="en">Supplier Replaced End</rdfs:label>
         <skos:altLabel xml:lang="en">End after supplier replacement</skos:altLabel>
@@ -15944,10 +15961,10 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T11_Send_Tender_For_Voting_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Communication_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_postcondition rdf:resource="https://in2use.com/process_model/Tender_Vote_Wait_Completed"/>
         <rdfs:comment xml:lang="en">Corresponds to t11SendTenderForVotingTask. The send-and-await interpretation accounts for both the outgoing voting request and the returning vote drawn at this task. The branch is considered after the reply is available.</rdfs:comment>
         <rdfs:label xml:lang="en">T11 Send Tender For Voting Task</rdfs:label>
@@ -15973,11 +15990,11 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T12_Vote_For_Tender_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Review_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Voting_Request_Message_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Vote_To_Lead_Message_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Partner task t12VoteForTenderTask. Reviews the revised tender on receipt of the voting request, produces one decision-result slot and returns that decision to the lead supplier.</rdfs:comment>
         <rdfs:label xml:lang="en">T12 Vote For Tender Task</rdfs:label>
         <skos:altLabel xml:lang="en">Vote on tender submission</skos:altLabel>
@@ -16002,8 +16019,8 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T13_Replace_Supplier_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Partner_Replacement_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Replacement task on the rejection branch. The accompanying text describes inviting an alternative partner; Figure 8 terminates this branch without drawing a retry loop or a third participant lane.</rdfs:comment>
         <rdfs:label xml:lang="en">T13 Replace Supplier Task</rdfs:label>
         <skos:altLabel xml:lang="en">Replace supplier / invite an alternative partner</skos:altLabel>
@@ -16028,10 +16045,10 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T1_Create_Tender_Draft_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Drafting_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Call_For_Tender_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Call_For_Tender_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Lead-supplier task T1_Create_Tender_Draft_Task in Figure 8. Uses the external call for tender and produces the initial draft and its outgoing message.</rdfs:comment>
         <rdfs:label xml:lang="en">T1 Create Tender Draft Task</rdfs:label>
         <skos:altLabel xml:lang="en">Create tender draft</skos:altLabel>
@@ -16056,11 +16073,11 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T222_Make_Input_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Contribution_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Draft_To_Partner_Message_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Partner task t222MakeInputTask. Produces a distinct partner-contribution slot and sends that contribution to the lead supplier.</rdfs:comment>
         <rdfs:label xml:lang="en">T222 Make Input Task</rdfs:label>
         <skos:altLabel xml:lang="en">Provide input to the tender</skos:altLabel>
@@ -16085,11 +16102,11 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T2_Incorporate_Inputs_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Revision_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Contribution_To_Lead_Message_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Initial_Draft_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Contribution_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Lead-supplier incorporation task shown as t2IncorporteInputsTask in the figure. The local identifier corrects that spelling. Produces a new revised-tender slot instead of reusing the initial-draft output variable.</rdfs:comment>
         <rdfs:label xml:lang="en">T2 Incorporate Inputs Task</rdfs:label>
         <skos:altLabel xml:lang="en">Incorporate partner input</skos:altLabel>
@@ -16114,10 +16131,10 @@ SELECT ?response WHERE {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/T3_Submit_Tender_Task">
         <rdf:type rdf:resource="https://in2use.com/process_model/Submission_Step"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
-        <ns4:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
-        <ns4:hasOutputVar rdf:resource="https://in2use.com/process_model/Submitted_Tender_Var"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
+        <pp:hasInputVar rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
+        <pp:hasOutputVar rdf:resource="https://in2use.com/process_model/Submitted_Tender_Var"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <rdfs:comment xml:lang="en">Submission task on the approval branch. The modeled submitted-tender variable denotes the submitted copy or submission artifact; it is distinct from the revised draft slot.</rdfs:comment>
         <rdfs:label xml:lang="en">T3 Submit Tender Task</rdfs:label>
         <skos:altLabel xml:lang="en">Submit tender</skos:altLabel>
@@ -16155,8 +16172,8 @@ SELECT ?response WHERE {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Requirements_Acquisition"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Requirements_Acquisition"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:comment xml:lang="en">Unexpanded MultiStep in the supplied excerpt. Its detailed decomposition is intentionally unspecified; no empty or invented body Plan is asserted.</rdfs:comment>
         <rdfs:label xml:lang="en">Technical Design</rdfs:label>
         <skos:prefLabel xml:lang="en">Technical Design</skos:prefLabel>
@@ -16333,7 +16350,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Tender_Submitted_End">
         <rdf:type rdf:resource="https://in2use.com/process_model/End_Event_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_event_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
         <rdfs:label xml:lang="en">Tender Submitted End</rdfs:label>
         <skos:altLabel xml:lang="en">End after tender submission</skos:altLabel>
@@ -16671,8 +16688,8 @@ ASK {
         <rdf:type rdf:resource="http://purl.org/net/p-plan#MultiStep"/>
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Implementation"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Implementation"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Method_Omega"/>
         <rdfs:comment xml:lang="en">Unexpanded MultiStep in the supplied excerpt. Its detailed decomposition is intentionally unspecified; no empty or invented body Plan is asserted.</rdfs:comment>
         <rdfs:label xml:lang="en">Testing</rdfs:label>
         <skos:prefLabel xml:lang="en">Testing</skos:prefLabel>
@@ -16765,7 +16782,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Use_Case_Interviews">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
         <rdfs:label xml:lang="en">Use Case Interviews</rdfs:label>
         <skos:prefLabel xml:lang="en">Use Case Interviews</skos:prefLabel>
     </owl:NamedIndividual>
@@ -16789,8 +16806,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Use_Cases">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Expected Use Cases deliverable slot. Its asserted producer is the Create Use Cases MultiStep, as drawn. It is exposed by the containing MultiStep for review. Production by individual leaf Steps and actual document versions are not specified in this excerpt.</rdfs:comment>
         <rdfs:label xml:lang="en">Use Cases</rdfs:label>
         <skos:prefLabel xml:lang="en">Use Cases</skos:prefLabel>
@@ -16803,7 +16820,7 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/User_Wireframe_Interviews">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Wireframes_Plan"/>
         <rdfs:label xml:lang="en">User Wireframe Interviews</rdfs:label>
         <skos:prefLabel xml:lang="en">User Wireframe Interviews</skos:prefLabel>
     </owl:NamedIndividual>
@@ -16827,7 +16844,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Vote_To_Lead_Message_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Partner_Decision_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
@@ -16842,7 +16859,7 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Voting_Request_Message_Var">
         <rdf:type rdf:resource="https://in2use.com/process_model/Message_Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Tendering_Plan"/>
         <has_message_payload_variable rdf:resource="https://in2use.com/process_model/Revised_Tender_Var"/>
         <has_planned_receiver_role rdf:resource="https://in2use.com/process_model/Tendering_Partner_Role"/>
         <has_planned_sender_role rdf:resource="https://in2use.com/process_model/Tendering_Lead_Supplier_Role"/>
@@ -16857,8 +16874,8 @@ ASK {
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Wireframes">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Variable"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
-        <ns4:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Create_Detailed_Requirements_Plan"/>
+        <pp:isVariableOfPlan rdf:resource="https://in2use.com/process_model/Requirements_Acquisition_Plan"/>
         <rdfs:comment xml:lang="en">Expected Wireframes deliverable slot. Its asserted producer is the Create Wireframes MultiStep, as drawn. It is exposed by the containing MultiStep for review. Production by individual leaf Steps and actual document versions are not specified in this excerpt.</rdfs:comment>
         <rdfs:label xml:lang="en">Wireframes</rdfs:label>
         <skos:prefLabel xml:lang="en">Wireframes</skos:prefLabel>
@@ -16871,8 +16888,8 @@ ASK {
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Write_Use_Cases">
         <rdf:type rdf:resource="http://purl.org/net/p-plan#Step"/>
         <rdf:type rdf:resource="https://in2use.com/process_model/Task_Step"/>
-        <ns4:isPrecededBy rdf:resource="https://in2use.com/process_model/Use_Case_Interviews"/>
-        <ns4:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
+        <pp:isPrecededBy rdf:resource="https://in2use.com/process_model/Use_Case_Interviews"/>
+        <pp:isStepOfPlan rdf:resource="https://in2use.com/process_model/Create_Use_Cases_Plan"/>
         <rdfs:label xml:lang="en">Write Use Cases</rdfs:label>
         <skos:prefLabel xml:lang="en">Write Use Cases</skos:prefLabel>
     </owl:NamedIndividual>
@@ -17398,7 +17415,7 @@ ASK {
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Infers shared planned input between explicitly distinct collaboration steps in the same plan. Shared input does not by itself imply contention or an exclusive choice.</rdfs:comment>
         <rdfs:label xml:lang="en">Same Plan Shared Input</rdfs:label>
         <skos:altLabel>SamePlan_SharedInput</skos:altLabel>
@@ -17508,7 +17525,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Infers a candidate producer-to-consumer dependency when explicitly distinct collaboration steps in the same plan share an output/input variable. No branch or execution-order inference is made.</rdfs:comment>
         <rdfs:label xml:lang="en">Same Plan Flow Dependency</rdfs:label>
         <skos:altLabel>SamePlan_FlowDependency</skos:altLabel>
@@ -17618,7 +17635,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.start = b.start and a.end = b.end. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Equals Direct Dates</rdfs:label>
         <skos:altLabel>IntervalEquals_DirectDates</skos:altLabel>
@@ -17804,7 +17821,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: b.start &lt; a.start and a.end = b.end. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Finishes Direct Dates</rdfs:label>
         <skos:altLabel>IntervalFinishes_DirectDates</skos:altLabel>
@@ -17990,7 +18007,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.end = b.start. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Meets Direct Dates</rdfs:label>
         <skos:altLabel>IntervalMeets_DirectDates</skos:altLabel>
@@ -18161,7 +18178,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.start = b.start and a.end &lt; b.end. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Starts Direct Dates</rdfs:label>
         <skos:altLabel>IntervalStarts_DirectDates</skos:altLabel>
@@ -18347,7 +18364,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.start &lt; b.start &lt; a.end &lt; b.end. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Overlaps Direct Dates</rdfs:label>
         <skos:altLabel>IntervalOverlaps_DirectDates</skos:altLabel>
@@ -18548,7 +18565,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.end &lt; b.start. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Before Direct Dates</rdfs:label>
         <skos:altLabel>IntervalBefore_DirectDates</skos:altLabel>
@@ -18719,7 +18736,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">Allen interval relation: a.start &lt; b.start and b.end &lt; a.end. Compares time:inXSDDateTimeStamp values directly; both intervals must have beginning/end timestamps with start &lt; end. Equal timestamps may belong to distinct instant individuals. No instant-to-instant ordering is materialized. Inverse relations are supplied by the retained OWL-Time inverse-property axioms.</rdfs:comment>
         <rdfs:label xml:lang="en">Interval Contains Direct Dates</rdfs:label>
         <skos:altLabel>IntervalContains_DirectDates</skos:altLabel>
@@ -18905,7 +18922,7 @@ ASK {
         </swrl:head>
     </rdf:Description>
     <rdf:Description>
-        <ns11:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ns11:isRuleEnabled>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment xml:lang="en">SWRL equivalent of the standard PROV-O property chain: qualifiedAssociation / agent implies wasAssociatedWith. Retains the lightweight PROV subset and makes qualified agent/role/plan associations usable without adding a PROV property-chain axiom.</rdfs:comment>
         <rdfs:label xml:lang="en">Qualified Association Agent</rdfs:label>
         <skos:altLabel>QualifiedAssociation_Agent</skos:altLabel>
