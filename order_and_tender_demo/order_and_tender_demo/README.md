@@ -53,7 +53,7 @@ Then ask:
 | Has the partner voted, and has the lead received the reply? | The approval decision and reply exist by the cutoff; dated use by the lead has not occurred by that cutoff. |
 | What needs to happen to finish the current tender task? | The lead must receive/use the qualifying reply for the reviewed version, and the communication task must finish. |
 
-The SPARQL files provide reproducible answers if GraphTalker needs help constructing a query. They have been tested locally; this package has not been exercised in your live GraphTalker, AllegroGraph, or Protégé installation.
+The SPARQL files provide reproducible answers if GraphTalker needs help constructing a query. They have been tested locally; this package has not been exercised in your live GraphTalker, AllegroGraph, or Protégé installation. To see the results of the questions above and the GraphTalker responses see: [GraphTalker Workflow Snapshot]{https://github.com/mdebellis/process_model/blob/main/order_and_tender_demo/order_and_tender_demo/GraphTalker_Orders_and_Tender_thread.pdf)
 
 ## Queries
 
