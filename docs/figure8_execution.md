@@ -37,7 +37,7 @@ The five files in [queries/figure8_execution](../queries/figure8_execution/) can
 
 The historical cleanup checks reproduced 6 rows, 44 triples, 1 approval row, and 4 message rows on the then-current asserted source. Query 3 returned zero rows because the source excludes materialized Allen inferences. See [cleanup_verification.json](../validation/cleanup_verification.json) for that snapshot and [namespace_migration.json](../validation/namespace_migration.json) for the later migration checks.
 
-Query 2 projects `prov:wasAssociatedWith` from qualified associations for display; the supplied source stores the qualified associations. Query 4 matches the recorded outcome and performed Step; it does not execute a branch. Query 3 filters to Activities with Step correspondence so any reflexive `sulo:hasPart` inference does not add the overall run to the task-only view.
+Query 2 projects `prov:wasAssociatedWith` from qualified associations for display; the supplied source stores the qualified associations. Query 4 matches the recorded outcome and performed Step; it does not execute a branch. 
 
 Queries 1, 2, and 5 normalize date lexical values to `xsd:dateTime`; the SELECT queries also use DISTINCT. This prevents equivalent `dateTime`/`dateTimeStamp` literals in an inference export from duplicating display rows. It does not modify the stored timestamps or the SWRL rules.
 
