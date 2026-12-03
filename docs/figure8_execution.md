@@ -69,14 +69,14 @@ Query 02
 <br>
 
 ## Gruff timeline
-This currently isn't working, not sure why. 
+The Gruff Time Bar display remains unresolved in the tested installation. For some reason, it isn't working. These instructions are retained for troubleshooting; the separate timeline image illustrates the synthetic execution timings.
 1. Display the result graph from query 2, including the Activity date triples.
 2. Set **Visual Graph Options → Time Bar → Start Time Predicate** to `http://www.w3.org/ns/prov#startedAtTime`.
 3. Set **End Time Predicate** to `http://www.w3.org/ns/prov#endedAtTime`.
 4. Enable **View → Optional Graph View Panes → Show Time Bar**.
 5. Click the square Time Chart button on the time bar and sort by the earliest date.
 
-The timeline uses literal dates on Activities. `time:hasBeginning` and `time:hasEnd` instead point to Instant nodes, so use the PROV predicates for these settings. The [tender execution timeline](../docs/tender_execution_timeline.png) is an independent preview of the intended schedule, not a screenshot or verification of an installed Gruff UI. Times may be rendered in a local timezone by a viewer; the stored literals explicitly use UTC.
+The timeline uses literal dates on Activities. `time:hasBeginning` and `time:hasEnd` instead point to Instant nodes, so use the PROV predicates for these settings. The [tender execution timeline](../docs/tender_execution_timeline.png) is an independent preview of the synthetic execution timeline, not a screenshot or verification of an installed Gruff UI. Times may be rendered in a local timezone by a viewer; the stored literals explicitly use UTC.
 
 Menu reference: [Franz Gruff documentation, AllegroGraph 9.0.2](https://franz.com/agraph/support/documentation/9.0.2/gruff.html).
 
