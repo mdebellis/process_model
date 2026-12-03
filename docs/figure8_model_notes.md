@@ -50,7 +50,13 @@ The replacement branch ends where Figure 8 ends. No retry loop or additional par
 - `Voting_Request_Message_Var`: send-for-voting to partner vote; lead-supplier role to partner role; payload `Revised_Tender_Var`.
 - `Vote_To_Lead_Message_Var`: partner vote back to the send-and-await task; partner role to lead-supplier role; payload `Partner_Decision_Var`.
 
-The variables are planned message slots, not actual `Message` instances. `Message` payload links refer to separate planned document or decision variables. In an execution, `Message` and `Document_Version` individuals connect to these slots with `p-plan:correspondsToVariable`, as illustrated in the [synthetic execution](figure8_execution.md).
+The variables are planned message slots, not actual `Message` instances.
+Each `Message_Variable` links to a planned payload Variable through
+`has_message_payload_variable`. In an execution, a `Message` links through
+`has_payload` to an actual payload entity, such as a `Document_Version`
+or `Decision_Result`. The message and its payload connect to their
+respective planned Variables through `p-plan:correspondsToVariable`,
+as illustrated in the [synthetic execution](figure8_execution.md).
 
 ## Resource variables and versions
 
