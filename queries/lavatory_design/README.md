@@ -51,3 +51,8 @@ An optional `--combined ontologies/process_model_with_examples.rdf` checks that 
 <img width="882" height="707" alt="image" src="https://github.com/user-attachments/assets/786ddaac-5ef8-4a68-9d4b-7603c500be51" />
 
 ### Query 4 Deferral History
+
+<img width="1884" height="866" alt="image" src="https://github.com/user-attachments/assets/d58ef6e5-3490-4a18-aa98-43be728ac223" />
+
+### Query 5 Design Evidence Graph
+
