@@ -37,6 +37,13 @@ An optional `--combined ontologies/process_model_with_examples.rdf` checks that 
 
 ### Query 1 Design Execution
 
+
+
+
 <img width="698" height="749" alt="image" src="https://github.com/user-attachments/assets/24067bce-115f-4e9e-b778-9f76667567aa" />
 
 ### Query 2 Process Selection
+
+<img width="1094" height="631" alt="image" src="https://github.com/user-attachments/assets/8ac9cf78-4d8f-4c28-b9b2-49e245b16a4b" />
+
+### Query 3 Process 2 Graph
