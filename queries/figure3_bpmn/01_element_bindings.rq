@@ -1,0 +1,16 @@
+PREFIX pm: <https://in2use.com/process_model/>
+
+# All 101 representation elements, including those without domain bindings.
+# A diagram element, reusable specification, and project-specific example
+# remain distinct resources. Unbound columns do not imply an inferred mapping.
+SELECT ?source_file ?element_id ?bpmn_type ?specification ?example ?context
+WHERE {
+  ?model a pm:BPMN_Model ;
+      pm:has_bpmn_source_path ?source_file ;
+      pm:has_bpmn_element ?element .
+  ?element pm:has_bpmn_identifier ?element_id ; pm:has_bpmn_type ?bpmn_type .
+  OPTIONAL { ?element pm:has_semantic_reference ?specification . }
+  OPTIONAL { ?element pm:has_example_reference ?example . }
+  OPTIONAL { ?element pm:has_binding_context ?context . }
+}
+ORDER BY ?source_file ?element_id

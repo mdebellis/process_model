@@ -1,0 +1,1510 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Figure_3_Coordination_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Figure 3 Coordination BPMN Model"@en ;
+    skos:prefLabel "Figure 3 Coordination BPMN Model"@en ;
+    skos:scopeNote "A descriptive BPMN projection. Sequence flows remain diagram structure. No Activity, execution event, truth of a condition, or universal method precedence follows from importing this source."@en ;
+    pm:has_bpmn_element pm:Figure_3_Coordination_Adhoc_Note_Association_BPMN_Element,
+        pm:Figure_3_Coordination_Adhoc_Note_BPMN_Element,
+        pm:Figure_3_Coordination_Allocate_BPMN_Element,
+        pm:Figure_3_Coordination_End_BPMN_Element,
+        pm:Figure_3_Coordination_F01_BPMN_Element,
+        pm:Figure_3_Coordination_F02_BPMN_Element,
+        pm:Figure_3_Coordination_F03_BPMN_Element,
+        pm:Figure_3_Coordination_F04_BPMN_Element,
+        pm:Figure_3_Coordination_Identify_BPMN_Element,
+        pm:Figure_3_Coordination_Iterate_BPMN_Element,
+        pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_BPMN_Element,
+        pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Note_Association_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Note_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Object_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Output_BPMN_Element,
+        pm:Figure_3_Coordination_Process_BPMN_Element,
+        pm:Figure_3_Coordination_Record_BPMN_Element,
+        pm:Figure_3_Coordination_Selected_Work_BPMN_Element,
+        pm:Figure_3_Coordination_Selected_Work_Completion_Condition_BPMN_Element,
+        pm:Figure_3_Coordination_Start_BPMN_Element,
+        pm:Figure_3_Coordination_Transfer_BPMN_Element ;
+    pm:has_bpmn_source_digest "b6aa02539de2d123a409da77b8c5a6a8d8a2dbcc3837f15d9a7a99813fadef82"^^xsd:string ;
+    pm:has_bpmn_source_path "BPMN/figure3/Figure_3_Coordination.bpmn"^^xsd:string .
+
+pm:Figure_3_Design_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Figure 3 Design BPMN Model"@en ;
+    skos:prefLabel "Figure 3 Design BPMN Model"@en ;
+    skos:scopeNote "A descriptive BPMN projection. Sequence flows remain diagram structure. No Activity, execution event, truth of a condition, or universal method precedence follows from importing this source."@en ;
+    pm:has_bpmn_element pm:Figure_3_Design_Adequate_BPMN_Element,
+        pm:Figure_3_Design_End_BPMN_Element,
+        pm:Figure_3_Design_F01_BPMN_Element,
+        pm:Figure_3_Design_F02_BPMN_Element,
+        pm:Figure_3_Design_F03_BPMN_Element,
+        pm:Figure_3_Design_F04_BPMN_Element,
+        pm:Figure_3_Design_F05_BPMN_Element,
+        pm:Figure_3_Design_F06_BPMN_Element,
+        pm:Figure_3_Design_F07_BPMN_Element,
+        pm:Figure_3_Design_F08_BPMN_Element,
+        pm:Figure_3_Design_F09_BPMN_Element,
+        pm:Figure_3_Design_F09_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Design_F10_BPMN_Element,
+        pm:Figure_3_Design_F10_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Design_Merge_BPMN_Element,
+        pm:Figure_3_Design_Process_BPMN_Element,
+        pm:Figure_3_Design_Review_BPMN_Element,
+        pm:Figure_3_Design_Review_Note_Association_BPMN_Element,
+        pm:Figure_3_Design_Review_Note_BPMN_Element,
+        pm:Figure_3_Design_Specification_BPMN_Element,
+        pm:Figure_3_Design_Specification_Object_BPMN_Element,
+        pm:Figure_3_Design_Specification_Output_BPMN_Element,
+        pm:Figure_3_Design_Start_BPMN_Element,
+        pm:Figure_3_Design_T1_BPMN_Element,
+        pm:Figure_3_Design_T2_BPMN_Element,
+        pm:Figure_3_Design_T3_BPMN_Element,
+        pm:Figure_3_Design_T4_BPMN_Element,
+        pm:Figure_3_Design_T5_BPMN_Element ;
+    pm:has_bpmn_source_digest "55e3262c5186a092aa258edc9d6dc82a0f15cb96383ba3c15d9e6771d2ac087a"^^xsd:string ;
+    pm:has_bpmn_source_path "BPMN/figure3/Figure_3_Design.bpmn"^^xsd:string .
+
+pm:Figure_3_Operations_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Figure 3 Operations BPMN Model"@en ;
+    skos:prefLabel "Figure 3 Operations BPMN Model"@en ;
+    skos:scopeNote "A descriptive BPMN projection. Sequence flows remain diagram structure. No Activity, execution event, truth of a condition, or universal method precedence follows from importing this source."@en ;
+    pm:has_bpmn_element pm:Figure_3_Operations_Assemble_BPMN_Element,
+        pm:Figure_3_Operations_Assess_Inputs_BPMN_Element,
+        pm:Figure_3_Operations_Assess_Make_BPMN_Element,
+        pm:Figure_3_Operations_Coordinate_Start_BPMN_Element,
+        pm:Figure_3_Operations_Deliver_BPMN_Element,
+        pm:Figure_3_Operations_End_BPMN_Element,
+        pm:Figure_3_Operations_F01_BPMN_Element,
+        pm:Figure_3_Operations_F02_BPMN_Element,
+        pm:Figure_3_Operations_F03_BPMN_Element,
+        pm:Figure_3_Operations_F03_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F04_BPMN_Element,
+        pm:Figure_3_Operations_F04_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F05_BPMN_Element,
+        pm:Figure_3_Operations_F06_BPMN_Element,
+        pm:Figure_3_Operations_F06_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F07_BPMN_Element,
+        pm:Figure_3_Operations_F08_BPMN_Element,
+        pm:Figure_3_Operations_F09_BPMN_Element,
+        pm:Figure_3_Operations_F10_BPMN_Element,
+        pm:Figure_3_Operations_F10_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F11_BPMN_Element,
+        pm:Figure_3_Operations_F11_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F12_BPMN_Element,
+        pm:Figure_3_Operations_F13_BPMN_Element,
+        pm:Figure_3_Operations_F13_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F14_BPMN_Element,
+        pm:Figure_3_Operations_F15_BPMN_Element,
+        pm:Figure_3_Operations_F16_BPMN_Element,
+        pm:Figure_3_Operations_F16_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F17_BPMN_Element,
+        pm:Figure_3_Operations_F17_Condition_Expression_BPMN_Element,
+        pm:Figure_3_Operations_F18_BPMN_Element,
+        pm:Figure_3_Operations_F19_BPMN_Element,
+        pm:Figure_3_Operations_Input_Evidence_BPMN_Element,
+        pm:Figure_3_Operations_Input_Evidence_Definition_BPMN_Element,
+        pm:Figure_3_Operations_Input_Evidence_Definition_Condition_BPMN_Element,
+        pm:Figure_3_Operations_Inputs_Ready_BPMN_Element,
+        pm:Figure_3_Operations_Last_Assembly_BPMN_Element,
+        pm:Figure_3_Operations_Make_Evidence_BPMN_Element,
+        pm:Figure_3_Operations_Make_Evidence_Definition_BPMN_Element,
+        pm:Figure_3_Operations_Make_Evidence_Definition_Condition_BPMN_Element,
+        pm:Figure_3_Operations_Make_Part_BPMN_Element,
+        pm:Figure_3_Operations_Make_Ready_BPMN_Element,
+        pm:Figure_3_Operations_Next_Stage_BPMN_Element,
+        pm:Figure_3_Operations_Process_BPMN_Element,
+        pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element,
+        pm:Figure_3_Operations_Scope_Note_Association_BPMN_Element,
+        pm:Figure_3_Operations_Scope_Note_BPMN_Element,
+        pm:Figure_3_Operations_Start_BPMN_Element,
+        pm:Figure_3_Operations_Wait_Note_BPMN_Element ;
+    pm:has_bpmn_source_digest "67d0ef827940972a52586edd0209ffb431a74b0a28125020234ecab01319f0ea"^^xsd:string ;
+    pm:has_bpmn_source_path "BPMN/figure3/Figure_3_Operations.bpmn"^^xsd:string .
+
+pm:has_binding_context a owl:ObjectProperty ;
+    rdfs:label "has binding context"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pp:Plan ;
+    owl:inverseOf pm:is_binding_context_of ;
+    skos:definition "Identifies the plan supplying this element's single example binding in mapping profile version 1. Multiple example contexts require separate binding records in a future profile."@en ;
+    skos:prefLabel "has binding context"@en .
+
+pm:has_bpmn_attributes a owl:DatatypeProperty ;
+    rdfs:label "has bpmn attributes"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range xsd:string ;
+    skos:definition "Canonical JSON for supported native non-reference XML attributes, preserving gateway direction, ad-hoc ordering, loop flags and executable status. This is technical metadata, not an ontology label."@en ;
+    skos:prefLabel "has bpmn attributes"@en .
+
+pm:has_bpmn_called_process a owl:ObjectProperty ;
+    rdfs:label "has bpmn called process"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_bpmn_called_process_of ;
+    skos:definition "Resolves a BPMN callActivity calledElement QName to a process element in this explicitly loaded file set."@en ;
+    skos:prefLabel "has bpmn called process"@en .
+
+pm:has_bpmn_data_object a owl:ObjectProperty ;
+    rdfs:label "has bpmn data object"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_bpmn_data_object_of ;
+    skos:definition "Preserves the dataObjectRef of a BPMN Data Object Reference."@en ;
+    skos:prefLabel "has bpmn data object"@en .
+
+pm:has_bpmn_documentation a owl:DatatypeProperty ;
+    rdfs:label "has bpmn documentation"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    skos:definition "Source English BPMN documentation, including plain-language condition specifications. It is not an executable expression."@en ;
+    skos:prefLabel "has bpmn documentation"@en .
+
+pm:has_bpmn_element a owl:ObjectProperty ;
+    rdfs:label "has bpmn element"@en ;
+    rdfs:domain pm:BPMN_Model ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_bpmn_element_of ;
+    skos:definition "Includes a source BPMN element in this source document; not a process execution part."@en ;
+    skos:prefLabel "has bpmn element"@en .
+
+pm:has_bpmn_expression_text a owl:DatatypeProperty ;
+    rdfs:label "has bpmn expression text"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range xsd:string ;
+    skos:definition "Literal expression body, if supplied by the BPMN source. No expression is synthesized from documentation."@en ;
+    skos:prefLabel "has bpmn expression text"@en .
+
+pm:has_bpmn_identifier a owl:DatatypeProperty ;
+    rdfs:label "has bpmn identifier"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range xsd:string ;
+    skos:definition "The stable source XML id, retained as a technical identifier."@en ;
+    skos:prefLabel "has bpmn identifier"@en .
+
+pm:has_bpmn_metadata a owl:DatatypeProperty ;
+    rdfs:label "has bpmn metadata"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range xsd:string ;
+    skos:definition "Canonical source JSON metadata for a prefixed Text Annotation. Mapping metadata is represented through explicit RDF predicates instead."@en ;
+    skos:prefLabel "has bpmn metadata"@en .
+
+pm:has_bpmn_name a owl:DatatypeProperty ;
+    rdfs:label "has bpmn name"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    skos:definition "The original display name in the source diagram, separate from the ontology label."@en ;
+    skos:prefLabel "has bpmn name"@en .
+
+pm:has_bpmn_source a owl:ObjectProperty ;
+    rdfs:label "has bpmn source"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_bpmn_source_of ;
+    skos:definition "Preserves a sourceRef of a BPMN flow or association. Its meaning depends on the BPMN element type; it is not an execution precedence assertion."@en ;
+    skos:prefLabel "has bpmn source"@en .
+
+pm:has_bpmn_source_digest a owl:DatatypeProperty ;
+    rdfs:label "has bpmn source digest"@en ;
+    rdfs:domain pm:BPMN_Model ;
+    rdfs:range xsd:string ;
+    skos:definition "The SHA-256 digest of the BPMN source bytes used for this graph projection."@en ;
+    skos:prefLabel "has bpmn source digest"@en .
+
+pm:has_bpmn_source_path a owl:DatatypeProperty ;
+    rdfs:label "has bpmn source path"@en ;
+    rdfs:domain pm:BPMN_Model ;
+    rdfs:range xsd:string ;
+    skos:definition "The repository-relative path of the authoritative editable BPMN source."@en ;
+    skos:prefLabel "has bpmn source path"@en .
+
+pm:has_bpmn_target a owl:ObjectProperty ;
+    rdfs:label "has bpmn target"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_bpmn_target_of ;
+    skos:definition "Preserves a targetRef of a BPMN flow or association. It does not imply that the target has started or is ready."@en ;
+    skos:prefLabel "has bpmn target"@en .
+
+pm:has_bpmn_text a owl:DatatypeProperty ;
+    rdfs:label "has bpmn text"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    skos:definition "The visible English text of a BPMN Text Annotation, including its controlled prefix."@en ;
+    skos:prefLabel "has bpmn text"@en .
+
+pm:has_bpmn_type a owl:DatatypeProperty ;
+    rdfs:label "has bpmn type"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range xsd:string ;
+    skos:definition "The exact local BPMN XML element name, such as exclusiveGateway or sequenceFlow."@en ;
+    skos:prefLabel "has bpmn type"@en .
+
+pm:has_contained_bpmn_element a owl:ObjectProperty ;
+    rdfs:label "has contained bpmn element"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    owl:inverseOf pm:is_contained_bpmn_element_of ;
+    skos:definition "Preserves immediate BPMN XML containment, including subprocess tasks, event definitions, and condition expressions."@en ;
+    skos:prefLabel "has contained bpmn element"@en .
+
+pm:has_example_reference a owl:ObjectProperty ;
+    rdfs:label "has example reference"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:Process_Specification_Object ;
+    owl:inverseOf pm:is_example_reference_of ;
+    skos:definition "Links a generic BPMN representation to a bounded example specification in the stated binding context. This is an illustration, not identity or complete equivalence."@en ;
+    skos:prefLabel "has example reference"@en .
+
+pm:has_semantic_reference a owl:ObjectProperty ;
+    rdfs:label "has semantic reference"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:Process_Specification_Object ;
+    owl:inverseOf pm:is_semantic_reference_of ;
+    skos:definition "Links a BPMN representation to the reusable specification it explicitly denotes. It does not identify the two resources or copy BPMN control flow onto the specification."@en ;
+    skos:prefLabel "has semantic reference"@en .
+
+pm:Figure_3_Design_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Process BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Process BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Adapted from the T1-T5 overview in Figure 3 of A Collaboration Design Method for Manufacturing Supply Chains. The fixed overview sequence follows the diagram; the explicit review task and revision loop are proposals. The underlying method may revisit individual decisions rather than restart every task. T5 defines or defers coordination choices; operational coordination can occur later. This is a descriptive, non-executable review model. Conditions are plain-language specifications, not deployment expressions. No actual execution is asserted. T4 and T5 are optional and context dependent in Table 3. This overview retains the paper-oriented presentation order; its sequence flows are recorded as diagram structure, not as universal precedence axioms on the methodology steps."@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_Process"^^xsd:string ;
+    pm:has_bpmn_name "Design a collaboration"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Design_Adequate_BPMN_Element,
+        pm:Figure_3_Design_End_BPMN_Element,
+        pm:Figure_3_Design_F01_BPMN_Element,
+        pm:Figure_3_Design_F02_BPMN_Element,
+        pm:Figure_3_Design_F03_BPMN_Element,
+        pm:Figure_3_Design_F04_BPMN_Element,
+        pm:Figure_3_Design_F05_BPMN_Element,
+        pm:Figure_3_Design_F06_BPMN_Element,
+        pm:Figure_3_Design_F07_BPMN_Element,
+        pm:Figure_3_Design_F08_BPMN_Element,
+        pm:Figure_3_Design_F09_BPMN_Element,
+        pm:Figure_3_Design_F10_BPMN_Element,
+        pm:Figure_3_Design_Merge_BPMN_Element,
+        pm:Figure_3_Design_Review_BPMN_Element,
+        pm:Figure_3_Design_Review_Note_Association_BPMN_Element,
+        pm:Figure_3_Design_Review_Note_BPMN_Element,
+        pm:Figure_3_Design_Specification_BPMN_Element,
+        pm:Figure_3_Design_Specification_Object_BPMN_Element,
+        pm:Figure_3_Design_Start_BPMN_Element,
+        pm:Figure_3_Design_T1_BPMN_Element,
+        pm:Figure_3_Design_T2_BPMN_Element,
+        pm:Figure_3_Design_T3_BPMN_Element,
+        pm:Figure_3_Design_T4_BPMN_Element,
+        pm:Figure_3_Design_T5_BPMN_Element ;
+    pm:has_example_reference pm:Lavatory_Design_Plan ;
+    pm:has_semantic_reference pm:Collaboration_Design_Methodology .
+
+pm:Figure_3_Operations_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Process BPMN Element"@en ;
+    rdfs:comment """Unknown = insufficient evidence.
+Conditional events wait for relevant evidence to change before reassessment."""@en ;
+    skos:prefLabel "Figure 3 Operations Process BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Interpretation of the operational portion of Figure 3. A selected MakePart route feeds a selected assembly stage; supplier-specific parallel production and interactions are abstracted. Ready means required conditions have sufficient positive evidence, Not ready means known unmet conditions, and Unknown means insufficient evidence. Error and conflicting-evidence handling, cancellation and escalation require further agreement. Resolving coordination or receiving a notice does not itself establish readiness. The completion of every task is a specification of intended behavior, not an assertion that work has occurred. This is a descriptive, non-executable review model. Conditions are plain-language specifications, not deployment expressions. No actual execution is asserted."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Process"^^xsd:string ;
+    pm:has_bpmn_name "Carry out a collaboration"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_Assemble_BPMN_Element,
+        pm:Figure_3_Operations_Assess_Inputs_BPMN_Element,
+        pm:Figure_3_Operations_Assess_Make_BPMN_Element,
+        pm:Figure_3_Operations_Coordinate_Start_BPMN_Element,
+        pm:Figure_3_Operations_Deliver_BPMN_Element,
+        pm:Figure_3_Operations_End_BPMN_Element,
+        pm:Figure_3_Operations_F01_BPMN_Element,
+        pm:Figure_3_Operations_F02_BPMN_Element,
+        pm:Figure_3_Operations_F03_BPMN_Element,
+        pm:Figure_3_Operations_F04_BPMN_Element,
+        pm:Figure_3_Operations_F05_BPMN_Element,
+        pm:Figure_3_Operations_F06_BPMN_Element,
+        pm:Figure_3_Operations_F07_BPMN_Element,
+        pm:Figure_3_Operations_F08_BPMN_Element,
+        pm:Figure_3_Operations_F09_BPMN_Element,
+        pm:Figure_3_Operations_F10_BPMN_Element,
+        pm:Figure_3_Operations_F11_BPMN_Element,
+        pm:Figure_3_Operations_F12_BPMN_Element,
+        pm:Figure_3_Operations_F13_BPMN_Element,
+        pm:Figure_3_Operations_F14_BPMN_Element,
+        pm:Figure_3_Operations_F15_BPMN_Element,
+        pm:Figure_3_Operations_F16_BPMN_Element,
+        pm:Figure_3_Operations_F17_BPMN_Element,
+        pm:Figure_3_Operations_F18_BPMN_Element,
+        pm:Figure_3_Operations_F19_BPMN_Element,
+        pm:Figure_3_Operations_Input_Evidence_BPMN_Element,
+        pm:Figure_3_Operations_Inputs_Ready_BPMN_Element,
+        pm:Figure_3_Operations_Last_Assembly_BPMN_Element,
+        pm:Figure_3_Operations_Make_Evidence_BPMN_Element,
+        pm:Figure_3_Operations_Make_Part_BPMN_Element,
+        pm:Figure_3_Operations_Make_Ready_BPMN_Element,
+        pm:Figure_3_Operations_Next_Stage_BPMN_Element,
+        pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element,
+        pm:Figure_3_Operations_Scope_Note_Association_BPMN_Element,
+        pm:Figure_3_Operations_Scope_Note_BPMN_Element,
+        pm:Figure_3_Operations_Start_BPMN_Element,
+        pm:Figure_3_Operations_Wait_Note_BPMN_Element ;
+    pm:has_example_reference pm:Lavatory_Collaboration_Plan .
+
+pm:is_binding_context_of a owl:ObjectProperty ;
+    rdfs:label "is binding context of"@en ;
+    rdfs:domain pp:Plan ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has binding context."@en ;
+    skos:prefLabel "is binding context of"@en .
+
+pm:is_bpmn_called_process_of a owl:ObjectProperty ;
+    rdfs:label "is bpmn called process of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has bpmn called process."@en ;
+    skos:prefLabel "is bpmn called process of"@en .
+
+pm:is_bpmn_data_object_of a owl:ObjectProperty ;
+    rdfs:label "is bpmn data object of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has bpmn data object."@en ;
+    skos:prefLabel "is bpmn data object of"@en .
+
+pm:is_bpmn_element_of a owl:ObjectProperty ;
+    rdfs:label "is bpmn element of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Model ;
+    skos:definition "The inverse of has bpmn element."@en ;
+    skos:prefLabel "is bpmn element of"@en .
+
+pm:is_bpmn_source_of a owl:ObjectProperty ;
+    rdfs:label "is bpmn source of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has bpmn source."@en ;
+    skos:prefLabel "is bpmn source of"@en .
+
+pm:is_bpmn_target_of a owl:ObjectProperty ;
+    rdfs:label "is bpmn target of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has bpmn target."@en ;
+    skos:prefLabel "is bpmn target of"@en .
+
+pm:is_contained_bpmn_element_of a owl:ObjectProperty ;
+    rdfs:label "is contained bpmn element of"@en ;
+    rdfs:domain pm:BPMN_Element ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has contained bpmn element."@en ;
+    skos:prefLabel "is contained bpmn element of"@en .
+
+pm:is_example_reference_of a owl:ObjectProperty ;
+    rdfs:label "is example reference of"@en ;
+    rdfs:domain pm:Process_Specification_Object ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has example reference."@en ;
+    skos:prefLabel "is example reference of"@en .
+
+pm:is_semantic_reference_of a owl:ObjectProperty ;
+    rdfs:label "is semantic reference of"@en ;
+    rdfs:domain pm:Process_Specification_Object ;
+    rdfs:range pm:BPMN_Element ;
+    skos:definition "The inverse of has semantic reference."@en ;
+    skos:prefLabel "is semantic reference of"@en .
+
+pm:Figure_3_Coordination_Adhoc_Note_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Adhoc Note Association BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Adhoc Note Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Adhoc_Note_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Selected_Work_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Adhoc_Note_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Figure_3_Coordination_Allocate_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Allocate BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Allocate BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Choose or negotiate allocation among competing consumers, for example through bidding, voting or prioritization. Allocation policy, unsuccessful consumers and release/replenishment are open issues."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Allocate"^^xsd:string ;
+    pm:has_bpmn_name """Prioritize resource
+(shared input)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:Figure_3_Coordination_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination F01 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Identify_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Coordination_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination F02 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Identify_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Selected_Work_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Coordination_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination F03 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Selected_Work_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Record_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Coordination_F04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination F04 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination F04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_F04"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Record_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Coordination_Iterate_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Iterate BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Iterate BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Repeated collaborative work on a shared output. Individual producer exchanges, versions and acceptance evidence are abstracted; this is distinct from advancing to the next assembly stage."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Iterate"^^xsd:string ;
+    pm:has_bpmn_name """Iterate assembly
+(shared output)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_BPMN_Element .
+
+pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Iterate Standard Loop Characteristics BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Iterate Standard Loop Characteristics BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"testBefore\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Iterate_Standard_Loop_Characteristics"^^xsd:string ;
+    pm:has_bpmn_type "standardLoopCharacteristics"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition_BPMN_Element .
+
+pm:Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Iterate Standard Loop Characteristics Loop Condition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Iterate Standard Loop Characteristics Loop Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Further shared-output iteration is required."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition"^^xsd:string ;
+    pm:has_bpmn_type "loopCondition"^^xsd:string .
+
+pm:Figure_3_Coordination_Outcome_Note_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Outcome Note Association BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Outcome Note Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Outcome_Note_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Coordination_Outcome_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Outcome_Note_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Figure_3_Coordination_Outcome_Output_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Outcome Output BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Outcome Output BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Outcome_Output"^^xsd:string ;
+    pm:has_bpmn_target pm:Figure_3_Coordination_Outcome_BPMN_Element ;
+    pm:has_bpmn_type "dataOutputAssociation"^^xsd:string .
+
+pm:Figure_3_Coordination_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Process BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Process BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Detail called by Figure_3_Operations.bpmn. The paper names flow, shared-output and shared-input mechanisms but does not specify exclusivity, ordering, concurrency or complete return paths. This review interpretation uses an ad-hoc subprocess to permit selection and combination without asserting an exclusive choice. Parallel ordering permits overlap but does not require it; the allowed ordering and concurrency need expert review. Completion records outcomes and evidence before the caller reassesses readiness. This subprocess is not a resource-allocation engine. This is a descriptive, non-executable review model. Conditions are plain-language specifications, not deployment expressions. No actual execution is asserted."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Process"^^xsd:string ;
+    pm:has_bpmn_name "Resolve resource dependencies"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Coordination_End_BPMN_Element,
+        pm:Figure_3_Coordination_F01_BPMN_Element,
+        pm:Figure_3_Coordination_F02_BPMN_Element,
+        pm:Figure_3_Coordination_F03_BPMN_Element,
+        pm:Figure_3_Coordination_F04_BPMN_Element,
+        pm:Figure_3_Coordination_Identify_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Note_Association_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Note_BPMN_Element,
+        pm:Figure_3_Coordination_Outcome_Object_BPMN_Element,
+        pm:Figure_3_Coordination_Record_BPMN_Element,
+        pm:Figure_3_Coordination_Selected_Work_BPMN_Element,
+        pm:Figure_3_Coordination_Start_BPMN_Element .
+
+pm:Figure_3_Coordination_Selected_Work_Completion_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Selected Work Completion Condition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Selected Work Completion Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Selected coordination work is complete and its outcomes are available for recording."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Selected_Work_Completion_Condition"^^xsd:string ;
+    pm:has_bpmn_type "completionCondition"^^xsd:string .
+
+pm:Figure_3_Coordination_Transfer_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Transfer BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Transfer BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Coordinate passage of a specific resource from producer to consumer. Notification, testing and transfer can be refined later. A physical transfer is work, not itself a BPMN message."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Transfer"^^xsd:string ;
+    pm:has_bpmn_name """Transfer resource
+(flow dependency)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Transfer_Frame .
+
+pm:Figure_3_Design_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F01 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_Merge_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F02 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_Merge_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_T1_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F03 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_T1_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_T2_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F04 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F04"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_T2_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_T3_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F05_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F05 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F05 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F05"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_T3_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_T4_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F06_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F06 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F06 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F06"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_T4_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_T5_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F07_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F07 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F07 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F07"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_T5_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_Review_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F08_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F08 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F08 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F08"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_Review_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_Adequate_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Design_F09_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F09 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F09 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F09"^^xsd:string ;
+    pm:has_bpmn_name "Yes"@en ;
+    pm:has_bpmn_source pm:Figure_3_Design_Adequate_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Design_F09_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Design_F09_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F09 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F09 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Specification is adequate for use"@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_F09_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Design_F10_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F10 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design F10 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Specification requires revision"@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_F10_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Design_Review_Note_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Review Note Association BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Review Note Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Review_Note_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Design_F10_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_Review_Note_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Figure_3_Design_Specification_Output_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Specification Output BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Specification Output BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Specification_Output"^^xsd:string ;
+    pm:has_bpmn_target pm:Figure_3_Design_Specification_BPMN_Element ;
+    pm:has_bpmn_type "dataOutputAssociation"^^xsd:string .
+
+pm:Figure_3_Operations_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F01 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Make_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F02 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Assess_Make_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Make_Ready_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F03 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F03"^^xsd:string ;
+    pm:has_bpmn_name "Ready"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Make_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Make_Part_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F03_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F03_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F03 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F03 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Manufacturing_Readiness = 'Ready'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F03_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F04 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F04"^^xsd:string ;
+    pm:has_bpmn_name "Not ready"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Make_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Coordinate_Start_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F04_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F04_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F04 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F04 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Manufacturing_Readiness = 'Not_Ready'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F04_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F05_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F05 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F05 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F05"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Coordinate_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Make_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F06_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F06 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F06 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F06"^^xsd:string ;
+    pm:has_bpmn_name "Unknown"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Make_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Make_Evidence_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F06_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F06_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F06 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F06 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Manufacturing_Readiness = 'Unknown'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F06_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F07_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F07 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F07 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F07"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Make_Evidence_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Make_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F08_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F08 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F08 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F08"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Make_Part_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F09_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F09 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F09 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F09"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Assess_Inputs_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Inputs_Ready_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F10_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F10 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F10 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F10"^^xsd:string ;
+    pm:has_bpmn_name "Ready"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Inputs_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assemble_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F10_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F10_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F10 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F10 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Assembly_Input_Readiness = 'Ready'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F10_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F11_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F11 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F11 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F11"^^xsd:string ;
+    pm:has_bpmn_name "Not ready"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Inputs_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F11_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F11_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F11 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F11 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Assembly_Input_Readiness = 'Not_Ready'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F11_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F12_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F12 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F12 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F12"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F13_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F13 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F13 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F13"^^xsd:string ;
+    pm:has_bpmn_name "Unknown"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Inputs_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Input_Evidence_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F13_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F13_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F13 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F13 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Assembly_Input_Readiness = 'Unknown'"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F13_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F14_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F14 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F14 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F14"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Input_Evidence_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F15_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F15 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F15 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F15"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Assemble_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Last_Assembly_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F16_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F16 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F16 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F16"^^xsd:string ;
+    pm:has_bpmn_name "Yes"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Last_Assembly_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Deliver_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F16_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F16_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F16 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F16 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "The selected stage is the final assembly stage"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F16_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F17_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F17 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F17 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F17"^^xsd:string ;
+    pm:has_bpmn_name "No"@en ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Last_Assembly_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Next_Stage_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_F17_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Operations_F17_Condition_Expression_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F17 Condition Expression BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F17 Condition Expression BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Further assembly stages are required"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F17_Condition_Expression"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Figure_3_Operations_F18_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F18 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F18 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F18"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Next_Stage_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Assess_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_F19_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations F19 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations F19 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_F19"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Deliver_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Figure_3_Operations_Input_Evidence_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Input Evidence Definition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Input Evidence Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Input_Evidence_Definition"^^xsd:string ;
+    pm:has_bpmn_type "conditionalEventDefinition"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_Input_Evidence_Definition_Condition_BPMN_Element .
+
+pm:Figure_3_Operations_Input_Evidence_Definition_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Input Evidence Definition Condition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Input Evidence Definition Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Relevant evidence about inputs for the selected assembly stage has changed since the preceding assessment"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Input_Evidence_Definition_Condition"^^xsd:string ;
+    pm:has_bpmn_type "condition"^^xsd:string .
+
+pm:Figure_3_Operations_Make_Evidence_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Make Evidence Definition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Make Evidence Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Make_Evidence_Definition"^^xsd:string ;
+    pm:has_bpmn_type "conditionalEventDefinition"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_Make_Evidence_Definition_Condition_BPMN_Element .
+
+pm:Figure_3_Operations_Make_Evidence_Definition_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Make Evidence Definition Condition BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Make Evidence Definition Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Relevant manufacturing-readiness evidence has changed since the preceding assessment"@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Make_Evidence_Definition_Condition"^^xsd:string ;
+    pm:has_bpmn_type "condition"^^xsd:string .
+
+pm:Figure_3_Operations_Scope_Note_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Scope Note Association BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Scope Note Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Scope_Note_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Operations_Scope_Note_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Figure_3_Operations_Wait_Note_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Wait Note BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Wait Note BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Wait_Note"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Figure_3_Operations_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Unknown = insufficient evidence.
+Conditional events wait for relevant evidence to change before reassessment."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Figure_3_Coordination_Adhoc_Note_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Adhoc Note BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Adhoc Note BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Adhoc_Note"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Figure_3_Coordination_Selected_Work\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Ad hoc: applicable work can be selected, combined or repeated.
+Ordering, overlap and the completion rule are proposals for review."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Figure_3_Coordination_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination End BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_End"^^xsd:string ;
+    pm:has_bpmn_name """Return for readiness
+reassessment"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Figure_3_Coordination_Outcome_Note_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Outcome Note BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Outcome Note BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Outcome_Note"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Figure_3_Coordination_Outcome\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Recorded outcome does not guarantee resource availability.
+The operational view checks readiness again."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Figure_3_Coordination_Outcome_Object_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Outcome Object BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Outcome Object BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Outcome_Object"^^xsd:string ;
+    pm:has_bpmn_type "dataObject"^^xsd:string .
+
+pm:Figure_3_Coordination_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Start BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Start"^^xsd:string ;
+    pm:has_bpmn_name """Coordination
+required"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Figure_3_Design_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design End BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_End"^^xsd:string ;
+    pm:has_bpmn_name """Specification ready
+for use"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Figure_3_Design_F10_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design F10 BPMN Element"@en ;
+    rdfs:comment """Review proposal: revisit affected design decisions.
+The return to T1 is an overview shorthand, not a requirement to redo all work."""@en ;
+    skos:prefLabel "Figure 3 Design F10 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_F10"^^xsd:string ;
+    pm:has_bpmn_name "Revise"@en ;
+    pm:has_bpmn_source pm:Figure_3_Design_Adequate_BPMN_Element ;
+    pm:has_bpmn_target pm:Figure_3_Design_Merge_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Design_F10_Condition_Expression_BPMN_Element .
+
+pm:Figure_3_Design_Review_Note_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Review Note BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Review Note BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Review_Note"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Figure_3_Design_F10\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Review proposal: revisit affected design decisions.
+The return to T1 is an overview shorthand, not a requirement to redo all work."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Figure_3_Design_Specification_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Specification BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Specification BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_data_object pm:Figure_3_Design_Specification_Object_BPMN_Element ;
+    pm:has_bpmn_identifier "Figure_3_Design_Specification"^^xsd:string ;
+    pm:has_bpmn_name """Collaboration
+specification"""@en ;
+    pm:has_bpmn_type "dataObjectReference"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Collaboration_Specification_Var .
+
+pm:Figure_3_Design_Specification_Object_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Specification Object BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Specification Object BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Specification_Object"^^xsd:string ;
+    pm:has_bpmn_type "dataObject"^^xsd:string .
+
+pm:Figure_3_Design_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Start BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Start"^^xsd:string ;
+    pm:has_bpmn_name "Collaboration required"@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Figure_3_Operations_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations End BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_End"^^xsd:string ;
+    pm:has_bpmn_name """Delivery step
+completed"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Figure_3_Operations_Scope_Note_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Scope Note BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Scope Note BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Scope_Note"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Figure_3_Operations_Resolve_Dependencies\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: The coordination detail allows several mechanisms.
+Its completion returns to readiness assessment.
+Supplier message contracts and escalation remain open."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Figure_3_Operations_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Start BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Start"^^xsd:string ;
+    pm:has_bpmn_name """Operational work
+required"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Figure_3_Coordination_Identify_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Identify BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Identify BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Identify dependencies for the selected resources and assembly stage. Several dependency types may apply at once."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Identify"^^xsd:string ;
+    pm:has_bpmn_name """Identify applicable
+dependencies"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:Figure_3_Coordination_Outcome_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Outcome BPMN Element"@en ;
+    rdfs:comment """Recorded outcome does not guarantee resource availability.
+The operational view checks readiness again."""@en ;
+    skos:prefLabel "Figure 3 Coordination Outcome BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_data_object pm:Figure_3_Coordination_Outcome_Object_BPMN_Element ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Outcome"^^xsd:string ;
+    pm:has_bpmn_name """Coordination outcome
+and evidence"""@en ;
+    pm:has_bpmn_type "dataObjectReference"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Transfer_Decision_Var .
+
+pm:Figure_3_Coordination_Record_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Record BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Coordination Record BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Added explicit record of the outcome. Completed coordination can leave readiness unresolved; the operational process reassesses it."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Record"^^xsd:string ;
+    pm:has_bpmn_name """Record coordination
+outcome and evidence"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Coordination_Outcome_Output_BPMN_Element .
+
+pm:Figure_3_Design_Review_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Review BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Review BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Added review step for discussion. Reviewers assess whether the current specification is adequate for use; readiness for use is distinct from process completion."@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_Review"^^xsd:string ;
+    pm:has_bpmn_name """Review collaboration
+specification"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Design_Specification_Output_BPMN_Element .
+
+pm:Figure_3_Design_T1_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design T1 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design T1 BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_T1"^^xsd:string ;
+    pm:has_bpmn_name """Decompose goals
+(T1)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Design_Decompose_Goals ;
+    pm:has_semantic_reference pm:B2B_Decompose_Goals .
+
+pm:Figure_3_Design_T2_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design T2 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design T2 BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_T2"^^xsd:string ;
+    pm:has_bpmn_name """Assign suppliers
+to subgoals (T2)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    pm:has_semantic_reference pm:B2B_Assign_Subgoals_To_Suppliers .
+
+pm:Figure_3_Design_T3_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design T3 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design T3 BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_T3"^^xsd:string ;
+    pm:has_bpmn_name """Operationalize
+subgoals (T3)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Design_Operationalize_Subgoals ;
+    pm:has_semantic_reference pm:B2B_Operationalize_Subgoals .
+
+pm:Figure_3_Design_T4_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design T4 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design T4 BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "T4 is optional in Table 3: assess whether further decomposition is needed. The fixed sequence in this descriptive overview is not a requirement to decompose every selected process. A detailed executable process would need an explicit bypass or equivalent decision logic."@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_T4"^^xsd:string ;
+    pm:has_bpmn_name """Decompose processes
+(T4)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Design_Decompose_Processes ;
+    pm:has_semantic_reference pm:B2B_Decompose_Processes .
+
+pm:Figure_3_Design_T5_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design T5 BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design T5 BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Design_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Specify known coordination arrangements and identify decisions deferred until operational circumstances are known. This does not mean all coordination is completed at design time. T5 is optional in Table 3. Record deferral only when some operationalization decision is intentionally left open; a deferred decision is not a completed coordination outcome."@en ;
+    pm:has_bpmn_identifier "Figure_3_Design_T5"^^xsd:string ;
+    pm:has_bpmn_name """Define or defer
+coordination (T5)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Design_Record_Deferred_Coordination ;
+    pm:has_semantic_reference pm:B2B_Define_Coordination_Mechanisms .
+
+pm:Figure_3_Operations_Assemble_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Assemble BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Assemble BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Assemble"^^xsd:string ;
+    pm:has_bpmn_name """Execute
+AssembleProduct"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Assemble_Module .
+
+pm:Figure_3_Operations_Coordinate_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Coordinate Start BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Coordinate Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Abstracts deciding a start-coordination mechanism and obtaining the start notification shown in Figure 3. Sender, recipient and authority are not specified; a completed notification is followed by a new readiness assessment."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Coordinate_Start"^^xsd:string ;
+    pm:has_bpmn_name """Coordinate start
+and obtain notice"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:Figure_3_Operations_Deliver_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Deliver BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Deliver BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Deliver"^^xsd:string ;
+    pm:has_bpmn_name """Execute
+DeliverProduct"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Deliver_Module .
+
+pm:Figure_3_Operations_Input_Evidence_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Input Evidence BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Input Evidence BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Wait for a meaningful evidence update after the preceding assessment; do not repeatedly test an unchanged evidence snapshot."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Input_Evidence"^^xsd:string ;
+    pm:has_bpmn_name """New assembly-input
+evidence"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_Input_Evidence_Definition_BPMN_Element .
+
+pm:Figure_3_Operations_Make_Evidence_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Make Evidence BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Make Evidence BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Wait for a meaningful evidence update after the preceding assessment; do not repeatedly test an unchanged evidence snapshot."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Make_Evidence"^^xsd:string ;
+    pm:has_bpmn_name """New manufacturing
+evidence"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Operations_Make_Evidence_Definition_BPMN_Element .
+
+pm:Figure_3_Operations_Make_Part_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Make Part BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Make Part BPMN Element"@en ;
+    skos:scopeNote "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."@en ;
+    pm:has_binding_context pm:Lavatory_Collaboration_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Make_Part"^^xsd:string ;
+    pm:has_bpmn_name "Execute MakePart"@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Lavatory_Make_Frame .
+
+pm:Figure_3_Operations_Next_Stage_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Next Stage BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Next Stage BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Added explicit context update for the loop already shown in Figure 3. This changes which stage and inputs the next readiness assessment concerns. It is separate from shared-output iteration among producers."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Next_Stage"^^xsd:string ;
+    pm:has_bpmn_name """Select next
+assembly stage"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:Figure_3_Coordination_Selected_Work_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Coordination Selected Work BPMN Element"@en ;
+    rdfs:comment """Ad hoc: applicable work can be selected, combined or repeated.
+Ordering, overlap and the completion rule are proposals for review."""@en ;
+    skos:prefLabel "Figure 3 Coordination Selected Work BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"cancelRemainingInstances\":\"false\",\"ordering\":\"Parallel\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Proposed flexible representation for review. Performers choose applicable coordination tasks, their order and repetitions. At least one task is performed. The permissibility of overlap, sequencing constraints and the completion rule require agreement. The caller always reassesses readiness after a recorded outcome."@en ;
+    pm:has_bpmn_identifier "Figure_3_Coordination_Selected_Work"^^xsd:string ;
+    pm:has_bpmn_name "Carry out selected coordination"@en ;
+    pm:has_bpmn_type "adHocSubProcess"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Figure_3_Coordination_Adhoc_Note_Association_BPMN_Element,
+        pm:Figure_3_Coordination_Adhoc_Note_BPMN_Element,
+        pm:Figure_3_Coordination_Allocate_BPMN_Element,
+        pm:Figure_3_Coordination_Iterate_BPMN_Element,
+        pm:Figure_3_Coordination_Selected_Work_Completion_Condition_BPMN_Element,
+        pm:Figure_3_Coordination_Transfer_BPMN_Element .
+
+pm:Figure_3_Design_Adequate_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Adequate BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Adequate BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Adequate"^^xsd:string ;
+    pm:has_bpmn_name "Adequate for use?"@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Figure_3_Design_Merge_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Design Merge BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Design Merge BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Converging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Design_Merge"^^xsd:string ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Figure_3_Operations_Last_Assembly_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Last Assembly BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Last Assembly BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Last_Assembly"^^xsd:string ;
+    pm:has_bpmn_name """Last assembly
+stage?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Figure_3_Operations_Resolve_Dependencies_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Resolve Dependencies BPMN Element"@en ;
+    rdfs:comment """The coordination detail allows several mechanisms.
+Its completion returns to readiness assessment.
+Supplier message contracts and escalation remain open."""@en ;
+    skos:prefLabel "Figure 3 Operations Resolve Dependencies BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"calledElement\":\"pm:Figure_3_Coordination_Process\"}"^^xsd:string ;
+    pm:has_bpmn_called_process pm:Figure_3_Coordination_Process_BPMN_Element ;
+    pm:has_bpmn_documentation "Calls the companion Figure_3_Coordination.bpmn model, target namespace https://in2use.com/process_model/. It can combine applicable coordination mechanisms; it does not assert that exactly one type applies. Completion records a coordination outcome, then assembly readiness is reassessed."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Resolve_Dependencies"^^xsd:string ;
+    pm:has_bpmn_name """Resolve resource
+dependencies"""@en ;
+    pm:has_bpmn_type "callActivity"^^xsd:string .
+
+pm:Figure_3_Operations_Assess_Make_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Assess Make BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Assess Make BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Assess the selected MakePart subprocess and record Ready, Not ready, or Unknown using evidence for that subprocess and the current context."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Assess_Make"^^xsd:string ;
+    pm:has_bpmn_name """Assess manufacturing
+readiness"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:Figure_3_Operations_Inputs_Ready_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Inputs Ready BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Inputs Ready BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Inputs_Ready"^^xsd:string ;
+    pm:has_bpmn_name "Inputs ready?"@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Figure_3_Operations_Make_Ready_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Make Ready BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Make Ready BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Make_Ready"^^xsd:string ;
+    pm:has_bpmn_name "Ready to make?"@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:BPMN_Model a owl:Class ;
+    rdfs:label "BPMN Model"@en ;
+    rdfs:subClassOf pm:Process_Specification_Object ;
+    skos:definition "A source BPMN document represented for querying and explicit semantic mapping. It describes a process and does not assert that the process has executed."@en ;
+    skos:prefLabel "BPMN Model"@en .
+
+pm:Figure_3_Operations_Assess_Inputs_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Figure 3 Operations Assess Inputs BPMN Element"@en ;
+    skos:prefLabel "Figure 3 Operations Assess Inputs BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Assess all inputs and applicable conditions for the selected assembly stage. Unknown is not the same as a known unmet condition."@en ;
+    pm:has_bpmn_identifier "Figure_3_Operations_Assess_Inputs"^^xsd:string ;
+    pm:has_bpmn_name """Assess assembly
+input readiness"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string .
+
+pm:BPMN_Element a owl:Class ;
+    rdfs:label "BPMN Element"@en ;
+    rdfs:subClassOf pm:Process_Specification_Object ;
+    skos:definition "An identified syntactic element of a BPMN source document. Its BPMN kind, containment, references and documentation are preserved separately from any domain step or project-specific example to which it is linked."@en ;
+    skos:prefLabel "BPMN Element"@en .

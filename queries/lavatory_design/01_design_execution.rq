@@ -1,0 +1,18 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+
+# Six rows: five completed design Activities; T5 generates two records.
+# A generated record is separate from the specification object it documents.
+SELECT ?method_step ?planned_step ?activity ?started ?ended ?output ?output_variable
+WHERE {
+  pm:Lavatory_Design_Plan pm:has_step ?planned_step .
+  ?planned_step prov:wasDerivedFrom ?method_step .
+  pm:Lavatory_Design_Execution sulo:hasDirectPart ?activity .
+  ?activity pp:correspondsToStep ?planned_step ;
+            prov:startedAtTime ?started ; prov:endedAtTime ?ended .
+  ?output prov:wasGeneratedBy ?activity ; pp:correspondsToVariable ?output_variable .
+  ?planned_step pp:hasOutputVar ?output_variable .
+}
+ORDER BY ?started ?output

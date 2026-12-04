@@ -1,0 +1,11 @@
+PREFIX pm: <https://in2use.com/process_model/>
+# Gruff: return actual asserted representation, semantic and example links.
+SELECT DISTINCT ?s ?p ?o
+WHERE {
+  VALUES ?p {
+    pm:has_semantic_reference pm:has_example_reference pm:has_binding_context
+    pm:has_bpmn_source pm:has_bpmn_target pm:has_bpmn_called_process
+  }
+  ?s a pm:BPMN_Element ; ?p ?o .
+}
+ORDER BY ?s ?p ?o

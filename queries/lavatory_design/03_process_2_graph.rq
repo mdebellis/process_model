@@ -1,0 +1,28 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Only asserted/materialized predicates are displayed; no invented path edges.
+# Four reusable specification steps and three explicit transition objects.
+# Avoids displaying transitive precedes shortcuts after materialization.
+CONSTRUCT { ?subject ?predicate ?object }
+WHERE {
+  {
+    VALUES ?subject { pm:Exec_Co_Process_2 }
+    VALUES ?predicate { pm:has_step rdfs:label }
+    ?subject ?predicate ?object .
+  }
+  UNION
+  {
+    pm:Exec_Co_Process_2 pm:has_step ?subject .
+    VALUES ?predicate { rdfs:label }
+    ?subject ?predicate ?object .
+  }
+  UNION
+  {
+    pm:Exec_Co_Process_2 pm:has_step ?source .
+    ?subject a pm:Finish_To_Start_Transition ; pm:has_source_step ?source .
+    VALUES ?predicate { pm:has_source_step pm:has_target_step rdfs:label }
+    ?subject ?predicate ?object .
+  }
+}

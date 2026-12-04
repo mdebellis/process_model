@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "source_files": 3,
+  "representation_elements": 101,
+  "projection_triples": 1330,
+  "semantic_bindings_checked": 32,
+  "checks": [
+    "All 101 semantic element records survive BPMN to RDF to structure reconstruction",
+    "Ready, not-ready and unknown branches remain distinct at both readiness gateways",
+    "Call target, selected ad-hoc tasks, loop and completion semantics are retained",
+    "Text Annotation comments attach to their declared owners, including a sequence flow",
+    "No execution Activities, correspondence facts, or universal precedence facts are generated",
+    "English annotations/display text retain language tags; technical identifiers are separate"
+  ],
+  "rejected_invalid_inputs": [
+    "missing_target",
+    "unsupported_element",
+    "wrong_comment_owner",
+    "undeclared_semantic_binding"
+  ],
+  "query_rows": {
+    "01_element_bindings.rq": 101,
+    "02_native_connections.rq": 39,
+    "03_mapping_graph.rq": 109
+  },
+  "bpmn_xsd": "3 files passed",
+  "scope": "Semantic structure and bindings only; no engine execution or layout regeneration claimed."
+}
