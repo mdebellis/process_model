@@ -17,6 +17,8 @@ The [Customer Portal checks](validation/customer_portal_execution.json) cover th
 
 ## Examples and queries
 
+The [documentation directory](docs/README.md) is the main entry point for explanations and diagrams. See the [BPMN annotation conventions](docs/bpmn_annotation_conventions.md) and the updated [states and conditions diagram](docs/BPMN_states_conditions.png) for the mapping from typed BPMN annotations to ontology resources.
+
 | Example | Documentation | SPARQL queries |
 |---|---|---|
 | Figure 8 collaborative tendering plan | [Model notes](docs/figure8_model_notes.md) | Included in the model notes |
@@ -33,4 +35,5 @@ The B2B example separates collaboration-design decisions T1–T5 from the result
 **Reload and reason over the updated source for the B2B example.** The repository’s older `ontologies/process_model_inferred_axioms.rdf` has not been regenerated and does not include this addition; regenerate your inference export from the current source.
 
 [Validation records](validation/README.md) include the current client and B2B [query checks](validation/b2b_collaboration_queries.json), the B2B addition's [reasoning](validation/b2b_collaboration_reasoning.json) and [preservation](validation/b2b_collaboration_preservation.json) reports, and earlier execution, parthood, naming, namespace, and RDF/XML checks. Screenshots and the illustrative tender timeline are in [docs/images](docs/images/). Earlier screenshots and reports retain the identifiers used when they were produced.
+
 
