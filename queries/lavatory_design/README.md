@@ -31,3 +31,8 @@ python validation/validate_lavatory_design.py path/to/prior_ontology.rdf ontolog
 ```
 
 An optional `--combined ontologies/process_model_with_examples.rdf` checks that named baseline/addition assertions survive integration. This validator checks the queries, provenance times, project-variable correspondence, domain/range usage, explicit distinctness, preserved operational records, and negative history probes. It does not run SWRL or replace the full ontology consistency check.
+
+## Graphs from Queries
+<img width="1900" height="601" alt="image" src="https://github.com/user-attachments/assets/b8514529-93f2-4ac0-bd7b-2a8189061e55" />
+
+### Query 1 Design Execution
