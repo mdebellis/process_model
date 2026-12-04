@@ -1,0 +1,775 @@
+{
+  "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+  "scope": "Supported descriptive Figure 3 sources only. Representation is separate from reusable semantic and bounded example references.",
+  "documents": [
+    {
+      "path": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "model_iri": "https://in2use.com/process_model/Figure_3_Coordination_BPMN_Model",
+      "sha256": "b6aa02539de2d123a409da77b8c5a6a8d8a2dbcc3837f15d9a7a99813fadef82"
+    },
+    {
+      "path": "BPMN/figure3/Figure_3_Design.bpmn",
+      "model_iri": "https://in2use.com/process_model/Figure_3_Design_BPMN_Model",
+      "sha256": "55e3262c5186a092aa258edc9d6dc82a0f15cb96383ba3c15d9e6771d2ac087a"
+    },
+    {
+      "path": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "model_iri": "https://in2use.com/process_model/Figure_3_Operations_BPMN_Model",
+      "sha256": "67d0ef827940972a52586edd0209ffb431a74b0a28125020234ecab01319f0ea"
+    }
+  ],
+  "elements": [
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Adhoc_Note",
+      "bpmn_type": "textAnnotation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Adhoc_Note_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Adhoc_Note_Association",
+      "bpmn_type": "association",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Adhoc_Note_Association_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Allocate",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Allocate_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_End",
+      "bpmn_type": "endEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_End_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_F01",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_F01_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_F02",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_F02_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_F03",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_F03_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_F04",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_F04_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Identify",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Identify_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Iterate",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Iterate_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Iterate_Standard_Loop_Characteristics",
+      "bpmn_type": "standardLoopCharacteristics",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition",
+      "bpmn_type": "loopCondition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Outcome",
+      "bpmn_type": "dataObjectReference",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Outcome_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Transfer_Decision_Var",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Outcome_Note",
+      "bpmn_type": "textAnnotation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Outcome_Note_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Outcome_Note_Association",
+      "bpmn_type": "association",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Outcome_Note_Association_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Outcome_Object",
+      "bpmn_type": "dataObject",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Outcome_Object_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Outcome_Output",
+      "bpmn_type": "dataOutputAssociation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Outcome_Output_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Process",
+      "bpmn_type": "process",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Process_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Record",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Record_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Selected_Work",
+      "bpmn_type": "adHocSubProcess",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Selected_Work_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Selected_Work_Completion_Condition",
+      "bpmn_type": "completionCondition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Selected_Work_Completion_Condition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Start",
+      "bpmn_type": "startEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Start_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Coordination.bpmn",
+      "id": "Figure_3_Coordination_Transfer",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Coordination_Transfer_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Transfer_Frame",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Adequate",
+      "bpmn_type": "exclusiveGateway",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Adequate_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_End",
+      "bpmn_type": "endEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_End_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F01",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F01_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F02",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F02_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F03",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F03_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F04",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F04_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F05",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F05_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F06",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F06_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F07",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F07_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F08",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F08_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F09",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F09_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F09_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F09_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F10",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F10_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_F10_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_F10_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Merge",
+      "bpmn_type": "exclusiveGateway",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Merge_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Process",
+      "bpmn_type": "process",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Process_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/Collaboration_Design_Methodology",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Review",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Review_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Review_Note",
+      "bpmn_type": "textAnnotation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Review_Note_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Review_Note_Association",
+      "bpmn_type": "association",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Review_Note_Association_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Specification",
+      "bpmn_type": "dataObjectReference",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Specification_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Specification_Var",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Specification_Object",
+      "bpmn_type": "dataObject",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Specification_Object_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Specification_Output",
+      "bpmn_type": "dataOutputAssociation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Specification_Output_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_Start",
+      "bpmn_type": "startEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_Start_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_T1",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_T1_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/B2B_Decompose_Goals",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Decompose_Goals",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_T2",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_T2_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/B2B_Assign_Subgoals_To_Suppliers",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Assign_Subgoals_To_Suppliers",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_T3",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_T3_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/B2B_Operationalize_Subgoals",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Operationalize_Subgoals",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_T4",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_T4_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/B2B_Decompose_Processes",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Decompose_Processes",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Design.bpmn",
+      "id": "Figure_3_Design_T5",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Design_T5_BPMN_Element",
+      "semantic_iri": "https://in2use.com/process_model/B2B_Define_Coordination_Mechanisms",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Design_Record_Deferred_Coordination",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Design_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Assemble",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Assemble_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Assemble_Module",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Assess_Inputs",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Assess_Inputs_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Assess_Make",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Assess_Make_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Coordinate_Start",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Coordinate_Start_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Deliver",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Deliver_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Deliver_Module",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_End",
+      "bpmn_type": "endEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_End_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F01",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F01_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F02",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F02_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F03",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F03_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F03_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F03_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F04",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F04_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F04_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F04_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F05",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F05_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F06",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F06_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F06_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F06_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F07",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F07_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F08",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F08_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F09",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F09_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F10",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F10_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F10_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F10_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F11",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F11_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F11_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F11_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F12",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F12_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F13",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F13_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F13_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F13_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F14",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F14_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F15",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F15_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F16",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F16_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F16_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F16_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F17",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F17_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F17_Condition_Expression",
+      "bpmn_type": "conditionExpression",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F17_Condition_Expression_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F18",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F18_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_F19",
+      "bpmn_type": "sequenceFlow",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_F19_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Input_Evidence",
+      "bpmn_type": "intermediateCatchEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Input_Evidence_Definition",
+      "bpmn_type": "conditionalEventDefinition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_Definition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Input_Evidence_Definition_Condition",
+      "bpmn_type": "condition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_Definition_Condition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Inputs_Ready",
+      "bpmn_type": "exclusiveGateway",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Inputs_Ready_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Last_Assembly",
+      "bpmn_type": "exclusiveGateway",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Last_Assembly_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Make_Evidence",
+      "bpmn_type": "intermediateCatchEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Make_Evidence_Definition",
+      "bpmn_type": "conditionalEventDefinition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_Definition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Make_Evidence_Definition_Condition",
+      "bpmn_type": "condition",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_Definition_Condition_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Make_Part",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Make_Part_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Make_Frame",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Make_Ready",
+      "bpmn_type": "exclusiveGateway",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Make_Ready_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Next_Stage",
+      "bpmn_type": "task",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Next_Stage_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Process",
+      "bpmn_type": "process",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Process_BPMN_Element",
+      "example_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "context_iri": "https://in2use.com/process_model/Lavatory_Collaboration_Plan",
+      "example_scope": "Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Resolve_Dependencies",
+      "bpmn_type": "callActivity",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Resolve_Dependencies_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Scope_Note",
+      "bpmn_type": "textAnnotation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Scope_Note_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Scope_Note_Association",
+      "bpmn_type": "association",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Scope_Note_Association_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Start",
+      "bpmn_type": "startEvent",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Start_BPMN_Element"
+    },
+    {
+      "file": "BPMN/figure3/Figure_3_Operations.bpmn",
+      "id": "Figure_3_Operations_Wait_Note",
+      "bpmn_type": "textAnnotation",
+      "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+      "representation_iri": "https://in2use.com/process_model/Figure_3_Operations_Wait_Note_BPMN_Element"
+    }
+  ]
+}

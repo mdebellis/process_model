@@ -89,9 +89,13 @@ goal responsibility, a task assignment, execution participation, or receipt of
 a deliverable; those relationships retain their separate meanings.
 
 T1–T5 are not flattened into the manufacturing sequence. They can be revisited
-as the collaboration changes. Their own execution is not modeled in this first
-increment. The qualitative goal `B2B_Collaboration_Designed` has an English
-definition but no executable assessment yet.
+as the collaboration changes. This operational example does not itself record
+their execution. The subsequent
+[Figure 3 and lavatory design increment](Figure_3_Lavatory_Design.md) adds a
+separate synthetic design trace and connects it to the operational example;
+it does not turn T1–T5 into manufacturing activities. The qualitative goal
+`B2B_Collaboration_Designed` has an English definition but no executable
+assessment yet.
 
 ## Goal hierarchy and responsibilities
 
@@ -263,5 +267,9 @@ remain to be developed. Merely sharing a Variable does not establish scarce-reso
 contention, and a shared-output iteration should not be modeled by assigning two
 different producers to the same P-Plan output Variable. Supplier-capability
 matching, rejection/replanning, repeated deliveries, and quality certification
-also require further examples. BPMN diagrams should follow review of this first
-operational model and its condition semantics.
+also require further examples. The subsequent
+[Figure 3 and lavatory design increment](Figure_3_Lavatory_Design.md) provides
+paired BPMN and graph representations of the design, operations, and coordination
+views, together with a bounded design example. Its BPMN representation does not
+add execution events to this operational trace.
+

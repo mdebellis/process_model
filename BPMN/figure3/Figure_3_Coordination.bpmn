@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:pm="https://in2use.com/process_model/" id="Figure_3_Coordination_Definitions" targetNamespace="https://in2use.com/process_model/" exporter="Figure 3 BPMN review draft" exporterVersion="1.0">
+  <bpmn:process id="Figure_3_Coordination_Process" name="Resolve resource dependencies" isExecutable="false">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Process_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Detail called by Figure_3_Operations.bpmn. The paper names flow, shared-output and shared-input mechanisms but does not specify exclusivity, ordering, concurrency or complete return paths. This review interpretation uses an ad-hoc subprocess to permit selection and combination without asserting an exclusive choice. Parallel ordering permits overlap but does not require it; the allowed ordering and concurrency need expert review. Completion records outcomes and evidence before the caller reassesses readiness. This subprocess is not a resource-allocation engine. This is a descriptive, non-executable review model. Conditions are plain-language specifications, not deployment expressions. No actual execution is asserted.</bpmn:documentation>
+    <bpmn:startEvent id="Figure_3_Coordination_Start" name="Coordination&#10;required">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Start_BPMN_Element"}</bpmn:documentation><bpmn:outgoing>Figure_3_Coordination_F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Figure_3_Coordination_Identify" name="Identify applicable&#10;dependencies">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Identify_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Identify dependencies for the selected resources and assembly stage. Several dependency types may apply at once.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Coordination_F01</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Coordination_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:adHocSubProcess id="Figure_3_Coordination_Selected_Work" ordering="Parallel" cancelRemainingInstances="false" name="Carry out selected coordination">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Selected_Work_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Proposed flexible representation for review. Performers choose applicable coordination tasks, their order and repetitions. At least one task is performed. The permissibility of overlap, sequencing constraints and the completion rule require agreement. The caller always reassesses readiness after a recorded outcome.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Coordination_F02</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Coordination_F03</bpmn:outgoing>
+      <bpmn:task id="Figure_3_Coordination_Transfer" name="Transfer resource&#10;(flow dependency)">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Transfer_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Transfer_Frame","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation><bpmn:documentation>Coordinate passage of a specific resource from producer to consumer. Notification, testing and transfer can be refined later. A physical transfer is work, not itself a BPMN message.</bpmn:documentation>
+      </bpmn:task>
+      <bpmn:task id="Figure_3_Coordination_Iterate" name="Iterate assembly&#10;(shared output)">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Iterate_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Repeated collaborative work on a shared output. Individual producer exchanges, versions and acceptance evidence are abstracted; this is distinct from advancing to the next assembly stage.</bpmn:documentation>
+        <bpmn:standardLoopCharacteristics testBefore="false" id="Figure_3_Coordination_Iterate_Standard_Loop_Characteristics">
+          <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_BPMN_Element"}</bpmn:documentation><bpmn:loopCondition id="Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition">
+            <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Iterate_Standard_Loop_Characteristics_Loop_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Further shared-output iteration is required.</bpmn:documentation>
+          </bpmn:loopCondition>
+        </bpmn:standardLoopCharacteristics>
+      </bpmn:task>
+      <bpmn:task id="Figure_3_Coordination_Allocate" name="Prioritize resource&#10;(shared input)">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Allocate_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Choose or negotiate allocation among competing consumers, for example through bidding, voting or prioritization. Allocation policy, unsuccessful consumers and release/replenishment are open issues.</bpmn:documentation>
+      </bpmn:task>
+      <bpmn:textAnnotation id="Figure_3_Coordination_Adhoc_Note">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Adhoc_Note_BPMN_Element"}</bpmn:documentation><bpmn:documentation id="Figure_3_Coordination_Adhoc_Note_Documentation" textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Figure_3_Coordination_Selected_Work"}</bpmn:documentation>
+        <bpmn:text>Comment: Ad hoc: applicable work can be selected, combined or repeated.
+Ordering, overlap and the completion rule are proposals for review.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Figure_3_Coordination_Adhoc_Note_Association" sourceRef="Figure_3_Coordination_Selected_Work" targetRef="Figure_3_Coordination_Adhoc_Note" associationDirection="None"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Adhoc_Note_Association_BPMN_Element"}</bpmn:documentation></bpmn:association>
+      <bpmn:completionCondition id="Figure_3_Coordination_Selected_Work_Completion_Condition">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Selected_Work_Completion_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Selected coordination work is complete and its outcomes are available for recording.</bpmn:documentation>
+      </bpmn:completionCondition>
+    </bpmn:adHocSubProcess>
+    <bpmn:task id="Figure_3_Coordination_Record" name="Record coordination&#10;outcome and evidence">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Record_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Added explicit record of the outcome. Completed coordination can leave readiness unresolved; the operational process reassesses it.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Coordination_F03</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Coordination_F04</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Figure_3_Coordination_Outcome_Output">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Outcome_Output_BPMN_Element"}</bpmn:documentation><bpmn:targetRef>Figure_3_Coordination_Outcome</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Figure_3_Coordination_End" name="Return for readiness&#10;reassessment">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_End_BPMN_Element"}</bpmn:documentation><bpmn:incoming>Figure_3_Coordination_F04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Figure_3_Coordination_F01" sourceRef="Figure_3_Coordination_Start" targetRef="Figure_3_Coordination_Identify"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_F01_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Coordination_F02" sourceRef="Figure_3_Coordination_Identify" targetRef="Figure_3_Coordination_Selected_Work"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_F02_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Coordination_F03" sourceRef="Figure_3_Coordination_Selected_Work" targetRef="Figure_3_Coordination_Record"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_F03_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Coordination_F04" sourceRef="Figure_3_Coordination_Record" targetRef="Figure_3_Coordination_End"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_F04_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:dataObject id="Figure_3_Coordination_Outcome_Object"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Outcome_Object_BPMN_Element"}</bpmn:documentation></bpmn:dataObject>
+    <bpmn:dataObjectReference id="Figure_3_Coordination_Outcome" dataObjectRef="Figure_3_Coordination_Outcome_Object" name="Coordination outcome&#10;and evidence"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Outcome_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Transfer_Decision_Var","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation></bpmn:dataObjectReference>
+    <bpmn:textAnnotation id="Figure_3_Coordination_Outcome_Note">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Outcome_Note_BPMN_Element"}</bpmn:documentation><bpmn:documentation id="Figure_3_Coordination_Outcome_Note_Documentation" textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Figure_3_Coordination_Outcome"}</bpmn:documentation>
+      <bpmn:text>Comment: Recorded outcome does not guarantee resource availability.
+The operational view checks readiness again.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Figure_3_Coordination_Outcome_Note_Association" sourceRef="Figure_3_Coordination_Outcome" targetRef="Figure_3_Coordination_Outcome_Note" associationDirection="None"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Coordination_Outcome_Note_Association_BPMN_Element"}</bpmn:documentation></bpmn:association>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Figure_3_Coordination_Diagram">
+    <bpmndi:BPMNPlane id="Figure_3_Coordination_Plane" bpmnElement="Figure_3_Coordination_Process">
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Start_Shape" bpmnElement="Figure_3_Coordination_Start">
+        <dc:Bounds x="40" y="137" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0" y="180" width="120" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Identify_Shape" bpmnElement="Figure_3_Coordination_Identify">
+        <dc:Bounds x="150" y="115" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Selected_Work_Shape" bpmnElement="Figure_3_Coordination_Selected_Work" isExpanded="true" bioc:fill="#F3F7F7" bioc:stroke="#263B44">
+        <dc:Bounds x="430" y="90" width="640" height="360"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Transfer_Shape" bpmnElement="Figure_3_Coordination_Transfer" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="460" y="190" width="175" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Iterate_Shape" bpmnElement="Figure_3_Coordination_Iterate" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="662" y="190" width="175" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Allocate_Shape" bpmnElement="Figure_3_Coordination_Allocate" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="864" y="190" width="175" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Adhoc_Note_Shape" bpmnElement="Figure_3_Coordination_Adhoc_Note">
+        <dc:Bounds x="470" y="330" width="555" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Record_Shape" bpmnElement="Figure_3_Coordination_Record">
+        <dc:Bounds x="840" y="535" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_End_Shape" bpmnElement="Figure_3_Coordination_End">
+        <dc:Bounds x="650" y="557" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="585" y="604" width="175" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Outcome_Note_Shape" bpmnElement="Figure_3_Coordination_Outcome_Note">
+        <dc:Bounds x="75" y="385" width="300" height="110"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_F01_Edge" bpmnElement="Figure_3_Coordination_F01">
+        <di:waypoint x="76" y="155"/>
+        <di:waypoint x="150" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_F02_Edge" bpmnElement="Figure_3_Coordination_F02">
+        <di:waypoint x="350" y="155"/>
+        <di:waypoint x="390" y="155"/>
+        <di:waypoint x="390" y="270"/>
+        <di:waypoint x="430" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_F03_Edge" bpmnElement="Figure_3_Coordination_F03">
+        <di:waypoint x="1070" y="270"/>
+        <di:waypoint x="1130" y="270"/>
+        <di:waypoint x="1130" y="575"/>
+        <di:waypoint x="1040" y="575"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_F04_Edge" bpmnElement="Figure_3_Coordination_F04">
+        <di:waypoint x="840" y="575"/>
+        <di:waypoint x="686" y="575"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Figure_3_Coordination_Outcome_Shape" bpmnElement="Figure_3_Coordination_Outcome">
+        <dc:Bounds x="860" y="700" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="760" width="215" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_Outcome_Output_Edge" bpmnElement="Figure_3_Coordination_Outcome_Output">
+        <di:waypoint x="940" y="615"/>
+        <di:waypoint x="940" y="725"/>
+        <di:waypoint x="896" y="725"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_Adhoc_Note_Association_Edge" bpmnElement="Figure_3_Coordination_Adhoc_Note_Association">
+        <di:waypoint x="430" y="365"/>
+        <di:waypoint x="470" y="365"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Coordination_Outcome_Note_Association_Edge" bpmnElement="Figure_3_Coordination_Outcome_Note_Association">
+        <di:waypoint x="860" y="725"/>
+        <di:waypoint x="405" y="725"/>
+        <di:waypoint x="405" y="430"/>
+        <di:waypoint x="375" y="430"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,10 @@
+PREFIX pm: <https://in2use.com/process_model/>
+# Structural edges: a BPMN sequence flow does not assert actual execution order.
+SELECT ?connection ?bpmn_type ?source ?target
+WHERE {
+  ?connection a pm:BPMN_Element ;
+              pm:has_bpmn_type ?bpmn_type ;
+              pm:has_bpmn_target ?target .
+  OPTIONAL { ?connection pm:has_bpmn_source ?source . }
+}
+ORDER BY ?connection ?source ?target

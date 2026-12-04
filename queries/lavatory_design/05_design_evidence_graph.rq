@@ -1,0 +1,38 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Existing graph edges only: design run, project steps, Activities and records.
+CONSTRUCT { ?subject ?predicate ?object }
+WHERE {
+  {
+    VALUES ?subject { pm:Lavatory_Design_Plan pm:Lavatory_Design_Execution }
+    VALUES ?predicate { pm:has_step sulo:hasDirectPart rdfs:label }
+    ?subject ?predicate ?object .
+  }
+  UNION
+  {
+    pm:Lavatory_Design_Plan pm:has_step ?subject .
+    VALUES ?predicate { prov:wasDerivedFrom rdfs:label }
+    ?subject ?predicate ?object .
+  }
+  UNION
+  {
+    pm:Lavatory_Design_Execution sulo:hasDirectPart ?subject .
+    VALUES ?predicate { pp:correspondsToStep prov:used rdfs:label }
+    ?subject ?predicate ?object .
+  }
+  UNION
+  {
+    pm:Lavatory_Design_Execution sulo:hasDirectPart ?activity .
+    ?subject prov:wasGeneratedBy ?activity .
+    VALUES ?predicate {
+      prov:wasGeneratedBy pm:has_documented_specification pm:has_subject_version
+      pm:has_outcome pm:has_previous_version pm:has_deferred_step
+      pm:has_resolving_decision prov:wasDerivedFrom rdfs:label
+    }
+    ?subject ?predicate ?object .
+  }
+}

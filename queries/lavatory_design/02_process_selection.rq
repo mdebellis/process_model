@@ -1,0 +1,21 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# One row: the recorded choice of ExecCo Process 2 for frame manufacture.
+# The rationale is a synthetic manual decision, not a capability-matching result.
+SELECT ?goal ?supplier ?selected_process ?selection_decision ?requirements ?profile ?rationale
+WHERE {
+  VALUES ?selection_decision { pm:Lavatory_Process_Selection_Decision_V1 }
+  ?selection_decision pm:has_outcome pm:Approved ;
+      pm:has_documented_specification ?selected_process, ?goal, ?assignment ;
+      pm:has_subject_version ?assignment_decision .
+  ?selected_process a pp:Plan .
+  ?goal pm:has_responsible_agent ?supplier .
+  ?assignment a pm:Planned_Assignment ; pm:has_assigned_agent ?supplier .
+  ?assignment_decision skos:scopeNote ?rationale ;
+      prov:wasDerivedFrom ?requirements, ?profile .
+  ?requirements pp:correspondsToVariable pm:Lavatory_Design_Supplier_Requirements_Var .
+  ?profile pp:correspondsToVariable pm:Lavatory_Design_Supplier_Profile_Var .
+}

@@ -1,0 +1,36 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sulo: <https://w3id.org/sulo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Three rows. The later resolution link must not leak into earlier answers.
+# Absence means no qualifying resolution is recorded by the cutoff, not proof
+# that no unrecorded decision occurred. Existing operational evidence is reused.
+SELECT ?deferred_step ?as_of ?recorded_history ?resolution ?resolved_at ?resolution_activity
+WHERE {
+  VALUES ?as_of {
+    "2027-02-24T12:00:00Z"^^xsd:dateTime
+    "2027-03-03T09:00:00Z"^^xsd:dateTime
+    "2027-03-03T10:00:00Z"^^xsd:dateTime
+  }
+  VALUES ?deferral { pm:Lavatory_Frame_Delivery_Deferral_Decision_V1 }
+  VALUES ?deferred_step { pm:Lavatory_Transfer_Frame }
+  ?deferral pm:has_deferred_step ?deferred_step ;
+      pm:has_outcome pm:Deferred ; prov:generatedAtTime ?deferred_at .
+  FILTER(?deferred_at <= ?as_of)
+  OPTIONAL {
+    ?deferral pm:has_resolving_decision ?resolution .
+    ?resolution pm:has_outcome pm:Approved ;
+        pm:has_subject_version pm:Lavatory_Frame_Transport_Proposal_V1 ;
+        prov:generatedAtTime ?resolved_at ;
+        prov:wasGeneratedBy ?resolution_activity .
+    pm:Lavatory_Collaboration_Execution sulo:hasDirectPart ?resolution_activity .
+    ?resolution_activity pp:correspondsToStep pm:Lavatory_Coordinate_Frame_Transfer ;
+        prov:endedAtTime ?resolution_end .
+    FILTER(?resolved_at <= ?as_of && ?resolution_end <= ?as_of)
+  }
+  BIND(IF(BOUND(?resolution), "Resolution recorded"@en,
+      "Deferral recorded; no resolution recorded by cutoff"@en) AS ?recorded_history)
+}
+ORDER BY ?as_of

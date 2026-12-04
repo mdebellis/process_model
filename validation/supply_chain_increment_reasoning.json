@@ -1,0 +1,1 @@
+{"consistent":true,"limits":["No live Protégé or AllegroGraph session.","No inferred-axiom export generated."],"new_identity_merges":[],"new_named_individuals":166,"passed":true,"reasoner":"Pellet 2.3.1 / OWLAPI 3.4.3","rule_parse_failures":[],"specification_execution_overlap":[],"swrl_rule_count":10,"swrl_rules_exactly_equal":true,"unsatisfiable_named_classes":[]}

@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:pm="https://in2use.com/process_model/" id="Figure_3_Operations_Definitions" targetNamespace="https://in2use.com/process_model/" exporter="Figure 3 BPMN review draft" exporterVersion="1.0">
+  <bpmn:import namespace="https://in2use.com/process_model/" location="Figure_3_Coordination.bpmn" importType="http://www.omg.org/spec/BPMN/20100524/MODEL"/>
+  <bpmn:process id="Figure_3_Operations_Process" name="Carry out a collaboration" isExecutable="false">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Process_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation><bpmn:documentation>Interpretation of the operational portion of Figure 3. A selected MakePart route feeds a selected assembly stage; supplier-specific parallel production and interactions are abstracted. Ready means required conditions have sufficient positive evidence, Not ready means known unmet conditions, and Unknown means insufficient evidence. Error and conflicting-evidence handling, cancellation and escalation require further agreement. Resolving coordination or receiving a notice does not itself establish readiness. The completion of every task is a specification of intended behavior, not an assertion that work has occurred. This is a descriptive, non-executable review model. Conditions are plain-language specifications, not deployment expressions. No actual execution is asserted.</bpmn:documentation>
+    <bpmn:startEvent id="Figure_3_Operations_Start" name="Operational work&#10;required">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Start_BPMN_Element"}</bpmn:documentation><bpmn:outgoing>Figure_3_Operations_F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Figure_3_Operations_Assess_Make" name="Assess manufacturing&#10;readiness">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Assess_Make_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Assess the selected MakePart subprocess and record Ready, Not ready, or Unknown using evidence for that subprocess and the current context.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F01</bpmn:incoming>
+      <bpmn:incoming>Figure_3_Operations_F05</bpmn:incoming>
+      <bpmn:incoming>Figure_3_Operations_F07</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Figure_3_Operations_Make_Ready" gatewayDirection="Diverging" name="Ready to make?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Make_Ready_BPMN_Element"}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F02</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F03</bpmn:outgoing>
+      <bpmn:outgoing>Figure_3_Operations_F04</bpmn:outgoing>
+      <bpmn:outgoing>Figure_3_Operations_F06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Figure_3_Operations_Coordinate_Start" name="Coordinate start&#10;and obtain notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Coordinate_Start_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Abstracts deciding a start-coordination mechanism and obtaining the start notification shown in Figure 3. Sender, recipient and authority are not specified; a completed notification is followed by a new readiness assessment.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F04</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Figure_3_Operations_Make_Evidence" name="New manufacturing&#10;evidence">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Wait for a meaningful evidence update after the preceding assessment; do not repeatedly test an unchanged evidence snapshot.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F06</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F07</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="Figure_3_Operations_Make_Evidence_Definition">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_Definition_BPMN_Element"}</bpmn:documentation><bpmn:condition id="Figure_3_Operations_Make_Evidence_Definition_Condition">
+          <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Make_Evidence_Definition_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Relevant manufacturing-readiness evidence has changed since the preceding assessment</bpmn:documentation>
+        </bpmn:condition>
+      </bpmn:conditionalEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Figure_3_Operations_Make_Part" name="Execute MakePart">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Make_Part_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Make_Frame","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F03</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Figure_3_Operations_Assess_Inputs" name="Assess assembly&#10;input readiness">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Assess_Inputs_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Assess all inputs and applicable conditions for the selected assembly stage. Unknown is not the same as a known unmet condition.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F08</bpmn:incoming>
+      <bpmn:incoming>Figure_3_Operations_F12</bpmn:incoming>
+      <bpmn:incoming>Figure_3_Operations_F14</bpmn:incoming>
+      <bpmn:incoming>Figure_3_Operations_F18</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F09</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Figure_3_Operations_Inputs_Ready" gatewayDirection="Diverging" name="Inputs ready?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Inputs_Ready_BPMN_Element"}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F09</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F10</bpmn:outgoing>
+      <bpmn:outgoing>Figure_3_Operations_F11</bpmn:outgoing>
+      <bpmn:outgoing>Figure_3_Operations_F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Figure_3_Operations_Resolve_Dependencies" calledElement="pm:Figure_3_Coordination_Process" name="Resolve resource&#10;dependencies">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Resolve_Dependencies_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Calls the companion Figure_3_Coordination.bpmn model, target namespace https://in2use.com/process_model/. It can combine applicable coordination mechanisms; it does not assert that exactly one type applies. Completion records a coordination outcome, then assembly readiness is reassessed.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F11</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F12</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:intermediateCatchEvent id="Figure_3_Operations_Input_Evidence" name="New assembly-input&#10;evidence">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Wait for a meaningful evidence update after the preceding assessment; do not repeatedly test an unchanged evidence snapshot.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F13</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F14</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="Figure_3_Operations_Input_Evidence_Definition">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_Definition_BPMN_Element"}</bpmn:documentation><bpmn:condition id="Figure_3_Operations_Input_Evidence_Definition_Condition">
+          <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Input_Evidence_Definition_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Relevant evidence about inputs for the selected assembly stage has changed since the preceding assessment</bpmn:documentation>
+        </bpmn:condition>
+      </bpmn:conditionalEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Figure_3_Operations_Assemble" name="Execute&#10;AssembleProduct">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Assemble_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Assemble_Module","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F10</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Figure_3_Operations_Last_Assembly" gatewayDirection="Diverging" name="Last assembly&#10;stage?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Last_Assembly_BPMN_Element"}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F15</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F16</bpmn:outgoing>
+      <bpmn:outgoing>Figure_3_Operations_F17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Figure_3_Operations_Next_Stage" name="Select next&#10;assembly stage">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Next_Stage_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Added explicit context update for the loop already shown in Figure 3. This changes which stage and inputs the next readiness assessment concerns. It is separate from shared-output iteration among producers.</bpmn:documentation>
+      <bpmn:incoming>Figure_3_Operations_F17</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Figure_3_Operations_Deliver" name="Execute&#10;DeliverProduct">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Deliver_BPMN_Element","example_iri":"https://in2use.com/process_model/Lavatory_Deliver_Module","context_iri":"https://in2use.com/process_model/Lavatory_Collaboration_Plan","example_scope":"Bounded lavatory illustration; not identity or complete equivalence with the generic diagram element."}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F16</bpmn:incoming>
+      <bpmn:outgoing>Figure_3_Operations_F19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Figure_3_Operations_End" name="Delivery step&#10;completed">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_End_BPMN_Element"}</bpmn:documentation><bpmn:incoming>Figure_3_Operations_F19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F01" sourceRef="Figure_3_Operations_Start" targetRef="Figure_3_Operations_Assess_Make"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F01_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F02" sourceRef="Figure_3_Operations_Assess_Make" targetRef="Figure_3_Operations_Make_Ready"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F02_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F03" sourceRef="Figure_3_Operations_Make_Ready" targetRef="Figure_3_Operations_Make_Part" name="Ready">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F03_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F03_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F03_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Manufacturing_Readiness = 'Ready'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F04" sourceRef="Figure_3_Operations_Make_Ready" targetRef="Figure_3_Operations_Coordinate_Start" name="Not ready">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F04_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F04_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F04_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Manufacturing_Readiness = 'Not_Ready'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F05" sourceRef="Figure_3_Operations_Coordinate_Start" targetRef="Figure_3_Operations_Assess_Make"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F05_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F06" sourceRef="Figure_3_Operations_Make_Ready" targetRef="Figure_3_Operations_Make_Evidence" name="Unknown">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F06_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F06_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F06_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Manufacturing_Readiness = 'Unknown'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F07" sourceRef="Figure_3_Operations_Make_Evidence" targetRef="Figure_3_Operations_Assess_Make"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F07_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F08" sourceRef="Figure_3_Operations_Make_Part" targetRef="Figure_3_Operations_Assess_Inputs"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F08_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F09" sourceRef="Figure_3_Operations_Assess_Inputs" targetRef="Figure_3_Operations_Inputs_Ready"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F09_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F10" sourceRef="Figure_3_Operations_Inputs_Ready" targetRef="Figure_3_Operations_Assemble" name="Ready">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F10_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F10_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F10_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Assembly_Input_Readiness = 'Ready'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F11" sourceRef="Figure_3_Operations_Inputs_Ready" targetRef="Figure_3_Operations_Resolve_Dependencies" name="Not ready">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F11_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F11_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F11_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Assembly_Input_Readiness = 'Not_Ready'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F12" sourceRef="Figure_3_Operations_Resolve_Dependencies" targetRef="Figure_3_Operations_Assess_Inputs"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F12_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F13" sourceRef="Figure_3_Operations_Inputs_Ready" targetRef="Figure_3_Operations_Input_Evidence" name="Unknown">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F13_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F13_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F13_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Assembly_Input_Readiness = 'Unknown'</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F14" sourceRef="Figure_3_Operations_Input_Evidence" targetRef="Figure_3_Operations_Assess_Inputs"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F14_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F15" sourceRef="Figure_3_Operations_Assemble" targetRef="Figure_3_Operations_Last_Assembly"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F15_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F16" sourceRef="Figure_3_Operations_Last_Assembly" targetRef="Figure_3_Operations_Deliver" name="Yes">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F16_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F16_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F16_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>The selected stage is the final assembly stage</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F17" sourceRef="Figure_3_Operations_Last_Assembly" targetRef="Figure_3_Operations_Next_Stage" name="No">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F17_BPMN_Element"}</bpmn:documentation><bpmn:conditionExpression id="Figure_3_Operations_F17_Condition_Expression">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F17_Condition_Expression_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Further assembly stages are required</bpmn:documentation>
+      </bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F18" sourceRef="Figure_3_Operations_Next_Stage" targetRef="Figure_3_Operations_Assess_Inputs"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F18_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Figure_3_Operations_F19" sourceRef="Figure_3_Operations_Deliver" targetRef="Figure_3_Operations_End"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_F19_BPMN_Element"}</bpmn:documentation></bpmn:sequenceFlow>
+    <bpmn:textAnnotation id="Figure_3_Operations_Wait_Note">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Wait_Note_BPMN_Element"}</bpmn:documentation><bpmn:documentation id="Figure_3_Operations_Wait_Note_Documentation" textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Figure_3_Operations_Process"}</bpmn:documentation>
+      <bpmn:text>Comment: Unknown = insufficient evidence.
+Conditional events wait for relevant evidence to change before reassessment.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Figure_3_Operations_Scope_Note">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Scope_Note_BPMN_Element"}</bpmn:documentation><bpmn:documentation id="Figure_3_Operations_Scope_Note_Documentation" textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Figure_3_Operations_Resolve_Dependencies"}</bpmn:documentation>
+      <bpmn:text>Comment: The coordination detail allows several mechanisms.
+Its completion returns to readiness assessment.
+Supplier message contracts and escalation remain open.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Figure_3_Operations_Scope_Note_Association" sourceRef="Figure_3_Operations_Resolve_Dependencies" targetRef="Figure_3_Operations_Scope_Note" associationDirection="None"><bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Figure_3_Operations_Scope_Note_Association_BPMN_Element"}</bpmn:documentation></bpmn:association>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Figure_3_Operations_Diagram">
+    <bpmndi:BPMNPlane id="Figure_3_Operations_Plane" bpmnElement="Figure_3_Operations_Process">
+      <bpmndi:BPMNShape id="Figure_3_Operations_Start_Shape" bpmnElement="Figure_3_Operations_Start">
+        <dc:Bounds x="662" y="35" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="595" y="77" width="170" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Assess_Make_Shape" bpmnElement="Figure_3_Operations_Assess_Make">
+        <dc:Bounds x="590" y="135" width="180" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Make_Ready_Shape" bpmnElement="Figure_3_Operations_Make_Ready" isMarkerVisible="true">
+        <dc:Bounds x="655" y="265" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="710" y="220" width="160" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Coordinate_Start_Shape" bpmnElement="Figure_3_Operations_Coordinate_Start" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="280" y="250" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Make_Evidence_Shape" bpmnElement="Figure_3_Operations_Make_Evidence">
+        <dc:Bounds x="980" y="271" width="38" height="38"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="316" width="210" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Make_Part_Shape" bpmnElement="Figure_3_Operations_Make_Part" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="590" y="375" width="180" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Assess_Inputs_Shape" bpmnElement="Figure_3_Operations_Assess_Inputs">
+        <dc:Bounds x="590" y="515" width="180" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Inputs_Ready_Shape" bpmnElement="Figure_3_Operations_Inputs_Ready" isMarkerVisible="true">
+        <dc:Bounds x="655" y="645" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="715" y="600" width="150" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Resolve_Dependencies_Shape" bpmnElement="Figure_3_Operations_Resolve_Dependencies" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="280" y="630" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Input_Evidence_Shape" bpmnElement="Figure_3_Operations_Input_Evidence">
+        <dc:Bounds x="980" y="651" width="38" height="38"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="696" width="230" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Assemble_Shape" bpmnElement="Figure_3_Operations_Assemble" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="590" y="755" width="180" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Last_Assembly_Shape" bpmnElement="Figure_3_Operations_Last_Assembly" isMarkerVisible="true">
+        <dc:Bounds x="655" y="885" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720" y="885" width="135" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Next_Stage_Shape" bpmnElement="Figure_3_Operations_Next_Stage">
+        <dc:Bounds x="280" y="870" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Deliver_Shape" bpmnElement="Figure_3_Operations_Deliver" bioc:fill="#EAF4F2" bioc:stroke="#263B44">
+        <dc:Bounds x="590" y="995" width="180" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_End_Shape" bpmnElement="Figure_3_Operations_End">
+        <dc:Bounds x="662" y="1125" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="605" y="1172" width="160" height="45"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Wait_Note_Shape" bpmnElement="Figure_3_Operations_Wait_Note">
+        <dc:Bounds x="70" y="40" width="390" height="95"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Figure_3_Operations_Scope_Note_Shape" bpmnElement="Figure_3_Operations_Scope_Note">
+        <dc:Bounds x="870" y="875" width="310" height="135"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F01_Edge" bpmnElement="Figure_3_Operations_F01">
+        <di:waypoint x="680" y="71"/>
+        <di:waypoint x="680" y="135"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F02_Edge" bpmnElement="Figure_3_Operations_F02">
+        <di:waypoint x="680" y="215"/>
+        <di:waypoint x="680" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F03_Edge" bpmnElement="Figure_3_Operations_F03">
+        <di:waypoint x="680" y="315"/>
+        <di:waypoint x="680" y="375"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="685" y="334" width="65" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F04_Edge" bpmnElement="Figure_3_Operations_F04">
+        <di:waypoint x="655" y="290"/>
+        <di:waypoint x="480" y="290"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="522" y="261" width="95" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F05_Edge" bpmnElement="Figure_3_Operations_F05">
+        <di:waypoint x="380" y="250"/>
+        <di:waypoint x="380" y="175"/>
+        <di:waypoint x="590" y="175"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F06_Edge" bpmnElement="Figure_3_Operations_F06">
+        <di:waypoint x="705" y="290"/>
+        <di:waypoint x="980" y="290"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="262" width="80" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F07_Edge" bpmnElement="Figure_3_Operations_F07">
+        <di:waypoint x="999" y="271"/>
+        <di:waypoint x="999" y="175"/>
+        <di:waypoint x="770" y="175"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F08_Edge" bpmnElement="Figure_3_Operations_F08">
+        <di:waypoint x="680" y="455"/>
+        <di:waypoint x="680" y="515"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F09_Edge" bpmnElement="Figure_3_Operations_F09">
+        <di:waypoint x="680" y="595"/>
+        <di:waypoint x="680" y="645"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F10_Edge" bpmnElement="Figure_3_Operations_F10">
+        <di:waypoint x="680" y="695"/>
+        <di:waypoint x="680" y="755"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="685" y="714" width="65" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F11_Edge" bpmnElement="Figure_3_Operations_F11">
+        <di:waypoint x="655" y="670"/>
+        <di:waypoint x="480" y="670"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="522" y="641" width="95" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F12_Edge" bpmnElement="Figure_3_Operations_F12">
+        <di:waypoint x="380" y="630"/>
+        <di:waypoint x="380" y="555"/>
+        <di:waypoint x="590" y="555"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F13_Edge" bpmnElement="Figure_3_Operations_F13">
+        <di:waypoint x="705" y="670"/>
+        <di:waypoint x="980" y="670"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="642" width="80" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F14_Edge" bpmnElement="Figure_3_Operations_F14">
+        <di:waypoint x="999" y="651"/>
+        <di:waypoint x="999" y="555"/>
+        <di:waypoint x="770" y="555"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F15_Edge" bpmnElement="Figure_3_Operations_F15">
+        <di:waypoint x="680" y="835"/>
+        <di:waypoint x="680" y="885"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F16_Edge" bpmnElement="Figure_3_Operations_F16">
+        <di:waypoint x="680" y="935"/>
+        <di:waypoint x="680" y="995"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="690" y="957" width="45" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F17_Edge" bpmnElement="Figure_3_Operations_F17">
+        <di:waypoint x="655" y="910"/>
+        <di:waypoint x="480" y="910"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="550" y="883" width="40" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F18_Edge" bpmnElement="Figure_3_Operations_F18">
+        <di:waypoint x="280" y="910"/>
+        <di:waypoint x="220" y="910"/>
+        <di:waypoint x="220" y="535"/>
+        <di:waypoint x="590" y="535"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_F19_Edge" bpmnElement="Figure_3_Operations_F19">
+        <di:waypoint x="680" y="1075"/>
+        <di:waypoint x="680" y="1125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Figure_3_Operations_Scope_Note_Association_Edge" bpmnElement="Figure_3_Operations_Scope_Note_Association">
+        <di:waypoint x="380" y="710"/>
+        <di:waypoint x="380" y="745"/>
+        <di:waypoint x="860" y="745"/>
+        <di:waypoint x="860" y="925"/>
+        <di:waypoint x="870" y="925"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,736 @@
+# Additive example; import into the current ontology default graph.
+# Does not replace existing operational history or SWRL rules.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sulo: <https://w3id.org/sulo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Exec_Co_Process_2_Assemble_Frame_To_Test_Frame a owl:NamedIndividual,
+        pm:Finish_To_Start_Transition ;
+    rdfs:label "Exec Co Process 2 Assemble Frame To Test Frame"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A sequence transition reproducing the order of the reusable Process 2 decomposition. It asserts no actual start or completion."@en ;
+    skos:prefLabel "Exec Co Process 2 Assemble Frame To Test Frame"@en ;
+    pm:has_source_step pm:Exec_Co_Process_2_Assemble_Frame ;
+    pm:has_target_step pm:Exec_Co_Process_2_Test_Frame .
+
+pm:Exec_Co_Process_2_Source_Component_To_Assemble_Frame a owl:NamedIndividual,
+        pm:Finish_To_Start_Transition ;
+    rdfs:label "Exec Co Process 2 Source Component To Assemble Frame"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A sequence transition reproducing the order of the reusable Process 2 decomposition. It asserts no actual start or completion."@en ;
+    skos:prefLabel "Exec Co Process 2 Source Component To Assemble Frame"@en ;
+    pm:has_source_step pm:Exec_Co_Process_2_Source_Component ;
+    pm:has_target_step pm:Exec_Co_Process_2_Assemble_Frame .
+
+pm:Exec_Co_Process_2_Test_Frame_To_Deliver_Frame a owl:NamedIndividual,
+        pm:Finish_To_Start_Transition ;
+    rdfs:label "Exec Co Process 2 Test Frame To Deliver Frame"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A sequence transition reproducing the order of the reusable Process 2 decomposition. It asserts no actual start or completion."@en ;
+    skos:prefLabel "Exec Co Process 2 Test Frame To Deliver Frame"@en ;
+    pm:has_source_step pm:Exec_Co_Process_2_Test_Frame ;
+    pm:has_target_step pm:Exec_Co_Process_2_Deliver_Frame .
+
+pm:Lavatory_Collaboration_Specification_V2 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Collaboration Specification V2"@en ;
+    pp:correspondsToVariable pm:Lavatory_Collaboration_Specification_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records the selected collaboration specification including the explicitly deferred frame-delivery decision. It is a versioned design output, not evidence that the lavatory module has been made or delivered."@en ;
+    skos:prefLabel "Lavatory Collaboration Specification V2"@en ;
+    prov:generatedAtTime "2027-02-24T12:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Lavatory_Collaboration_Specification_V1,
+        pm:Lavatory_Frame_Delivery_Deferral_Decision_V1,
+        pm:Lavatory_Process_Selection_Decision_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Record_Deferred_Coordination_Execution ;
+    prov:wasRevisionOf pm:Lavatory_Collaboration_Specification_V1 ;
+    pm:has_document_series pm:Lavatory_Collaboration_Specification_Series ;
+    pm:has_documented_specification pm:Exec_Co_Process_2,
+        pm:Lavatory_Collaboration_Plan ;
+    pm:has_previous_version pm:Lavatory_Collaboration_Specification_V1 .
+
+pm:Lavatory_Design_Execution a owl:NamedIndividual,
+        prov:Activity ;
+    rdfs:label "Lavatory Design Execution"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A completed synthetic design session preceding the existing lavatory operational execution."@en ;
+    skos:prefLabel "Lavatory Design Execution"@en ;
+    skos:scopeNote "Synthetic worked example inspired by the revised Collaboration Design Method paper, Table 3 and the Process 2 decomposition diagram. The five operators, ExecCo selection, and Source Component, Assemble Frame, Test Frame, Deliver Frame decomposition are paper-grounded. February 2027 dates, record identifiers, completed design activities, evidence documents and detailed choices are illustrative, not observations of actual supplier work. T4 and T5 are optional design operators; this particular run records both. No new manufacturing, assembly, test or delivery execution is asserted."@en ;
+    prov:endedAtTime "2027-02-24T12:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Execution_Association ;
+    prov:startedAtTime "2027-02-23T09:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith pm:Turbo_Co ;
+    sulo:hasDirectPart pm:Lavatory_Design_Assign_Subgoals_To_Suppliers_Execution,
+        pm:Lavatory_Design_Decompose_Goals_Execution,
+        pm:Lavatory_Design_Decompose_Processes_Execution,
+        pm:Lavatory_Design_Operationalize_Subgoals_Execution,
+        pm:Lavatory_Design_Record_Deferred_Coordination_Execution .
+
+pm:has_deferred_step a owl:ObjectProperty ;
+    rdfs:label "has deferred step"@en ;
+    rdfs:domain pm:Decision_Result ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pp:Step ;
+    owl:inverseOf pm:is_deferred_step_of ;
+    skos:definition "Identifies a specified step whose detailed operationalization is explicitly left for a later decision in this decision record. Deferral is an outcome recorded at a time, not an assertion that execution has started or that the step is permanently blocked."@en .
+
+pm:has_documented_specification a owl:ObjectProperty ;
+    rdfs:label "has documented specification"@en ;
+    rdfs:domain pm:Document_Version ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pm:Process_Specification_Object ;
+    owl:inverseOf pm:is_documented_specification_of ;
+    skos:definition "Links a versioned record to a process specification object that the record describes. The record is evidence about the specification; it is not the specification itself and does not establish that the specification has been executed."@en .
+
+pm:has_resolving_decision a owl:ObjectProperty ;
+    rdfs:label "has resolving decision"@en ;
+    rdfs:domain pm:Decision_Result ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pm:Decision_Result ;
+    owl:inverseOf pm:is_resolving_decision_of ;
+    skos:definition "Links an earlier decision that deferred a choice to a later decision that records its resolution in this example. The relation preserves both records. As-of queries must check the generation time and outcome of the later decision; the link does not imply resolution at every earlier time."@en .
+
+pm:Deferred a owl:NamedIndividual,
+        pm:Decision_Outcome ;
+    rdfs:label "Deferred"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    owl:differentFrom pm:Approved,
+        pm:Rejected ;
+    skos:definition "An explicitly recorded outcome leaving a specified choice for a later decision; it is not an execution status or evidence of failure."@en ;
+    skos:prefLabel "Deferred"@en .
+
+pm:Exec_Co_Capability_Profile_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Exec Co Capability Profile Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Exec Co Capability Profile Series"@en .
+
+pm:Lavatory_Design_Assign_Subgoals_To_Suppliers_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Assign Subgoals To Suppliers Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Assign Subgoals To Suppliers Execution Association"@en ;
+    prov:agent pm:Turbo_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Decompose_Goals_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Decompose Goals Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Goals Execution Association"@en ;
+    prov:agent pm:Turbo_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Decompose_Processes_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Decompose Processes Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Processes Execution Association"@en ;
+    prov:agent pm:Exec_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Execution Association"@en ;
+    prov:agent pm:Turbo_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Operationalize_Subgoals_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Operationalize Subgoals Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Operationalize Subgoals Execution Association"@en ;
+    prov:agent pm:Exec_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Record_Deferred_Coordination_Execution_Association a owl:NamedIndividual,
+        prov:Association ;
+    rdfs:label "Lavatory Design Record Deferred Coordination Execution Association"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Record Deferred Coordination Execution Association"@en ;
+    prov:agent pm:Exec_Co ;
+    prov:hadPlan pm:Lavatory_Design_Plan .
+
+pm:Lavatory_Design_Requirements_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Design Requirements Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Requirements Series"@en .
+
+pm:Lavatory_Frame_Delivery_Deferral_Decision_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Frame Delivery Deferral Decision Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Frame Delivery Deferral Decision Series"@en .
+
+pm:Lavatory_Frame_Delivery_Deferral_Decision_V1 a owl:NamedIndividual,
+        pm:Decision_Result,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Frame Delivery Deferral Decision V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Deferred_Coordination_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records that detailed frame-delivery coordination is deferred to the operational context. Both the reusable Deliver Frame specification and its concrete transfer counterpart are identified."@en ;
+    skos:prefLabel "Lavatory Frame Delivery Deferral Decision V1"@en ;
+    skos:scopeNote "Synthetic T5 example. The static link to a later resolving decision preserves history; it must be filtered by that decision generation time and outcome when answering an as-of question. The existing operational transfer remains distinct from this design activity."@en ;
+    prov:generatedAtTime "2027-02-24T12:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Lavatory_Collaboration_Specification_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Record_Deferred_Coordination_Execution ;
+    pm:has_deferred_step pm:Exec_Co_Process_2_Deliver_Frame,
+        pm:Lavatory_Transfer_Frame ;
+    pm:has_document_series pm:Lavatory_Frame_Delivery_Deferral_Decision_Series ;
+    pm:has_outcome pm:Deferred ;
+    pm:has_resolving_decision pm:Lavatory_Frame_Transfer_Decision_01 ;
+    pm:has_subject_version pm:Lavatory_Collaboration_Specification_V1 .
+
+pm:Lavatory_Frame_Supplier_Requirements_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Frame Supplier Requirements Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Frame Supplier Requirements Series"@en .
+
+pm:Lavatory_Goal_Decomposition_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Goal Decomposition Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Goal Decomposition Series"@en .
+
+pm:Lavatory_Process_Selection_Decision_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Process Selection Decision Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Process Selection Decision Series"@en .
+
+pm:Lavatory_Supplier_Assignment_Decision_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Supplier Assignment Decision Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Supplier Assignment Decision Series"@en .
+
+pm:is_deferred_step_of a owl:ObjectProperty ;
+    rdfs:label "is deferred step of"@en ;
+    rdfs:domain pp:Step ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pm:Decision_Result .
+
+pm:is_documented_specification_of a owl:ObjectProperty ;
+    rdfs:label "is documented specification of"@en ;
+    rdfs:domain pm:Process_Specification_Object ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pm:Document_Version .
+
+pm:is_resolving_decision_of a owl:ObjectProperty ;
+    rdfs:label "is resolving decision of"@en ;
+    rdfs:domain pm:Decision_Result ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    rdfs:range pm:Decision_Result .
+
+pm:Exec_Co_Capability_Profile_V1 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Exec Co Capability Profile V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Supplier_Profile_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Synthetic profile consulted when choosing ExecCo for frame manufacture. This record represents the existence of a manually considered profile, not verified claims of certification, capacity or measured quality."@en ;
+    skos:prefLabel "Exec Co Capability Profile V1"@en ;
+    prov:generatedAtTime "2027-02-22T16:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAttributedTo pm:Exec_Co ;
+    pm:has_document_series pm:Exec_Co_Capability_Profile_Series .
+
+pm:Lavatory_Collaboration_Specification_Series a owl:NamedIndividual,
+        pm:Document_Series ;
+    rdfs:label "Lavatory Collaboration Specification Series"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Collaboration Specification Series"@en .
+
+pm:Lavatory_Design_Assign_Subgoals_To_Suppliers_Execution a owl:NamedIndividual,
+        pm:Step_Execution ;
+    rdfs:label "Lavatory Design Assign Subgoals To Suppliers Execution"@en ;
+    pp:correspondsToStep pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Assign Subgoals To Suppliers Execution"@en ;
+    skos:scopeNote "Synthetic completed design activity. The times and detailed decision are illustrative."@en ;
+    prov:endedAtTime "2027-02-23T11:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Assign_Subgoals_To_Suppliers_Execution_Association ;
+    prov:startedAtTime "2027-02-23T10:00:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Exec_Co_Capability_Profile_V1,
+        pm:Lavatory_Frame_Supplier_Requirements_V1,
+        pm:Lavatory_Goal_Decomposition_V1 ;
+    prov:wasAssociatedWith pm:Turbo_Co .
+
+pm:Lavatory_Design_Decompose_Goals_Execution a owl:NamedIndividual,
+        pm:Step_Execution ;
+    rdfs:label "Lavatory Design Decompose Goals Execution"@en ;
+    pp:correspondsToStep pm:Lavatory_Design_Decompose_Goals ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Goals Execution"@en ;
+    skos:scopeNote "Synthetic completed design activity. The times and detailed decision are illustrative."@en ;
+    prov:endedAtTime "2027-02-23T10:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Decompose_Goals_Execution_Association ;
+    prov:startedAtTime "2027-02-23T09:00:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Lavatory_Design_Requirements_V1 ;
+    prov:wasAssociatedWith pm:Turbo_Co .
+
+pm:Lavatory_Design_Decompose_Processes_Execution a owl:NamedIndividual,
+        pm:Step_Execution ;
+    rdfs:label "Lavatory Design Decompose Processes Execution"@en ;
+    pp:correspondsToStep pm:Lavatory_Design_Decompose_Processes ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Processes Execution"@en ;
+    skos:scopeNote "Synthetic completed design activity. The times and detailed decision are illustrative."@en ;
+    prov:endedAtTime "2027-02-24T11:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Decompose_Processes_Execution_Association ;
+    prov:startedAtTime "2027-02-24T10:00:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Lavatory_Process_Selection_Decision_V1 ;
+    prov:wasAssociatedWith pm:Exec_Co .
+
+pm:Lavatory_Design_Operationalize_Subgoals_Execution a owl:NamedIndividual,
+        pm:Step_Execution ;
+    rdfs:label "Lavatory Design Operationalize Subgoals Execution"@en ;
+    pp:correspondsToStep pm:Lavatory_Design_Operationalize_Subgoals ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Operationalize Subgoals Execution"@en ;
+    skos:scopeNote "Synthetic completed design activity. The times and detailed decision are illustrative."@en ;
+    prov:endedAtTime "2027-02-23T12:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Operationalize_Subgoals_Execution_Association ;
+    prov:startedAtTime "2027-02-23T11:00:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Lavatory_Supplier_Assignment_Decision_V1 ;
+    prov:wasAssociatedWith pm:Exec_Co .
+
+pm:Lavatory_Design_Requirements_V1 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Design Requirements V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Requirements_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Synthetic input record identifying the existing lavatory delivery goal."@en ;
+    skos:prefLabel "Lavatory Design Requirements V1"@en ;
+    prov:generatedAtTime "2027-02-22T16:00:00+00:00"^^xsd:dateTime ;
+    pm:has_document_series pm:Lavatory_Design_Requirements_Series ;
+    pm:has_documented_specification pm:Lavatory_Module_Delivered .
+
+pm:Lavatory_Frame_Supplier_Requirements_V1 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Frame Supplier Requirements V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Supplier_Requirements_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Synthetic supplier requirement record: frame manufacture requires consideration of quality, certification and available capacity, following Table 3. No numerical thresholds or certification identifiers are supplied by this example."@en ;
+    skos:prefLabel "Lavatory Frame Supplier Requirements V1"@en ;
+    prov:generatedAtTime "2027-02-22T16:00:00+00:00"^^xsd:dateTime ;
+    pm:has_document_series pm:Lavatory_Frame_Supplier_Requirements_Series ;
+    pm:has_documented_specification pm:Lavatory_Frame_Manufactured .
+
+pm:B2B_Design_Collaboration_Specification_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Collaboration Specification Var"@en ;
+    pp:isOutputVarOf pm:B2B_Define_Coordination_Mechanisms ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Collaboration Specification Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:B2B_Design_Deferred_Coordination_Var a owl:NamedIndividual,
+        pm:Decision_Variable ;
+    rdfs:label "B2B Design Deferred Coordination Var"@en ;
+    pp:isOutputVarOf pm:B2B_Define_Coordination_Mechanisms ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Deferred Coordination Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:B2B_Design_Process_Decomposition_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Process Decomposition Var"@en ;
+    pp:isOutputVarOf pm:B2B_Decompose_Processes ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Process Decomposition Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:B2B_Design_Requirements_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Requirements Var"@en ;
+    pp:isInputVarOf pm:B2B_Decompose_Goals ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Requirements Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:B2B_Design_Supplier_Profile_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Supplier Profile Var"@en ;
+    pp:isInputVarOf pm:B2B_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Supplier Profile Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:B2B_Design_Supplier_Requirements_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Supplier Requirements Var"@en ;
+    pp:isInputVarOf pm:B2B_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Supplier Requirements Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Exec_Co_Process_2_Source_Component a owl:NamedIndividual,
+        pm:Procurement_Step ;
+    rdfs:label "Exec Co Process 2 Source Component"@en ;
+    pp:isStepOfPlan pm:Exec_Co_Process_2 ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Exec Co Process 2 Source Component"@en ;
+    pm:precedes pm:Exec_Co_Process_2_Assemble_Frame .
+
+pm:Lavatory_Collaboration_Specification_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Collaboration Specification Var"@en ;
+    pp:isOutputVarOf pm:Lavatory_Design_Record_Deferred_Coordination ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Collaboration Specification Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Collaboration_Specification_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Design_Deferred_Coordination_Var a owl:NamedIndividual,
+        pm:Decision_Variable ;
+    rdfs:label "Lavatory Design Deferred Coordination Var"@en ;
+    pp:isOutputVarOf pm:Lavatory_Design_Record_Deferred_Coordination ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Deferred Coordination Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Deferred_Coordination_Var ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:Lavatory_Design_Record_Deferred_Coordination_Execution a owl:NamedIndividual,
+        pm:Step_Execution ;
+    rdfs:label "Lavatory Design Record Deferred Coordination Execution"@en ;
+    pp:correspondsToStep pm:Lavatory_Design_Record_Deferred_Coordination ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Record Deferred Coordination Execution"@en ;
+    skos:scopeNote "Synthetic completed design activity. The times and detailed decision are illustrative."@en ;
+    prov:endedAtTime "2027-02-24T12:00:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation pm:Lavatory_Design_Record_Deferred_Coordination_Execution_Association ;
+    prov:startedAtTime "2027-02-24T11:00:00+00:00"^^xsd:dateTime ;
+    prov:used pm:Lavatory_Collaboration_Specification_V1,
+        pm:Lavatory_Process_Selection_Decision_V1 ;
+    prov:wasAssociatedWith pm:Exec_Co .
+
+pm:Lavatory_Design_Requirements_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Requirements Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Decompose_Goals ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Requirements Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Requirements_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Design_Supplier_Profile_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Supplier Profile Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Supplier Profile Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Supplier_Profile_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Design_Supplier_Requirements_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Supplier Requirements Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Supplier Requirements Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Supplier_Requirements_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Goal_Decomposition_V1 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Goal Decomposition V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Goal_Decomposition_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records the existing lavatory goal tree as the result of the synthetic T1 design activity."@en ;
+    skos:prefLabel "Lavatory Goal Decomposition V1"@en ;
+    prov:generatedAtTime "2027-02-23T10:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Lavatory_Design_Requirements_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Decompose_Goals_Execution ;
+    pm:has_document_series pm:Lavatory_Goal_Decomposition_Series ;
+    pm:has_documented_specification pm:Lavatory_Module_Delivered .
+
+pm:Lavatory_Supplier_Assignment_Decision_V1 a owl:NamedIndividual,
+        pm:Decision_Result,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Supplier Assignment Decision V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Supplier_Assignment_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records the manual choice of ExecCo to make the frame, using the existing planned assignment."@en ;
+    skos:prefLabel "Lavatory Supplier Assignment Decision V1"@en ;
+    skos:scopeNote "Illustrative manual rationale: choose the experienced supplier ExecCo for frame manufacture after considering the requirement categories of quality, certification and capacity. The example records this choice and its consulted documents; it neither implements automated capability matching nor establishes that unspecified requirements have been verified."@en ;
+    prov:generatedAtTime "2027-02-23T11:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Exec_Co_Capability_Profile_V1,
+        pm:Lavatory_Frame_Supplier_Requirements_V1,
+        pm:Lavatory_Goal_Decomposition_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Assign_Subgoals_To_Suppliers_Execution ;
+    pm:has_document_series pm:Lavatory_Supplier_Assignment_Decision_Series ;
+    pm:has_documented_specification pm:Lavatory_Make_Frame_Assignment ;
+    pm:has_outcome pm:Approved ;
+    pm:has_subject_version pm:Lavatory_Goal_Decomposition_V1 .
+
+pm:B2B_Decompose_Goals pp:hasInputVar pm:B2B_Design_Requirements_Var ;
+    pp:hasOutputVar pm:B2B_Design_Goal_Decomposition_Var .
+
+pm:B2B_Decompose_Processes pp:hasInputVar pm:B2B_Design_Process_Selection_Var ;
+    pp:hasOutputVar pm:B2B_Design_Process_Decomposition_Var .
+
+pm:B2B_Design_Goal_Decomposition_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Goal Decomposition Var"@en ;
+    pp:isInputVarOf pm:B2B_Assign_Subgoals_To_Suppliers ;
+    pp:isOutputVarOf pm:B2B_Decompose_Goals ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Goal Decomposition Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:B2B_Design_Supplier_Assignment_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Supplier Assignment Var"@en ;
+    pp:isInputVarOf pm:B2B_Operationalize_Subgoals ;
+    pp:isOutputVarOf pm:B2B_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Supplier Assignment Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:B2B_Operationalize_Subgoals pp:hasInputVar pm:B2B_Design_Supplier_Assignment_Var ;
+    pp:hasOutputVar pm:B2B_Design_Process_Selection_Var .
+
+pm:Lavatory_Design_Goal_Decomposition_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Goal Decomposition Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    pp:isOutputVarOf pm:Lavatory_Design_Decompose_Goals ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Goal Decomposition Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Goal_Decomposition_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Design_Process_Decomposition_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Process Decomposition Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Record_Deferred_Coordination ;
+    pp:isOutputVarOf pm:Lavatory_Design_Decompose_Processes ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Process Decomposition Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Process_Decomposition_Var ;
+    pm:has_expected_type pm:Document_Version .
+
+pm:Lavatory_Design_Supplier_Assignment_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Supplier Assignment Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Operationalize_Subgoals ;
+    pp:isOutputVarOf pm:Lavatory_Design_Assign_Subgoals_To_Suppliers ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Supplier Assignment Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Supplier_Assignment_Var ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:Lavatory_Process_Selection_Decision_V1 a owl:NamedIndividual,
+        pm:Decision_Result,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Process Selection Decision V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Process_Selection_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records the synthetic selection of the reusable ExecCo Process 2 for the existing frame manufacture goal and ExecCo assignment."@en ;
+    skos:prefLabel "Lavatory Process Selection Decision V1"@en ;
+    prov:generatedAtTime "2027-02-23T12:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Lavatory_Supplier_Assignment_Decision_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Operationalize_Subgoals_Execution ;
+    pm:has_document_series pm:Lavatory_Process_Selection_Decision_Series ;
+    pm:has_documented_specification pm:Exec_Co_Process_2,
+        pm:Lavatory_Frame_Manufactured,
+        pm:Lavatory_Make_Frame_Assignment ;
+    pm:has_outcome pm:Approved ;
+    pm:has_subject_version pm:Lavatory_Supplier_Assignment_Decision_V1 .
+
+pm:B2B_Define_Coordination_Mechanisms pp:hasInputVar pm:B2B_Design_Process_Selection_Var ;
+    pp:hasOutputVar pm:B2B_Design_Collaboration_Specification_Var,
+        pm:B2B_Design_Deferred_Coordination_Var ;
+    skos:scopeNote "Table 3 describes T5 more broadly as optionally leaving a goal as a discretionary process step for later operationalization. This existing individual retains its IRI and definition. The lavatory design example demonstrates the narrower coordination case by recording deferred frame delivery; neither T4 nor T5 is mandatory for every collaboration design."@en .
+
+pm:B2B_Design_Process_Selection_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "B2B Design Process Selection Var"@en ;
+    pp:isInputVarOf pm:B2B_Decompose_Processes,
+        pm:B2B_Define_Coordination_Mechanisms ;
+    pp:isOutputVarOf pm:B2B_Operationalize_Subgoals ;
+    pp:isVariableOfPlan pm:Collaboration_Design_Methodology ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "B2B Design Process Selection Var"@en ;
+    skos:scopeNote "Illustrative methodology slot for the selected lavatory design path; it does not require every design to execute each operator or produce this artifact. The Deferred Coordination slot is used only when a choice is explicitly deferred."@en ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:Exec_Co_Process_2_Assemble_Frame a owl:NamedIndividual,
+        pm:Assemble_Product_Step ;
+    rdfs:label "Exec Co Process 2 Assemble Frame"@en ;
+    pp:isStepOfPlan pm:Exec_Co_Process_2 ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Exec Co Process 2 Assemble Frame"@en ;
+    pm:precedes pm:Exec_Co_Process_2_Test_Frame .
+
+pm:Exec_Co_Process_2_Deliver_Frame a owl:NamedIndividual,
+        pm:Deliver_Product_Step ;
+    rdfs:label "Exec Co Process 2 Deliver Frame"@en ;
+    pp:isStepOfPlan pm:Exec_Co_Process_2 ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Exec Co Process 2 Deliver Frame"@en .
+
+pm:Exec_Co_Process_2_Test_Frame a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Exec Co Process 2 Test Frame"@en ;
+    pp:isStepOfPlan pm:Exec_Co_Process_2 ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Exec Co Process 2 Test Frame"@en ;
+    pm:precedes pm:Exec_Co_Process_2_Deliver_Frame .
+
+pm:Lavatory_Design_Decompose_Goals a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Lavatory Design Decompose Goals"@en ;
+    pp:hasInputVar pm:Lavatory_Design_Requirements_Var ;
+    pp:hasOutputVar pm:Lavatory_Design_Goal_Decomposition_Var ;
+    pp:isStepOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Goals"@en ;
+    skos:scopeNote "A selected step in this synthetic design plan. Plan membership does not assert execution; the separate corresponding Activity records the completed occurrence."@en ;
+    prov:wasDerivedFrom pm:B2B_Decompose_Goals .
+
+pm:Lavatory_Design_Decompose_Processes a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Lavatory Design Decompose Processes"@en ;
+    pp:hasInputVar pm:Lavatory_Design_Process_Selection_Var ;
+    pp:hasOutputVar pm:Lavatory_Design_Process_Decomposition_Var ;
+    pp:isStepOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Decompose Processes"@en ;
+    skos:scopeNote "A selected step in this synthetic design plan. Plan membership does not assert execution; the separate corresponding Activity records the completed occurrence."@en ;
+    prov:wasDerivedFrom pm:B2B_Decompose_Processes .
+
+pm:Lavatory_Design_Operationalize_Subgoals a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Lavatory Design Operationalize Subgoals"@en ;
+    pp:hasInputVar pm:Lavatory_Design_Supplier_Assignment_Var ;
+    pp:hasOutputVar pm:Lavatory_Design_Process_Selection_Var ;
+    pp:isStepOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Operationalize Subgoals"@en ;
+    skos:scopeNote "A selected step in this synthetic design plan. Plan membership does not assert execution; the separate corresponding Activity records the completed occurrence."@en ;
+    prov:wasDerivedFrom pm:B2B_Operationalize_Subgoals .
+
+pm:Lavatory_Design_Process_Selection_Var a owl:NamedIndividual,
+        pm:Document_Variable ;
+    rdfs:label "Lavatory Design Process Selection Var"@en ;
+    pp:isInputVarOf pm:Lavatory_Design_Decompose_Processes,
+        pm:Lavatory_Design_Record_Deferred_Coordination ;
+    pp:isOutputVarOf pm:Lavatory_Design_Operationalize_Subgoals ;
+    pp:isVariableOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Process Selection Var"@en ;
+    prov:wasDerivedFrom pm:B2B_Design_Process_Selection_Var ;
+    pm:has_expected_type pm:Decision_Result .
+
+pm:B2B_Assign_Subgoals_To_Suppliers pp:hasInputVar pm:B2B_Design_Goal_Decomposition_Var,
+        pm:B2B_Design_Supplier_Profile_Var,
+        pm:B2B_Design_Supplier_Requirements_Var ;
+    pp:hasOutputVar pm:B2B_Design_Supplier_Assignment_Var .
+
+pm:Lavatory_Collaboration_Specification_V1 a owl:NamedIndividual,
+        pm:Document_Version ;
+    rdfs:label "Lavatory Collaboration Specification V1"@en ;
+    pp:correspondsToVariable pm:Lavatory_Design_Process_Decomposition_Var ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Records the selected four-step Process 2 decomposition alongside the existing coarser lavatory operational plan. The record describes planned work and creates no operational occurrences."@en ;
+    skos:prefLabel "Lavatory Collaboration Specification V1"@en ;
+    prov:generatedAtTime "2027-02-24T11:00:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Lavatory_Process_Selection_Decision_V1 ;
+    prov:wasGeneratedBy pm:Lavatory_Design_Decompose_Processes_Execution ;
+    pm:has_document_series pm:Lavatory_Collaboration_Specification_Series ;
+    pm:has_documented_specification pm:Exec_Co_Process_2,
+        pm:Lavatory_Collaboration_Plan .
+
+pm:Exec_Co_Process_2 a pp:Plan,
+        owl:NamedIndividual ;
+    rdfs:label "Exec Co Process 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A reusable supplier process specification with the four substeps shown in the revised paper: source component, assemble frame, test frame and deliver frame."@en ;
+    skos:prefLabel "Exec Co Process 2"@en ;
+    skos:scopeNote "A reconstruction of the paper diagram, not an observed execution. The four steps are specifications only. The existing seven-step lavatory operational plan remains a coarser example and is not silently replaced by this refinement."@en ;
+    pm:has_goal pm:B2B_Frame_Manufactured ;
+    pm:has_step pm:Exec_Co_Process_2_Assemble_Frame,
+        pm:Exec_Co_Process_2_Deliver_Frame,
+        pm:Exec_Co_Process_2_Source_Component,
+        pm:Exec_Co_Process_2_Test_Frame .
+
+pm:Lavatory_Design_Assign_Subgoals_To_Suppliers a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Lavatory Design Assign Subgoals To Suppliers"@en ;
+    pp:hasInputVar pm:Lavatory_Design_Goal_Decomposition_Var,
+        pm:Lavatory_Design_Supplier_Profile_Var,
+        pm:Lavatory_Design_Supplier_Requirements_Var ;
+    pp:hasOutputVar pm:Lavatory_Design_Supplier_Assignment_Var ;
+    pp:isStepOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Assign Subgoals To Suppliers"@en ;
+    skos:scopeNote "A selected step in this synthetic design plan. Plan membership does not assert execution; the separate corresponding Activity records the completed occurrence."@en ;
+    prov:wasDerivedFrom pm:B2B_Assign_Subgoals_To_Suppliers .
+
+pm:Lavatory_Design_Record_Deferred_Coordination a owl:NamedIndividual,
+        pm:Task_Step ;
+    rdfs:label "Lavatory Design Record Deferred Coordination"@en ;
+    pp:hasInputVar pm:Lavatory_Design_Process_Decomposition_Var,
+        pm:Lavatory_Design_Process_Selection_Var ;
+    pp:hasOutputVar pm:Lavatory_Collaboration_Specification_Var,
+        pm:Lavatory_Design_Deferred_Coordination_Var ;
+    pp:isStepOfPlan pm:Lavatory_Design_Plan ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:prefLabel "Lavatory Design Record Deferred Coordination"@en ;
+    skos:scopeNote "A selected step in this synthetic design plan. Plan membership does not assert execution; the separate corresponding Activity records the completed occurrence."@en ;
+    prov:wasDerivedFrom pm:B2B_Define_Coordination_Mechanisms .
+
+pm:Collaboration_Design_Methodology skos:scopeNote "The B2B Design Variables added by the lavatory example describe an illustrative dataflow pattern for one selected design path. They do not add universal execution or cardinality requirements. T4 and T5 remain optional, and a T5 occurrence may define coordination now or record a deferred choice. The Deferred Coordination output slot represents the latter alternative only. Only the project-specific Lavatory Design Plan makes its selected T4 output an input to its selected T5 step."@en .
+
+pm:Lavatory_Design_Plan a pp:Plan,
+        owl:NamedIndividual ;
+    rdfs:label "Lavatory Design Plan"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "A project-specific plan for recording one design of the existing lavatory collaboration."@en ;
+    skos:prefLabel "Lavatory Design Plan"@en ;
+    skos:scopeNote "Synthetic worked example inspired by the revised Collaboration Design Method paper, Table 3 and the Process 2 decomposition diagram. The five operators, ExecCo selection, and Source Component, Assemble Frame, Test Frame, Deliver Frame decomposition are paper-grounded. February 2027 dates, record identifiers, completed design activities, evidence documents and detailed choices are illustrative, not observations of actual supplier work. T4 and T5 are optional design operators; this particular run records both. No new manufacturing, assembly, test or delivery execution is asserted."@en ;
+    prov:wasDerivedFrom pm:Collaboration_Design_Methodology ;
+    pm:has_client pm:Aerospace_Customer ;
+    pm:has_goal pm:B2B_Collaboration_Designed ;
+    pm:has_step pm:Lavatory_Design_Assign_Subgoals_To_Suppliers,
+        pm:Lavatory_Design_Decompose_Goals,
+        pm:Lavatory_Design_Decompose_Processes,
+        pm:Lavatory_Design_Operationalize_Subgoals,
+        pm:Lavatory_Design_Record_Deferred_Coordination .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( pm:B2B_Assign_Subgoals_To_Suppliers pm:B2B_Decompose_Goals pm:B2B_Decompose_Processes pm:B2B_Define_Coordination_Mechanisms pm:B2B_Design_Collaboration_Specification_Var pm:B2B_Design_Deferred_Coordination_Var pm:B2B_Design_Goal_Decomposition_Var pm:B2B_Design_Process_Decomposition_Var pm:B2B_Design_Process_Selection_Var pm:B2B_Design_Requirements_Var pm:B2B_Design_Supplier_Assignment_Var pm:B2B_Design_Supplier_Profile_Var pm:B2B_Design_Supplier_Requirements_Var pm:B2B_Operationalize_Subgoals pm:Exec_Co_Process_2_Assemble_Frame pm:Exec_Co_Process_2_Deliver_Frame pm:Exec_Co_Process_2_Source_Component pm:Exec_Co_Process_2_Test_Frame pm:Lavatory_Collaboration_Specification_Var pm:Lavatory_Design_Assign_Subgoals_To_Suppliers pm:Lavatory_Design_Decompose_Goals pm:Lavatory_Design_Decompose_Processes pm:Lavatory_Design_Deferred_Coordination_Var pm:Lavatory_Design_Goal_Decomposition_Var pm:Lavatory_Design_Operationalize_Subgoals pm:Lavatory_Design_Process_Decomposition_Var pm:Lavatory_Design_Process_Selection_Var pm:Lavatory_Design_Record_Deferred_Coordination pm:Lavatory_Design_Requirements_Var pm:Lavatory_Design_Supplier_Assignment_Var pm:Lavatory_Design_Supplier_Profile_Var pm:Lavatory_Design_Supplier_Requirements_Var ) .
