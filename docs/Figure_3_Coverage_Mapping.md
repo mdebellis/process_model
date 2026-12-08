@@ -105,10 +105,22 @@ would follow the drawn return through T1-T5 unless we refine its behavior.
 `Lavatory_Collaboration_Specification_Var`. It is not an actual document
 version. Its output association currently belongs to `D:Review`, whereas the
 lavatory plan declares that Variable as an output of the T5 Step. This producer
-alignment needs an explicit choice before we map executable review outputs:
-either review produces a distinct approved specification Variable/version, or
-the diagram should show review consuming the T5 output. The existing bounded
-reference alone does not settle this.
+alignment needs a refinement before we map executable review outputs.
+
+**Agreed on 8 December 2026:** review consumes the candidate specification
+produced by T5 and, on approval, produces a distinct approved specification
+version. These are complementary input and output roles. The specification
+mapping will therefore need a separate approved-output Variable and an input
+link to the existing candidate Variable. A rejected review records its outcome
+and returns for revision; it does not produce an approved version. The candidate
+and approved version retain distinct identities even if their substantive
+content is unchanged, so the review and approval can be traced.
+
+This records the agreed refinement. The asserted bindings in the tables and
+CSV still describe the current files; the review Step and its revised
+input/output bindings have not yet been added. Actual document versions and
+their generation evidence belong to a later execution, not to this mapping
+decision.
 
 ### Planned inputs and outputs already available for forms
 
@@ -191,21 +203,40 @@ the unbound `C:Record` task. As with the Design output, the bounded Variable
 reference is useful for inspection but does not establish equivalent producer
 behavior. The planned approval and later transfer must remain distinguishable.
 
+## Abstraction and remaining coverage
+
+Generic coordination mechanisms are appropriate for this overview. We do not
+need to specify every bidding rule, transfer action, or internal manufacturing
+step before representing the method. A process specification can describe work
+at a high or low level of detail; specification versus execution is a different
+distinction from abstraction versus detail. An executable high-level workflow
+can, for example, wait for a person to complete a design task without modeling
+every action that person takes.
+
+The missing separate representation of **Apply the internal processes** is a
+traceability issue rather than a demand for detailed implementation. To close
+that correspondence, we can add an abstract step or document which existing
+element intentionally covers the box. Neither option requires expanding its
+internals now. The generic coordination patterns and their absent worked
+examples remain documented scope limits; they are not prerequisites for the
+first Design demonstration.
+
 ## Decisions to carry into the executable Design example
 
 | Item | What the mapping establishes | Next implementation decision |
 |---|---|---|
 | T1-T5 | Reusable Steps, lavatory Steps, planned inputs/outputs | Choose User Task behavior and form fields for a concrete design run. |
-| Review and specification output | Diagram objects exist; producer mismatch and missing review Step are visible | Define whether review consumes a specification or produces a new approved version, then bind the review Step and result. |
+| Review and specification output | Agreed: consume T5's candidate and produce a distinct approved version on acceptance; current bindings still need updating | Add the review Step, candidate input, distinct approved-output Variable, and review-result handling. |
 | Optional T4/T5 | The paper's optionality is documented | Encode applicability and input handling, or explicitly scope the first test to a case that uses both. |
 | Revision loop | The return path exists; selective rework is only a comment | Decide how to retain acceptable decisions and revisit affected ones. |
 | Runtime configuration | The canonical models remain non-executable | Create a separately identified executable refinement, supply real conditions and a runtime environment, and preserve its relationship to these specifications. |
 | Broader Figure 3 coverage | Internal-process invocation and generic coordination bindings remain open | Address these when extending beyond the initial Design run; do not report them as implemented. |
 
-The paper's procedural boxes and our representation objects are now traceable.
-This is a coverage map, not evidence that the algorithm is fully executable or
-that all its behaviors have been evaluated. For the first Design demonstration,
-the review/output relationship is the main remaining domain-mapping choice.
+This map makes the correspondences and omissions between the paper's procedural
+boxes and our representation objects inspectable. It is not evidence that the
+algorithm is fully executable or that all its behaviors have been evaluated.
+For the first Design demonstration, the agreed review/output relationship is
+the next domain-mapping refinement to implement.
 
 ## Canonical files and verification
 
