@@ -21,6 +21,12 @@ correction prompted by a verified manuscript revision.
 
 ## Files and the three views
 
+The [Figure 3 coverage cross-reference](Figure_3_Coverage_Mapping.md) maps the
+paper's boxes to exact BPMN and graph identities, including the remaining
+domain bindings and output-producer choices. Its
+[complete element inventory](Figure_3_Element_Mapping.csv) is checked against
+the canonical BPMN files and the authoritative ontology.
+
 | View | Editable BPMN | Purpose |
 |---|---|---|
 | Collaboration design | [Figure_3_Design.bpmn](../BPMN/figure3/Figure_3_Design.bpmn) | Decompose goals, assign suppliers, choose processes, and revisit design decisions where necessary. |

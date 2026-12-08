@@ -31,6 +31,11 @@ ELEMENT_TYPES = {
 }
 SCALAR_TYPES = {'documentation', 'incoming', 'outgoing', 'text', 'sourceRef', 'targetRef'}
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_FILES = (
+    'Figure_3_Coordination.bpmn',
+    'Figure_3_Design.bpmn',
+    'Figure_3_Operations.bpmn',
+)
 
 
 def local(tag):
@@ -104,7 +109,12 @@ def canonical(value):
 
 def read_sources(root=ROOT):
     documents, identifiers, qnames, global_identifiers = [], {}, {}, set()
-    for path in sorted((root / 'BPMN/figure3').glob('Figure_3_*.bpmn')):
+    # Round-trip test copies deliberately retain the same XML identities. They
+    # are not additional process models in this bounded mapping profile.
+    for filename in SOURCE_FILES:
+        path = root / 'BPMN/figure3' / filename
+        if not path.is_file():
+            raise ValueError(f'Missing canonical Figure 3 source: {path}')
         tree = etree.parse(str(path)); top = tree.getroot()
         doc = {'path': path.relative_to(root).as_posix(), 'model_iri': str(PM[path.stem + '_BPMN_Model']), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'records': []}
         process = top.find('b:process', NS)

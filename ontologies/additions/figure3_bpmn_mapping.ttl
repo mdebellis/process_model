@@ -69,7 +69,7 @@ pm:Figure_3_Design_BPMN_Model a owl:NamedIndividual,
         pm:Figure_3_Design_T3_BPMN_Element,
         pm:Figure_3_Design_T4_BPMN_Element,
         pm:Figure_3_Design_T5_BPMN_Element ;
-    pm:has_bpmn_source_digest "55e3262c5186a092aa258edc9d6dc82a0f15cb96383ba3c15d9e6771d2ac087a"^^xsd:string ;
+    pm:has_bpmn_source_digest "bbe07b1e5da613618425989f47235aa238c3671d2e065e52b1c0ff3c556b3072"^^xsd:string ;
     pm:has_bpmn_source_path "BPMN/figure3/Figure_3_Design.bpmn"^^xsd:string .
 
 pm:Figure_3_Operations_BPMN_Model a owl:NamedIndividual,
@@ -1249,8 +1249,7 @@ pm:Figure_3_Design_T1_BPMN_Element a owl:NamedIndividual,
     pm:has_binding_context pm:Lavatory_Design_Plan ;
     pm:has_bpmn_attributes "{}"^^xsd:string ;
     pm:has_bpmn_identifier "Figure_3_Design_T1"^^xsd:string ;
-    pm:has_bpmn_name """Decompose goals
-(T1)"""@en ;
+    pm:has_bpmn_name "Decompose goals and sub-goals (T1)"@en ;
     pm:has_bpmn_type "task"^^xsd:string ;
     pm:has_example_reference pm:Lavatory_Design_Decompose_Goals ;
     pm:has_semantic_reference pm:B2B_Decompose_Goals .

@@ -36,6 +36,23 @@ def main():
     for d in documents:
         assert mapper.graph_records(actual, URIRef(d['model_iri'])) == d['records']
     checks.append('All 101 semantic element records survive BPMN to RDF to structure reconstruction')
+    for d in documents:
+        model = URIRef(d['model_iri'])
+        assert mapper.graph_records(ontology, model) == d['records'], 'Authoritative ontology has stale BPMN records'
+        assert str(ontology.value(model, PM.has_bpmn_source_digest)) == d['sha256'], 'Authoritative ontology has a stale source digest'
+    checks.append('Authoritative RDF/XML agrees with the canonical element records and source digests')
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp); dst = root / 'BPMN/figure3'; shutil.copytree(ROOT / 'BPMN/figure3', dst)
+        shutil.copy2(dst / 'Figure_3_Design.bpmn', dst / 'Figure_3_Design_Test_Copy.bpmn')
+        assert mapper.read_sources(root) == documents, 'Test copy was imported as another model'
+        (dst / 'Figure_3_Design.bpmn').unlink()
+        try:
+            mapper.read_sources(root)
+        except ValueError as error:
+            assert 'Missing canonical Figure 3 source' in str(error)
+        else:
+            raise AssertionError('A test copy silently replaced a missing canonical source')
+    checks.append('Round-trip copies are excluded and cannot replace a missing canonical source')
 
     def I(s):
         return mapper.iri(s)
@@ -76,7 +93,7 @@ def main():
 
     rejections = []
     # A stale or corrupted source must not silently produce plausible graph edges.
-    for scenario in ['missing_target', 'unsupported_element', 'wrong_comment_owner']:
+    for scenario in ['missing_target', 'unsupported_element', 'wrong_comment_owner', 'duplicate_identifier']:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); dst = root / 'BPMN/figure3'; shutil.copytree(ROOT / 'BPMN/figure3', dst)
             p = dst / 'Figure_3_Design.bpmn'; tree = etree.parse(str(p))
@@ -84,6 +101,8 @@ def main():
                 tree.xpath('//*[@id="Figure_3_Design_F03"]')[0].set('targetRef', 'Absent_Task')
             elif scenario == 'unsupported_element':
                 node = tree.xpath('//*[@id="Figure_3_Design_T1"]')[0]; node.tag = '{' + mapper.BPMN + '}businessRuleTask'
+            elif scenario == 'duplicate_identifier':
+                tree.xpath('//*[@id="Figure_3_Design_T2"]')[0].set('id', 'Figure_3_Design_T1')
             else:
                 node = tree.xpath('//*[@id="Figure_3_Design_Review_Note_Documentation"]')[0]
                 value = json.loads(node.text); value['target_id'] = 'Figure_3_Design_T1'; node.text = json.dumps(value)

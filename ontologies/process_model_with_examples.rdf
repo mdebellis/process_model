@@ -9325,7 +9325,7 @@ required</has_bpmn_name>
         <has_bpmn_element rdf:resource="https://in2use.com/process_model/Figure_3_Design_T3_BPMN_Element"/>
         <has_bpmn_element rdf:resource="https://in2use.com/process_model/Figure_3_Design_T4_BPMN_Element"/>
         <has_bpmn_element rdf:resource="https://in2use.com/process_model/Figure_3_Design_T5_BPMN_Element"/>
-        <has_bpmn_source_digest>55e3262c5186a092aa258edc9d6dc82a0f15cb96383ba3c15d9e6771d2ac087a</has_bpmn_source_digest>
+        <has_bpmn_source_digest>bbe07b1e5da613618425989f47235aa238c3671d2e065e52b1c0ff3c556b3072</has_bpmn_source_digest>
         <has_bpmn_source_path>BPMN/figure3/Figure_3_Design.bpmn</has_bpmn_source_path>
         <rdfs:label xml:lang="en">Figure 3 Design BPMN Model</rdfs:label>
         <skos:prefLabel xml:lang="en">Figure 3 Design BPMN Model</skos:prefLabel>

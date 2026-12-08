@@ -6,6 +6,8 @@
   "semantic_bindings_checked": 32,
   "checks": [
     "All 101 semantic element records survive BPMN to RDF to structure reconstruction",
+    "Authoritative RDF/XML agrees with the canonical element records and source digests",
+    "Round-trip copies are excluded and cannot replace a missing canonical source",
     "Ready, not-ready and unknown branches remain distinct at both readiness gateways",
     "Call target, selected ad-hoc tasks, loop and completion semantics are retained",
     "Text Annotation comments attach to their declared owners, including a sequence flow",
@@ -16,6 +18,7 @@
     "missing_target",
     "unsupported_element",
     "wrong_comment_owner",
+    "duplicate_identifier",
     "undeclared_semantic_binding"
   ],
   "query_rows": {

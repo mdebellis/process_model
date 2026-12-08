@@ -7,6 +7,7 @@ This directory is the main home for project explanations, examples, diagrams, an
 - [Annotation conventions](bpmn_annotation_conventions.md): explicit `Comment:`, `Goal:`, `Precondition:`, `Postcondition:`, and `Trigger:` prefixes, ownership, and semantic identifiers.
 - [States, goals, and conditions diagram](BPMN_states_conditions.png), with [vector SVG](BPMN_states_conditions.svg) and [editable BPMN](../BPMN/bpmn_states_goals_example.bpmn).
 - [Figure 3 editable BPMN and mapping](../BPMN/figure3/README.md): three descriptive views, stable element identities, explicit ontology bindings, and a bounded BPMN-to-RDF importer.
+- [Figure 3 coverage cross-reference](Figure_3_Coverage_Mapping.md): paper boxes, BPMN IDs, graph objects, planned inputs/outputs, and remaining mapping decisions, with a [complete 101-element CSV](Figure_3_Element_Mapping.csv).
 - [UI prototype brief](Lavatory_UI_Prototype.md): proposed design and execution views using the lavatory decision and readiness history.
 
 ## Modeled examples

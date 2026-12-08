@@ -8,6 +8,18 @@ These are descriptive interpretations of Figure 3 in *A Collaboration Design Met
 | [Figure_3_Operations.bpmn](Figure_3_Operations.bpmn) | Readiness, manufacture, assembly stages, delivery, and the call to coordination |
 | [Figure_3_Coordination.bpmn](Figure_3_Coordination.bpmn) | Selected flow, shared-input and shared-output coordination, followed by recording outcomes |
 
+The [paper-to-BPMN-to-graph cross-reference](../../docs/Figure_3_Coverage_Mapping.md)
+documents all three views, the planned inputs/outputs, and remaining semantic
+mapping choices. The [101-element CSV](../../docs/Figure_3_Element_Mapping.csv)
+lists exact representation IRIs and distinguishes reusable, example, and
+representation-only mappings.
+
+These three filenames are the canonical import set. `Figure_3_Design.bpmn`
+contains the verified graph-generated name update, **Decompose goals and
+sub-goals (T1)**. The `Camunda_Baseline`, `Camunda_Label_Edit`, and `From_Graph`
+files are round-trip test artifacts that retain the same element IDs. The
+importer excludes those copies and requires every canonical source to exist.
+
 The fixed design overview is an abstraction. **T4 and T5 are optional and context dependent in Table 3.** Their applicability is documented on the process and those tasks. The overview's sequence flows must not become unconditional precedence axioms on every execution of the methodology. An executable refinement would require explicit bypasses or equivalent decision logic. The return to T1 is the previously agreed review shorthand; it does not require redoing all design decisions.
 
 All three processes retain `isExecutable="false"`. Plain-language conditions, ad-hoc completion rules, and review loops describe an interpretation for discussion; they are not engine deployment configuration. Shared-input allocation and iterative shared-output work remain generic patterns here. The paper's lavatory example does not supply a worked shared-output case.
@@ -48,6 +60,7 @@ python -m pip install rdflib lxml
 python tools/import_figure3_bpmn.py
 python tools/import_figure3_bpmn.py --check
 python validation/validate_figure3_bpmn.py
+python tools/export_figure3_mapping_table.py --check
 ```
 
 The importer writes [the RDF addition](../../ontologies/additions/figure3_bpmn_mapping.ttl) and the JSON manifest. It checks domain bindings against the authoritative ontology plus the companion lavatory design addition. Regenerating the addition does not edit the authoritative RDF/XML file. The full ontology distributed with this change already includes the addition; do not load a second, separate full ontology for it.
