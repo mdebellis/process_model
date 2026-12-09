@@ -865,6 +865,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
         <dcterms:creator>Michael DeBellis</dcterms:creator>
         <rdfs:label xml:lang="en">has source document</rdfs:label>
         <skos:definition xml:lang="en">Identifies a document used as a source for the definition, description, or modeling of the annotated ontology entity or axiom. This annotation records the documentary basis of the model; it does not assert that an execution activity used the document.</skos:definition>
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/source"/>
     </owl:AnnotationProperty>
     
 
