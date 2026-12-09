@@ -1,0 +1,613 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pm="https://in2use.com/process_model/" id="Meal_Collaboration_Definitions" targetNamespace="https://in2use.com/process_model/" exporter="Process Model meal-order examples" exporterVersion="1">
+  <bpmn:message id="Meal_Collaboration_Authorize_Spice_Garden_Message" name="Cooking authorization for Spice Garden">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Spice_Garden_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Ready_Spice_Garden_Message" name="Ready-for-pickup notice from Spice Garden">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Spice_Garden_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Authorize_Udupi_Message" name="Cooking authorization for Udupi">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Udupi_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Ready_Udupi_Message" name="Ready-for-pickup notice from Udupi">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Udupi_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Authorize_Rasoi_Message" name="Cooking authorization for Rasoi">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Rasoi_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Ready_Rasoi_Message" name="Ready-for-pickup notice from Rasoi">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Rasoi_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:message id="Meal_Collaboration_Commitment_Update_Message" name="Updated review, confirmation or reservation evidence">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:collaboration id="Meal_Collaboration_Collaboration" name="Candidate meal-order collaboration">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Collaboration_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+    <bpmn:documentation>Illustrative proposed collaboration for Round 2. All participant processes are non-executable. Pools identify independent participants; message flows carry authorizations and readiness notices, not food. The plan is unstarted, and no approval, confirmation or reservation evidence is supplied.</bpmn:documentation>
+    <bpmn:participant id="Meal_Collaboration_Coordinator_Pool" processRef="Meal_Collaboration_Coordinator_Process" name="Meal-order coordinator">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Coordinator_Pool_BPMN_Element"}</bpmn:documentation>
+    </bpmn:participant>
+    <bpmn:participant id="Meal_Collaboration_Spice_Garden_Pool" processRef="Meal_Collaboration_Spice_Garden_Process" name="Spice Garden">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Pool_BPMN_Element"}</bpmn:documentation>
+    </bpmn:participant>
+    <bpmn:participant id="Meal_Collaboration_Udupi_Pool" processRef="Meal_Collaboration_Udupi_Process" name="Udupi Kitchen">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Pool_BPMN_Element"}</bpmn:documentation>
+    </bpmn:participant>
+    <bpmn:participant id="Meal_Collaboration_Rasoi_Pool" processRef="Meal_Collaboration_Rasoi_Process" name="Rasoi Collective">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Pool_BPMN_Element"}</bpmn:documentation>
+    </bpmn:participant>
+    <bpmn:messageFlow id="Meal_Collaboration_Authorize_Spice_Garden" sourceRef="Meal_Collaboration_Authorize" targetRef="Meal_Collaboration_Spice_Garden_Start" messageRef="Meal_Collaboration_Authorize_Spice_Garden_Message" name="Authorization">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Spice_Garden_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="Meal_Collaboration_Ready_Spice_Garden" sourceRef="Meal_Collaboration_Spice_Garden_Report" targetRef="Meal_Collaboration_Await_Spice_Garden" messageRef="Meal_Collaboration_Ready_Spice_Garden_Message" name="Ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Spice_Garden_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="Meal_Collaboration_Authorize_Udupi" sourceRef="Meal_Collaboration_Authorize" targetRef="Meal_Collaboration_Udupi_Start" messageRef="Meal_Collaboration_Authorize_Udupi_Message" name="Authorization">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Udupi_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="Meal_Collaboration_Ready_Udupi" sourceRef="Meal_Collaboration_Udupi_Report" targetRef="Meal_Collaboration_Await_Udupi" messageRef="Meal_Collaboration_Ready_Udupi_Message" name="Ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Udupi_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="Meal_Collaboration_Authorize_Rasoi" sourceRef="Meal_Collaboration_Authorize" targetRef="Meal_Collaboration_Rasoi_Start" messageRef="Meal_Collaboration_Authorize_Rasoi_Message" name="Authorization">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_Rasoi_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+    <bpmn:messageFlow id="Meal_Collaboration_Ready_Rasoi" sourceRef="Meal_Collaboration_Rasoi_Report" targetRef="Meal_Collaboration_Await_Rasoi" messageRef="Meal_Collaboration_Ready_Rasoi_Message" name="Ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Rasoi_BPMN_Element"}</bpmn:documentation>
+    </bpmn:messageFlow>
+  </bpmn:collaboration>
+  <bpmn:process id="Meal_Collaboration_Coordinator_Process" isExecutable="false" name="Coordinator obligations">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Coordinator_Process_BPMN_Element"}</bpmn:documentation>
+    <bpmn:documentation>The candidate-plan wrapper spans this coordinator process and the three kitchen processes. Task-level bindings identify planned Steps in that one candidate plan; an unbound participant process is not silently declared a separate domain Plan.</bpmn:documentation>
+    <bpmn:startEvent id="Meal_Collaboration_Start" name="Candidate proposed">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Start_BPMN_Element"}</bpmn:documentation>
+      <bpmn:outgoing>Meal_Collaboration_C01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Meal_Collaboration_Review" name="Review candidate; obtain&#10;confirmations and reservations">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Review_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Review_Commitments_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C01</bpmn:incoming>
+      <bpmn:incoming>Meal_Collaboration_C05</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Meal_Collaboration_Authorized" gatewayDirection="Diverging" default="Meal_Collaboration_C04" name="Approved, confirmed&#10;and reserved?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorized_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C02</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C03</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Collaboration_C04</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Collaboration_C06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Meal_Collaboration_Authorize" name="Authorize the three&#10;cooking allocations">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Authorize_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Authorize_Cooking_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C03</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C07</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Meal_Collaboration_Ready_Fork" gatewayDirection="Diverging">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Fork_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C07</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C_Fork_1</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Collaboration_C_Fork_2</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Collaboration_C_Fork_3</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:intermediateCatchEvent id="Meal_Collaboration_Await_Spice_Garden" name="Spice Garden&#10;ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Spice_Garden_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C_Fork_1</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C_Join_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Await_Spice_Garden_Message_Definition" messageRef="Meal_Collaboration_Ready_Spice_Garden_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Spice_Garden_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Meal_Collaboration_Await_Udupi" name="Udupi&#10;ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Udupi_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C_Fork_2</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C_Join_2</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Await_Udupi_Message_Definition" messageRef="Meal_Collaboration_Ready_Udupi_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Udupi_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Meal_Collaboration_Await_Rasoi" name="Rasoi&#10;ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Rasoi_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C_Fork_3</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C_Join_3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Await_Rasoi_Message_Definition" messageRef="Meal_Collaboration_Ready_Rasoi_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Await_Rasoi_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:parallelGateway id="Meal_Collaboration_Ready_Join" gatewayDirection="Converging">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Ready_Join_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C_Join_1</bpmn:incoming>
+      <bpmn:incoming>Meal_Collaboration_C_Join_2</bpmn:incoming>
+      <bpmn:incoming>Meal_Collaboration_C_Join_3</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C08</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Meal_Collaboration_Pickup" name="Verify all batches ready;&#10;coordinate pickup slots">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Pickup_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Coordinate_Pickup_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:documentation>Verify readiness for the agreed pickup deadline and coordinate collection. This task is not a delivery-route optimizer or a claim of completed pickup, transport or buyer handover.</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C08</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C09</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Collaboration_End" name="Ready for coordinated&#10;pickup; delivery unmodeled">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_End_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C09</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Meal_Collaboration_Commitment_Update" name="Wait for updated evidence">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C04</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_C05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Commitment_Update_Message_Definition" messageRef="Meal_Collaboration_Commitment_Update_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Meal_Collaboration_Rejected" name="Return candidate&#10;for revision">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rejected_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_C06</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C01" sourceRef="Meal_Collaboration_Start" targetRef="Meal_Collaboration_Review">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C01_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C02" sourceRef="Meal_Collaboration_Review" targetRef="Meal_Collaboration_Authorized">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C02_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C03" sourceRef="Meal_Collaboration_Authorized" targetRef="Meal_Collaboration_Authorize" name="All evidenced">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C03_BPMN_Element"}</bpmn:documentation>
+      <bpmn:conditionExpression id="Meal_Collaboration_C03_Condition" xsi:type="bpmn:tFormalExpression">review_approved_and_all_allocations_confirmed_and_reserved<bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C03_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment.</bpmn:documentation></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C04" sourceRef="Meal_Collaboration_Authorized" targetRef="Meal_Collaboration_Commitment_Update" name="Pending or unknown">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C04_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C05" sourceRef="Meal_Collaboration_Commitment_Update" targetRef="Meal_Collaboration_Review">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C05_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C06" sourceRef="Meal_Collaboration_Authorized" targetRef="Meal_Collaboration_Rejected" name="Explicit rejection">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C06_BPMN_Element"}</bpmn:documentation>
+      <bpmn:conditionExpression id="Meal_Collaboration_C06_Condition" xsi:type="bpmn:tFormalExpression">candidate_rejected<bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C06_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment.</bpmn:documentation></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C07" sourceRef="Meal_Collaboration_Authorize" targetRef="Meal_Collaboration_Ready_Fork">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C07_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Fork_1" sourceRef="Meal_Collaboration_Ready_Fork" targetRef="Meal_Collaboration_Await_Spice_Garden">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Fork_1_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Join_1" sourceRef="Meal_Collaboration_Await_Spice_Garden" targetRef="Meal_Collaboration_Ready_Join">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Join_1_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Fork_2" sourceRef="Meal_Collaboration_Ready_Fork" targetRef="Meal_Collaboration_Await_Udupi">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Fork_2_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Join_2" sourceRef="Meal_Collaboration_Await_Udupi" targetRef="Meal_Collaboration_Ready_Join">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Join_2_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Fork_3" sourceRef="Meal_Collaboration_Ready_Fork" targetRef="Meal_Collaboration_Await_Rasoi">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Fork_3_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C_Join_3" sourceRef="Meal_Collaboration_Await_Rasoi" targetRef="Meal_Collaboration_Ready_Join">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C_Join_3_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C08" sourceRef="Meal_Collaboration_Ready_Join" targetRef="Meal_Collaboration_Pickup">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C08_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_C09" sourceRef="Meal_Collaboration_Pickup" targetRef="Meal_Collaboration_End">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_C09_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:textAnnotation id="Meal_Collaboration_Scope">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Scope_BPMN_Element"}</bpmn:documentation>
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Meal_Collaboration_Coordinator_Process"}</bpmn:documentation>
+      <bpmn:text>Comment: Candidate plan only. No cooking, pickup or delivery has occurred.
+Approval, provider confirmation and reservation are pending in the fixture.
+Message flows carry notices. The 150 portions of spare declared capacity are not reserved.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Meal_Collaboration_Guards">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Guards_BPMN_Element"}</bpmn:documentation>
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Meal_Collaboration_Authorized"}</bpmn:documentation>
+      <bpmn:text>Comment: Positive evidence for approval, confirmations and reservations is required.
+Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Meal_Collaboration_Guards_Association" sourceRef="Meal_Collaboration_Authorized" targetRef="Meal_Collaboration_Guards" associationDirection="None">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Guards_Association_BPMN_Element"}</bpmn:documentation>
+    </bpmn:association>
+  </bpmn:process>
+  <bpmn:process id="Meal_Collaboration_Spice_Garden_Process" isExecutable="false" name="Spice Garden cooking obligations">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Process_BPMN_Element"}</bpmn:documentation>
+    <bpmn:startEvent id="Meal_Collaboration_Spice_Garden_Start" name="Cooking authorization&#10;received">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Start_BPMN_Element"}</bpmn:documentation>
+      <bpmn:outgoing>Meal_Collaboration_Spice_Garden_F01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Spice_Garden_Start_Message_Definition" messageRef="Meal_Collaboration_Authorize_Spice_Garden_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Start_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="Meal_Collaboration_Spice_Garden_Cook" name="Cook and pack 300 meals&#10;STD-VEG-THALI-v1">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Cook_BPMN_Element","semantic_iri":"https://in2use.com/process_model/Cook_Meal_Batch_Step","example_iri":"https://in2use.com/process_model/Meal_Order_Cook_Spice_Garden_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:documentation>Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence.</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Spice_Garden_F01</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Spice_Garden_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Meal_Collaboration_Spice_Garden_Report" name="Check batch ready by 18:00;&#10;send pickup-ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Report_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Report_Ready_Spice_Garden_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Spice_Garden_F02</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Spice_Garden_F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Collaboration_Spice_Garden_End" name="Batch ready for pickup">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_End_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Spice_Garden_F03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Spice_Garden_F01" sourceRef="Meal_Collaboration_Spice_Garden_Start" targetRef="Meal_Collaboration_Spice_Garden_Cook">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F01_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Spice_Garden_F02" sourceRef="Meal_Collaboration_Spice_Garden_Cook" targetRef="Meal_Collaboration_Spice_Garden_Report">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F02_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Spice_Garden_F03" sourceRef="Meal_Collaboration_Spice_Garden_Report" targetRef="Meal_Collaboration_Spice_Garden_End">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F03_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:process id="Meal_Collaboration_Udupi_Process" isExecutable="false" name="Udupi Kitchen cooking obligations">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Process_BPMN_Element"}</bpmn:documentation>
+    <bpmn:startEvent id="Meal_Collaboration_Udupi_Start" name="Cooking authorization&#10;received">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Start_BPMN_Element"}</bpmn:documentation>
+      <bpmn:outgoing>Meal_Collaboration_Udupi_F01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Udupi_Start_Message_Definition" messageRef="Meal_Collaboration_Authorize_Udupi_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="Meal_Collaboration_Udupi_Cook" name="Cook and pack 343 meals&#10;STD-VEG-THALI-v1">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Cook_BPMN_Element","semantic_iri":"https://in2use.com/process_model/Cook_Meal_Batch_Step","example_iri":"https://in2use.com/process_model/Meal_Order_Cook_Udupi_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:documentation>Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence.</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Udupi_F01</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Udupi_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Meal_Collaboration_Udupi_Report" name="Check batch ready by 18:00;&#10;send pickup-ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_Report_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Report_Ready_Udupi_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Udupi_F02</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Udupi_F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Collaboration_Udupi_End" name="Batch ready for pickup">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_End_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Udupi_F03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Udupi_F01" sourceRef="Meal_Collaboration_Udupi_Start" targetRef="Meal_Collaboration_Udupi_Cook">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_F01_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Udupi_F02" sourceRef="Meal_Collaboration_Udupi_Cook" targetRef="Meal_Collaboration_Udupi_Report">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_F02_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Udupi_F03" sourceRef="Meal_Collaboration_Udupi_Report" targetRef="Meal_Collaboration_Udupi_End">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Udupi_F03_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:process id="Meal_Collaboration_Rasoi_Process" isExecutable="false" name="Rasoi Collective cooking obligations">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Process_BPMN_Element"}</bpmn:documentation>
+    <bpmn:startEvent id="Meal_Collaboration_Rasoi_Start" name="Cooking authorization&#10;received">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Start_BPMN_Element"}</bpmn:documentation>
+      <bpmn:outgoing>Meal_Collaboration_Rasoi_F01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Collaboration_Rasoi_Start_Message_Definition" messageRef="Meal_Collaboration_Authorize_Rasoi_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Start_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:task id="Meal_Collaboration_Rasoi_Cook" name="Cook and pack 257 meals&#10;STD-VEG-THALI-v1">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Cook_BPMN_Element","semantic_iri":"https://in2use.com/process_model/Cook_Meal_Batch_Step","example_iri":"https://in2use.com/process_model/Meal_Order_Cook_Rasoi_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:documentation>Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence.</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Rasoi_F01</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Rasoi_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Meal_Collaboration_Rasoi_Report" name="Check batch ready by 18:00;&#10;send pickup-ready notice">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_Report_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Order_Report_Ready_Rasoi_Round_2","context_iri":"https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Rasoi_F02</bpmn:incoming>
+      <bpmn:outgoing>Meal_Collaboration_Rasoi_F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Collaboration_Rasoi_End" name="Batch ready for pickup">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_End_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Collaboration_Rasoi_F03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Rasoi_F01" sourceRef="Meal_Collaboration_Rasoi_Start" targetRef="Meal_Collaboration_Rasoi_Cook">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_F01_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Rasoi_F02" sourceRef="Meal_Collaboration_Rasoi_Cook" targetRef="Meal_Collaboration_Rasoi_Report">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_F02_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Collaboration_Rasoi_F03" sourceRef="Meal_Collaboration_Rasoi_Report" targetRef="Meal_Collaboration_Rasoi_End">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Collaboration_Rasoi_F03_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Meal_Collaboration_Diagram">
+    <bpmndi:BPMNPlane id="Meal_Collaboration_Plane" bpmnElement="Meal_Collaboration_Collaboration">
+      <bpmndi:BPMNShape id="Meal_Collaboration_Coordinator_Pool_Shape" bpmnElement="Meal_Collaboration_Coordinator_Pool" isHorizontal="true">
+        <dc:Bounds x="90" y="70" width="2010" height="470"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Start_Shape" bpmnElement="Meal_Collaboration_Start">
+        <dc:Bounds x="160" y="210" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="105" y="252" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Review_Shape" bpmnElement="Meal_Collaboration_Review">
+        <dc:Bounds x="260" y="185" width="210" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Authorized_Shape" bpmnElement="Meal_Collaboration_Authorized" isMarkerVisible="true">
+        <dc:Bounds x="550" y="202" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="495" y="258" width="160" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Authorize_Shape" bpmnElement="Meal_Collaboration_Authorize">
+        <dc:Bounds x="680" y="185" width="190" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Ready_Fork_Shape" bpmnElement="Meal_Collaboration_Ready_Fork" isMarkerVisible="true">
+        <dc:Bounds x="960" y="202" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Await_Spice_Garden_Shape" bpmnElement="Meal_Collaboration_Await_Spice_Garden">
+        <dc:Bounds x="1130" y="107" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="149" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Await_Udupi_Shape" bpmnElement="Meal_Collaboration_Await_Udupi">
+        <dc:Bounds x="1130" y="207" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="249" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Await_Rasoi_Shape" bpmnElement="Meal_Collaboration_Await_Rasoi">
+        <dc:Bounds x="1130" y="307" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="349" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Ready_Join_Shape" bpmnElement="Meal_Collaboration_Ready_Join" isMarkerVisible="true">
+        <dc:Bounds x="1310" y="202" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Pickup_Shape" bpmnElement="Meal_Collaboration_Pickup">
+        <dc:Bounds x="1440" y="185" width="200" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_End_Shape" bpmnElement="Meal_Collaboration_End">
+        <dc:Bounds x="1730" y="210" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1675" y="252" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Commitment_Update_Shape" bpmnElement="Meal_Collaboration_Commitment_Update">
+        <dc:Bounds x="560" y="410" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="505" y="452" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rejected_Shape" bpmnElement="Meal_Collaboration_Rejected">
+        <dc:Bounds x="790" y="410" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="735" y="452" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Spice_Garden_Pool_Shape" bpmnElement="Meal_Collaboration_Spice_Garden_Pool" isHorizontal="true">
+        <dc:Bounds x="90" y="620" width="2010" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Spice_Garden_Start_Shape" bpmnElement="Meal_Collaboration_Spice_Garden_Start">
+        <dc:Bounds x="755" y="688" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="700" y="730" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Spice_Garden_Cook_Shape" bpmnElement="Meal_Collaboration_Spice_Garden_Cook">
+        <dc:Bounds x="900" y="665" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Spice_Garden_Report_Shape" bpmnElement="Meal_Collaboration_Spice_Garden_Report">
+        <dc:Bounds x="1230" y="665" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Spice_Garden_End_Shape" bpmnElement="Meal_Collaboration_Spice_Garden_End">
+        <dc:Bounds x="1580" y="688" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525" y="730" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Udupi_Pool_Shape" bpmnElement="Meal_Collaboration_Udupi_Pool" isHorizontal="true">
+        <dc:Bounds x="90" y="870" width="2010" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Udupi_Start_Shape" bpmnElement="Meal_Collaboration_Udupi_Start">
+        <dc:Bounds x="755" y="938" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="700" y="980" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Udupi_Cook_Shape" bpmnElement="Meal_Collaboration_Udupi_Cook">
+        <dc:Bounds x="900" y="915" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Udupi_Report_Shape" bpmnElement="Meal_Collaboration_Udupi_Report">
+        <dc:Bounds x="1230" y="915" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Udupi_End_Shape" bpmnElement="Meal_Collaboration_Udupi_End">
+        <dc:Bounds x="1580" y="938" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525" y="980" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rasoi_Pool_Shape" bpmnElement="Meal_Collaboration_Rasoi_Pool" isHorizontal="true">
+        <dc:Bounds x="90" y="1120" width="2010" height="190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rasoi_Start_Shape" bpmnElement="Meal_Collaboration_Rasoi_Start">
+        <dc:Bounds x="755" y="1188" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="700" y="1230" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rasoi_Cook_Shape" bpmnElement="Meal_Collaboration_Rasoi_Cook">
+        <dc:Bounds x="900" y="1165" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rasoi_Report_Shape" bpmnElement="Meal_Collaboration_Rasoi_Report">
+        <dc:Bounds x="1230" y="1165" width="230" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Rasoi_End_Shape" bpmnElement="Meal_Collaboration_Rasoi_End">
+        <dc:Bounds x="1580" y="1188" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525" y="1230" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Scope_Shape" bpmnElement="Meal_Collaboration_Scope">
+        <dc:Bounds x="900" y="425" width="850" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Collaboration_Guards_Shape" bpmnElement="Meal_Collaboration_Guards">
+        <dc:Bounds x="100" y="90" width="520" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C01_Edge" bpmnElement="Meal_Collaboration_C01">
+        <di:waypoint x="196" y="228.0"/>
+        <di:waypoint x="260" y="227.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C02_Edge" bpmnElement="Meal_Collaboration_C02">
+        <di:waypoint x="470" y="227.5"/>
+        <di:waypoint x="550" y="227.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C03_Edge" bpmnElement="Meal_Collaboration_C03">
+        <di:waypoint x="600" y="227.0"/>
+        <di:waypoint x="680" y="227.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="600" y="168" width="105" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C04_Edge" bpmnElement="Meal_Collaboration_C04">
+        <di:waypoint x="575" y="252"/>
+        <di:waypoint x="575" y="410"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="335" width="145" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C05_Edge" bpmnElement="Meal_Collaboration_C05">
+        <di:waypoint x="560" y="428"/>
+        <di:waypoint x="365" y="428"/>
+        <di:waypoint x="365" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C06_Edge" bpmnElement="Meal_Collaboration_C06">
+        <di:waypoint x="600" y="227"/>
+        <di:waypoint x="625" y="227"/>
+        <di:waypoint x="625" y="428"/>
+        <di:waypoint x="790" y="428"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="640" y="380" width="135" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C07_Edge" bpmnElement="Meal_Collaboration_C07">
+        <di:waypoint x="870" y="227.5"/>
+        <di:waypoint x="960" y="227.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_1_Edge" bpmnElement="Meal_Collaboration_C_Fork_1">
+        <di:waypoint x="985" y="227"/>
+        <di:waypoint x="1040" y="227"/>
+        <di:waypoint x="1040" y="125"/>
+        <di:waypoint x="1130" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_1_Edge" bpmnElement="Meal_Collaboration_C_Join_1">
+        <di:waypoint x="1166" y="125"/>
+        <di:waypoint x="1250" y="125"/>
+        <di:waypoint x="1250" y="227"/>
+        <di:waypoint x="1310" y="227"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_2_Edge" bpmnElement="Meal_Collaboration_C_Fork_2">
+        <di:waypoint x="985" y="227"/>
+        <di:waypoint x="1040" y="227"/>
+        <di:waypoint x="1040" y="225"/>
+        <di:waypoint x="1130" y="225"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_2_Edge" bpmnElement="Meal_Collaboration_C_Join_2">
+        <di:waypoint x="1166" y="225"/>
+        <di:waypoint x="1250" y="225"/>
+        <di:waypoint x="1250" y="227"/>
+        <di:waypoint x="1310" y="227"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_3_Edge" bpmnElement="Meal_Collaboration_C_Fork_3">
+        <di:waypoint x="985" y="227"/>
+        <di:waypoint x="1040" y="227"/>
+        <di:waypoint x="1040" y="325"/>
+        <di:waypoint x="1130" y="325"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_3_Edge" bpmnElement="Meal_Collaboration_C_Join_3">
+        <di:waypoint x="1166" y="325"/>
+        <di:waypoint x="1250" y="325"/>
+        <di:waypoint x="1250" y="227"/>
+        <di:waypoint x="1310" y="227"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C08_Edge" bpmnElement="Meal_Collaboration_C08">
+        <di:waypoint x="1360" y="227.0"/>
+        <di:waypoint x="1440" y="227.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_C09_Edge" bpmnElement="Meal_Collaboration_C09">
+        <di:waypoint x="1640" y="227.5"/>
+        <di:waypoint x="1730" y="228.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Spice_Garden_F01_Edge" bpmnElement="Meal_Collaboration_Spice_Garden_F01">
+        <di:waypoint x="791" y="706.0"/>
+        <di:waypoint x="900" y="707.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Spice_Garden_F02_Edge" bpmnElement="Meal_Collaboration_Spice_Garden_F02">
+        <di:waypoint x="1130" y="707.5"/>
+        <di:waypoint x="1230" y="707.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Spice_Garden_F03_Edge" bpmnElement="Meal_Collaboration_Spice_Garden_F03">
+        <di:waypoint x="1460" y="707.5"/>
+        <di:waypoint x="1580" y="706.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Spice_Garden_Edge" bpmnElement="Meal_Collaboration_Authorize_Spice_Garden">
+        <di:waypoint x="700" y="270"/>
+        <di:waypoint x="700" y="706"/>
+        <di:waypoint x="755" y="706"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Spice_Garden_Edge" bpmnElement="Meal_Collaboration_Ready_Spice_Garden">
+        <di:waypoint x="1460" y="707.5"/>
+        <di:waypoint x="1900" y="707.5"/>
+        <di:waypoint x="1900" y="85"/>
+        <di:waypoint x="1148" y="85"/>
+        <di:waypoint x="1148" y="107"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Udupi_F01_Edge" bpmnElement="Meal_Collaboration_Udupi_F01">
+        <di:waypoint x="791" y="956.0"/>
+        <di:waypoint x="900" y="957.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Udupi_F02_Edge" bpmnElement="Meal_Collaboration_Udupi_F02">
+        <di:waypoint x="1130" y="957.5"/>
+        <di:waypoint x="1230" y="957.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Udupi_F03_Edge" bpmnElement="Meal_Collaboration_Udupi_F03">
+        <di:waypoint x="1460" y="957.5"/>
+        <di:waypoint x="1580" y="956.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Udupi_Edge" bpmnElement="Meal_Collaboration_Authorize_Udupi">
+        <di:waypoint x="720" y="270"/>
+        <di:waypoint x="720" y="956"/>
+        <di:waypoint x="755" y="956"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Udupi_Edge" bpmnElement="Meal_Collaboration_Ready_Udupi">
+        <di:waypoint x="1460" y="957.5"/>
+        <di:waypoint x="1965" y="957.5"/>
+        <di:waypoint x="1965" y="95"/>
+        <di:waypoint x="1180" y="95"/>
+        <di:waypoint x="1180" y="190"/>
+        <di:waypoint x="1148" y="190"/>
+        <di:waypoint x="1148" y="207"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Rasoi_F01_Edge" bpmnElement="Meal_Collaboration_Rasoi_F01">
+        <di:waypoint x="791" y="1206.0"/>
+        <di:waypoint x="900" y="1207.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Rasoi_F02_Edge" bpmnElement="Meal_Collaboration_Rasoi_F02">
+        <di:waypoint x="1130" y="1207.5"/>
+        <di:waypoint x="1230" y="1207.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Rasoi_F03_Edge" bpmnElement="Meal_Collaboration_Rasoi_F03">
+        <di:waypoint x="1460" y="1207.5"/>
+        <di:waypoint x="1580" y="1206.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Rasoi_Edge" bpmnElement="Meal_Collaboration_Authorize_Rasoi">
+        <di:waypoint x="740" y="270"/>
+        <di:waypoint x="740" y="1206"/>
+        <di:waypoint x="755" y="1206"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Rasoi_Edge" bpmnElement="Meal_Collaboration_Ready_Rasoi">
+        <di:waypoint x="1460" y="1207.5"/>
+        <di:waypoint x="2030" y="1207.5"/>
+        <di:waypoint x="2030" y="105"/>
+        <di:waypoint x="1212" y="105"/>
+        <di:waypoint x="1212" y="290"/>
+        <di:waypoint x="1148" y="290"/>
+        <di:waypoint x="1148" y="307"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Collaboration_Guards_Association_Edge" bpmnElement="Meal_Collaboration_Guards_Association">
+        <di:waypoint x="550" y="227"/>
+        <di:waypoint x="520" y="227"/>
+        <di:waypoint x="520" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

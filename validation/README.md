@@ -2,6 +2,25 @@
 
 The repository has one ontology source: [process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). Validation records document checks on this source and the earlier stages from which it was assembled.
 
+## Meal-order matching increment
+
+The meal-order addition contains **15,772 asserted triples** in the complete source.
+[Matching checks](meal_order_matching_checks.json) record 76 passing tests, the two
+documented matching outcomes, three runnable inspection queries, two schema-valid
+BPMN models with 43 explicit domain bindings, and preservation of the preceding
+source and backup. The original Figure 3 regression checks also pass.
+
+[Reasoning checks](meal_order_matching_reasoning.json) report consistency, zero
+unsatisfiable named classes, ten unchanged SWRL rules, and no new identity merges
+or specification/Activity overlap. These checks used the existing Java validators
+with Pellet 2.3.1 / OWLAPI 3.4.3; this increment did not regenerate an inference
+export or run a live AllegroGraph/Protégé session. The native database adapter was
+tested through its client interfaces and controlled connections.
+
+See the [meal-order README](../meal_order_matching/README.md) for installation,
+local reproduction, BPMN files and the explicit evidence assumptions. Earlier
+reports below retain their historical counts and validation scope.
+
 ## Current client relationship checks
 
 The combined source contains **9,336 asserted triples**. The shared

@@ -1,6 +1,6 @@
 # Example 2 ontology proposal
 
-Review draft — 9 December 2026. This document is included in the initial meal-order matching scaffold. Its proposed ontology changes have not been implemented.
+Historical review draft — 9 December 2026. This document records the proposed design. For the implemented vocabulary, demonstration scope, and validation limits, see [Implementation Notes](Implementation_Notes.md).
 
 This proposal represents Nikolai's kitchen-capacity example using the existing process model, with six new primitive classes, nineteen new properties, and three new controlled-value individuals. Most scenario objects reuse existing vocabulary. The additions make offered capacity, evidence, matching inputs, and selected allocations explicit enough for Python to operate on graph data and for SPARQL to explain the results.
 

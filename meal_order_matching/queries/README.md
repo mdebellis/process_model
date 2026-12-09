@@ -1,20 +1,19 @@
-# Planned inspection queries
+# Inspection queries
 
-This directory is reserved for SPARQL queries that inspect and explain the meal-order example. No executable query files are included in the scaffold; their vocabulary must follow the reviewed ontology implementation.
+These SPARQL queries inspect the example in the existing default graph. Load the updated working ontology before running them in AllegroGraph or another compatible query environment. The ontology includes stable example inputs and reference results; newly exported result files become visible to repository queries only after import or explicit CLI persistence.
 
-The initial query set should answer:
-
-| Question | Graph objects to inspect |
+| Query | Purpose |
 |---|---|
-| What did this round consider? | Input snapshot, order line, requirements, exact offer versions, and evidence membership. |
-| Why was an offer eligible or excluded? | Offer assessments, applied tests, result categories, explanations, and evidence. |
-| Why was the initial choice deferred? | Eligible supplied capacity, required threshold, and the first matching decision. |
-| Which kitchens were selected and for how much? | Candidate plan, planned Steps, assignments, selected offers, and quantities. |
-| What changed between rounds? | Input memberships, new assessments, decisions, and any resolution link. |
-| What remains unconfirmed? | The boundary between proposed assignments and any separately recorded commitments or operational evidence. |
+| [01_inputs.rq](01_inputs.rq) | Show the exact offer members of each input snapshot, their capacities/specifications/windows, and graph-supplied requirements. |
+| [02_assessments_and_evidence.rq](02_assessments_and_evidence.rq) | Show the assessments used by a decision, applied tests, result categories, explanations and evidence. An assessment with several evidence objects has several rows. |
+| [03_decisions_and_allocations.rq](03_decisions_and_allocations.rq) | Show deferred or proposed decisions and any candidate-plan assignments. The deferred first round remains visible with allocation columns unbound. |
 
-Queries must be scoped to the specified input snapshot, candidate plan, or decision. They must not mix all offers, assignments, or future evidence present in the shared default graph. Missing evidence must not silently become a false business assertion.
+Each query contains a `VALUES ?snapshot` block for the two example inputs. Edit that block to inspect one snapshot or another explicitly identified input set. Multiple runs over the same snapshot can produce separate decisions; retain the decision identifier when comparing their results.
 
-Use ordinary SELECT queries for tables and CONSTRUCT queries where a graph view is useful. GraphTalker demonstrations can reuse these graph relationships after they are implemented and checked.
+The input query inspects all supplied offers, including unsuitable and unverified ones. The assessment query explains their eligibility. Missing evidence remains `Unknown` in the recorded assessments; it must not be interpreted as proof that the provider does not exist.
 
-Coalition selection and allocation belong to the Python matcher. These queries explain its recorded inputs and results. See the [main README](../README.md) and [ontology proposal](../docs/Example_2_Ontology_Proposal.md).
+The allocation query restricts assignments to a plan documented by the selected decision, verifies the Step's plan membership, and joins the selected offer to the same provider. It does not aggregate every assignment or future offer in the shared graph.
+
+These are inspection queries, not the coalition-selection algorithm. They support SPARQL/GraphTalker demonstrations after the data have been loaded. No query invokes a provider, reserves capacity, or starts an operation.
+
+See the [main README](../README.md) for two-round expectations and the [implementation notes](../docs/Implementation_Notes.md) for provenance and scope.

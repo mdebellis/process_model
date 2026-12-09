@@ -1,0 +1,25 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# Result records are scoped through their exact input snapshot.
+# An assessment with several evidence objects has one row per evidence object.
+SELECT ?snapshot ?decision ?assessment ?evaluatedEntity ?test ?result
+       ?explanation ?evidence ?evaluatedAt ?evaluator
+WHERE {
+  VALUES ?snapshot {
+    pm:Meal_Matching_Inputs_Round_1
+    pm:Meal_Matching_Inputs_Round_2
+  }
+  ?decision a pm:Decision_Result ;
+            prov:wasDerivedFrom ?snapshot ;
+            prov:wasDerivedFrom ?assessment .
+  ?assessment a pm:State_Evaluation ;
+              pm:has_applied_state_test ?test ;
+              pm:has_evaluated_entity ?evaluatedEntity ;
+              pm:has_evaluation_result ?result ;
+              pm:has_evaluation_explanation ?explanation .
+  OPTIONAL { ?assessment pm:has_evidence ?evidence . }
+  OPTIONAL { ?assessment pm:has_evaluation_time ?evaluatedAt . }
+  OPTIONAL { ?assessment pm:has_evaluator_identifier ?evaluator . }
+}
+ORDER BY ?snapshot ?decision ?evaluatedEntity ?test ?evidence

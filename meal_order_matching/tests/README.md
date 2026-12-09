@@ -1,37 +1,54 @@
-# Planned tests
+# Tests and verification
 
-This directory contains the acceptance plan for the meal-order example. No executable tests or passing test results are included in this scaffold. Add tests with the implementation and document their commands in the main README.
+Run the local suite from the repository root:
 
-## Matching and evidence checks
+```sh
+python -m pip install -e "meal_order_matching[offline,test,agraph]"
+python -m pytest meal_order_matching/tests
+```
 
-| Case | Required behavior |
+The native-client extra is needed for adapter contract tests using AllegroGraph RDF value objects. Those tests use controlled connections and do not contact a live server. Without the client extra, tests that explicitly require it may be skipped; a passing offline subset is not a claim of live AllegroGraph validation.
+
+## Local test coverage
+
+| Test area | What it checks |
 |---|---|
-| Initial round | Recognize 750 eligible capacity against a 990 threshold; produce no selected coalition and record deferral. |
-| Rasoi offer added | Recognize 1,050 eligible capacity and produce allocations of 300, 343, and 257, totaling 900. |
-| Threshold boundary | Capacity exactly 990 satisfies the capacity threshold; 989 does not. Decimal arithmetic must not introduce a floating-point boundary error. |
-| Compatibility | An incompatible meal specification or an offer that does not document the required cook-batch specification cannot enter the eligible coalition. |
-| Time windows | Selected offers cover the required interval; dated endpoints and timezone offsets are validated. |
-| Missing evidence | Missing registration or credential evidence remains Unknown; the provider is not described as nonexistent. |
-| Expired credential record | Record-level validity fails. Provider eligibility still considers any other valid supplied record and the declared evidence scope. |
-| Technical error | An evaluation error is reported separately from a business constraint failure. |
-| Allocation integrity | Every allocated quantity is positive, allocations total the requested quantity, and no offer's capacity is exceeded. |
-| Assignment identity | The assignment's agent matches the selected offer's provider, the offer belongs to the input snapshot, and the assigned Step belongs to the evaluated candidate plan. |
-| Provider limit | Count distinct providers. Detect duplicate versions or overlapping offers that could double-count capacity under the first fixture's one-offer-per-provider contract. |
-| Historical inputs | Adding later offers or revised specifications does not change the objects and results referenced by an earlier input snapshot. |
-| Plan and execution | Successful matching produces a candidate plan and assessments; it does not assert provider commitment, reservation, cooking, or delivery. |
+| [test_matching.py](test_matching.py) | Both documented rounds; incompatible versus unknown evidence; exact capacity thresholds; provider limits; deterministic selection and integer allocation; time/freshness boundaries; invalid inputs; out-of-snapshot assignments; duplicate or overlapping provider capacity. |
+| [test_graph_io.py](test_graph_io.py) | Reads the actual RDF/XML fixture; generates independent RDF result records; preserves input membership, IRIs, provenance and plan/assignment scope; checks CLI output and invalid-input behavior. |
+| [test_adapter.py](test_adapter.py) | Uses native client terms with a controlled connection to check asserted default-graph reads, coherent insertion/commit requests, and refusal to overwrite existing result subjects. |
+| [test_boundary_review.py](test_boundary_review.py) | Protects existing files, prepares output before database mutation, and reports uncertain or confirmed writes when subsequent operations fail. |
+| [test_ontology.py](test_ontology.py) | Checks the new vocabulary, typed fixture values, explicit snapshot membership, evidence semantics, and local reference resolution. |
+| BPMN checks | See the [BPMN README](../bpmn/README.md) for structural validation, explicit binding coverage, and its limits. |
 
-## AllegroGraph integration checks
+The important result checks are:
 
-Test the database integration through the native AllegroGraph Python client against an explicitly configured disposable repository. Keep the same entity namespace and default graph inside that test repository.
+- Round 1: 750 eligible capacity against a 990 threshold, with a deferred matching choice.
+- Round 2: 1,050 eligible capacity and allocations of 300, 343, and 257, totaling 900.
+- Exactly 990 satisfies the threshold; 989 does not.
+- Missing registration or credential evidence remains `Unknown`.
+- An expired credential record fails its own validity check without proving the provider has no other valid credential.
+- Selected assignments refer to offers in the evaluated snapshot, the same providers as those offers, and Steps in the selected candidate plan.
+- Historical input objects remain distinct from later offers and revisions.
+- Matching does not create cooking or delivery execution records, reserve capacity, or assert provider confirmation.
 
-Verify that the integration:
+Malformed mandatory inputs raise errors before selection. The CLI reports technical failure separately from a business outcome; it must not export a fabricated successful or deferred result for invalid inputs.
 
-- Reads only the requirements, offers, and evidence identified by the selected input snapshot.
-- Preserves IRIs, numeric datatypes, timestamps, language tags, and default-graph placement.
-- Writes a coherent matching round and rolls back incomplete writes on failure.
-- Preserves earlier rounds and handles a repeated submission without duplicate logical results.
-- Allows the inspection queries to retrieve the recorded inputs, assessments, decisions, allocations, and provenance.
+## Live AllegroGraph checks still required
 
-These checks supplement tests of the ordinary Python matching functions; offline tests alone do not establish that the AllegroGraph integration works.
+No live AllegroGraph server has been used for validation in this development environment. Before the database path is demonstrated as verified, use an explicitly configured disposable repository and the updated working ontology. Keep the same local namespace and default graph inside that test repository.
 
-Ontology edits will also require the repository's applicable preservation, parsing, and reasoning checks. The [ontology proposal](../docs/Example_2_Ontology_Proposal.md) supplies the semantic contract those edits must implement.
+Check that:
+
+1. The native client connects to the intended existing repository with the installed server/client versions.
+2. Reading both snapshots produces the documented capacity and allocation results.
+3. Read-only CLI use adds no result triples to the server.
+4. `--persist` writes the complete new round, and the [inspection queries](../queries/README.md) can retrieve its inputs, assessments, decisions and assignments.
+5. A deliberately failed write rolls back rather than leaving a partial result.
+6. Reusing an existing output identity is rejected without changing that result. New unique run identities preserve prior history.
+7. Datatypes, language tags, timestamps and default-graph placement survive the round trip.
+
+The current unused-name check protects ordinary sequential use. It is not a distributed lock for concurrent submissions with the same run name. Concurrent execution and external capacity reservation require additional design.
+
+Ontology changes also need the repository's applicable preservation, parsing and reasoning checks. Query parsing or RDFLib loading alone does not establish OWL consistency or preservation of tool-specific RDF/XML behavior. See the [implementation notes](../docs/Implementation_Notes.md) for the scope of this increment.
+
+Check the generated reference records and report separately with `python meal_order_matching/tools/materialize_demo.py --check`. The command compares a fresh result/BPMN block with the canonical RDF/XML without rewriting it.

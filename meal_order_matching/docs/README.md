@@ -1,8 +1,10 @@
 # Documentation
 
-Start with [Example 2 ontology proposal](Example_2_Ontology_Proposal.md). It is a review draft covering existing vocabulary, proposed classes and properties, example objects, assessment semantics, and versioning. The scaffold does not implement or approve those ontology changes.
+Start with the [implementation notes](Implementation_Notes.md) for the implemented scope, the two-round demonstration, evidence handling, validation limits, and subsequent converter work. The [main README](../README.md) supplies installation and run commands.
 
-Add modeling decisions and a reproducible demonstration walkthrough here as the implementation develops. Record the inputs, expected results, and limitations of each implemented increment.
+The generated [Example 2 result report](Example_2_Results.json) contains both reference decisions, allocations and assessments. Its computation timestamp is distinct from the synthetic scenario's as-of and production dates. Check its reproducibility with `python meal_order_matching/tools/materialize_demo.py --check` from the repository root after installing the offline and test dependencies.
+
+The [Example 2 ontology proposal](Example_2_Ontology_Proposal.md) is the historical design draft. Its vocabulary and assessment contract guided the implementation. Preserve that history and record implementation decisions in the notes rather than silently rewriting the original proposal.
 
 ## Scenario sources
 
@@ -11,14 +13,17 @@ The example is based on materials supplied by Nikolai Kazantsev:
 - **Applying the Collaboration Design Method to Open Networks: Three Examples**, supplied as `CDM on Open Networks  Three Worked Examples.docx`; particularly Example 2, “Idle afternoon kitchen capacity.”
 - **CDM Matchmaker Prototype.py**, an illustrative Python prototype of kitchen matching and freight-route checks.
 
-Those source attachments are not included in this scaffold. Their sample providers and evidence are illustrative. The proposal distinguishes source content from suggested modeling additions.
+The source attachments are not reproduced here. Their sample providers and capacities are illustrative. Calendar dates, version identities, and structured evidence records added for this implementation are demonstration choices, not verified facts about real businesses. The source's inconsistent pickup and arrival deadlines are resolved for this increment by limiting the claim to meals ready for pickup.
 
 The related manuscript is already in the repository: [A Collaboration Design Method for B2B platforms — preprint](../../docs/A%20Collaboration%20Design%20Method%20for%20B2B%20platforms_preprint.pdf).
 
-## Existing project context
+## Project context
 
 - [Working ontology](../../ontologies/process_model_with_examples.rdf)
+- [Meal-order BPMN views](../bpmn/README.md)
+- [Inspection queries](../queries/README.md)
+- [Tests and verification limits](../tests/README.md)
 - [Figure 3 coverage and mapping](../../docs/Figure_3_Coverage_Mapping.md)
-- [Existing UI design brief](../../docs/Lavatory_UI_Prototype.md)
+- [Earlier UI design brief](../../docs/Lavatory_UI_Prototype.md)
 
-The existing UI brief provides design context; it is not an implemented meal-order interface. The [main README](../README.md) defines this example's current scope.
+The earlier UI brief remains design context. No meal-order GUI is supplied. The next conversion work follows the implemented examples and precedes interface work.

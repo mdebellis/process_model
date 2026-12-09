@@ -221,3 +221,6 @@ __marimo__/
 
 # Local archive of retired files
 /archive/
+
+# Generated local matching runs; reviewed fixtures remain in the ontology.
+/meal_order_matching/output/

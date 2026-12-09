@@ -1,0 +1,25 @@
+{
+  "consistent": true,
+  "limits": [
+    "No live Prot\u00e9g\u00e9 or AllegroGraph session.",
+    "No inferred-axiom export generated."
+  ],
+  "new_identity_merges": [],
+  "new_named_individuals": 296,
+  "passed": true,
+  "reasoner": "Pellet 2.3.1 / OWLAPI 3.4.3",
+  "rule_parse_failures": [],
+  "specification_execution_overlap": [],
+  "swrl_rule_count": 10,
+  "swrl_rules_exactly_equal": true,
+  "unsatisfiable_named_classes": [],
+  "runtime": "OpenJDK21.0.13.1; Owlready2 0.51 distribution of Pellet2.3.1/OWLAPI3.4.3 jars",
+  "validator": "validation/Validate_Supply_Chain.java + validation/Check_RDFXML_Rules.java",
+  "ontology_sha256": "ea37cc35044baa05ee5164e8c34f21d6dcec2205bf8d6824e62677efbee51c4c",
+  "asserted_triples": 15772,
+  "baseline_bytes_preserved": true,
+  "graph_isomorphic_to_baseline_plus_additions": true,
+  "baseline_triples": 12542,
+  "baseline_commit": "6fc38a3870e729be865733ce6e2bc933a7e64c3e",
+  "baseline_sha256": "549be4d786490652715227c86f63a64cb9b24bffccc6b032e2d99abe8f1e16fc"
+}

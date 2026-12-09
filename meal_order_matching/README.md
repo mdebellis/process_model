@@ -1,89 +1,105 @@
 # Meal order matching
 
-A worked example of the Collaboration Design Method (CDM): combine several kitchens' declared spare capacity to fulfill one order for identical meals, and explain how the resulting provider selection was made.
+A worked example of the Collaboration Design Method (CDM): combine several kitchens' declared spare capacity to fulfill one order for identical meals, and explain how the provider selection was made.
 
-**Status: documentation and directory scaffold.** The ontology extensions are a review proposal. The matcher, AllegroGraph integration, executable tests, and SPARQL queries have not yet been added. The first implementation will focus on the ontology and matching behavior; a web interface is a later increment.
+The implementation combines the process ontology, a deterministic Python matcher, a command-line interface, a native AllegroGraph adapter, inspection queries, and descriptive BPMN models. The scenario and its evidence are illustrative. Live AllegroGraph execution has not been validated in the development environment; local checks do not establish a successful connection to a running server.
 
-## Example 2
+Validation passed **76 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged and parse successfully. The BPMN files pass schema and native-reader checks with zero import warnings. See the [check report](../validation/meal_order_matching_checks.json) and [reasoning report](../validation/meal_order_matching_reasoning.json). Visual review in a BPMN modeler has not been performed.
 
-Nikolai Kazantsev's worked example describes an illustrative order for **900 vegetarian meals**. Restaurants offer afternoon kitchen capacity. Eligible offers must reference the required meal and cook-batch specifications, cover the required production window, and have acceptable registration and credential evidence.
+## Demonstration
 
-The proposed matching requirements are:
+The order requests **900 identical vegetarian meals**, ready for pickup after the required kitchen-production window, 15:00–18:00 on the illustrative date **10 March 2027, UTC+05:30**. The input snapshots represent information supplied at 12:00 and 12:30 that day.
 
-- Allocate exactly **900 meals**.
-- Select no more than **three distinct providers**.
-- Select eligible declared capacity of at least **990 meals**, allowing 10 percent capacity headroom.
-- Preserve each round's inputs, assessments, decision, and supporting evidence.
+The graph supplies the required item and process specifications, production interval, credential type, 10 percent capacity buffer, and maximum of three providers. Python evaluates those inputs and records the result.
 
-The intended demonstration has two rounds:
-
-| Round | Eligible capacity in the supplied offers | Expected result |
+| Input snapshot | Eligible declared capacity | Expected decision and allocation |
 |---|---:|---|
-| Initial offers | 350 + 400 = **750** | No eligible coalition reaches 990; record the matching choice as deferred. |
-| Rasoi offer added | 350 + 400 + 300 = **1,050** | Propose allocations of **300, 343, and 257**, totaling 900 meals. |
+| `Meal_Matching_Inputs_Round_1` | Spice Garden 350 + Udupi Kitchen 400 = **750** | `Deferred`: no eligible coalition reaches the **990** capacity threshold. |
+| `Meal_Matching_Inputs_Round_2` | The same offers plus Rasoi Collective 300 = **1,050** | `Proposed`: Spice Garden **300**, Udupi Kitchen **343**, Rasoi Collective **257**; total **900**. |
 
-The 150 unallocated portions of declared capacity in the second round are headroom, not reserved capacity. Provider confirmation remains a separate requirement. Producing a candidate plan does not establish that cooking or delivery has started.
+Trattoria's meal specification is incompatible. Cloud Kitchen's required credential evidence is missing. Ghost Kitchen has no supplied positive registry or credential evidence. Missing evidence remains `Unknown`; it does not establish that an organization does not exist.
 
-The first implementation is scoped to meals **ready for pickup**. The source document also mentions arrival by the same deadline; delivery feasibility requires additional transport and handover constraints before we can claim it. All providers, capacities, registration information, and credential evidence in this demonstration are illustrative.
+The second round's 150 unallocated portions of declared capacity are headroom. They are not reserved. The result is a candidate operational plan; provider confirmation, physical availability, cooking and delivery require separate evidence. This example checks capacity matching for meals ready for pickup. It does not establish transport or delivery feasibility.
 
-## Directory guide
+The checked-in [result report](docs/Example_2_Results.json) records both reference rounds, their assessments, and the time the computation was performed. That timestamp is separate from the synthetic scenario dates.
 
-The following files exist in this scaffold. Each directory has a README describing its intended contents.
+## Run locally
 
-| Location | Purpose |
+Run these commands from the repository root with the Python version required by [pyproject.toml](pyproject.toml). A virtual environment is recommended.
+
+```sh
+python -m pip install -e "meal_order_matching[offline,test]"
+python -m meal_order_matching --ontology ontologies/process_model_with_examples.rdf --snapshot Meal_Matching_Inputs_Round_1 --output meal_order_matching/output/round_1.ttl
+python -m meal_order_matching --ontology ontologies/process_model_with_examples.rdf --snapshot Meal_Matching_Inputs_Round_2 --output meal_order_matching/output/round_2.ttl
+python -m pytest meal_order_matching/tests
+```
+
+Each matching command prints a JSON summary and writes the generated result triples in N-Triples syntax, which is also valid Turtle. The output is a result addition, not a replacement ontology. The command does not edit the source RDF/XML or automatically import results into AllegroGraph.
+
+Use a new output path on each run: the CLI refuses to replace an existing file. Use `python -m meal_order_matching --help` for the complete interface. A run receives a unique identity by default. `--run-name` supplies an explicit identity, and `--evaluated-at` supplies an assessment timestamp for a controlled reproduction. The assessment time is distinct from the input snapshot's as-of time.
+
+## Use AllegroGraph
+
+The primary runtime database interface is the **AllegroGraph Python client**. Install the adapter dependency with:
+
+```sh
+python -m pip install -e "meal_order_matching[agraph]"
+```
+
+Configure `AGRAPH_HOST`, `AGRAPH_PORT`, `AGRAPH_USER`, `AGRAPH_PASSWORD`, and `AGRAPH_REPOSITORY`; `AGRAPH_CATALOG` and `AGRAPH_PROTOCOL` are optional. Supply credentials through the environment, not files committed to this repository. Load the updated working ontology into the intended repository before running the example.
+
+```sh
+python -m meal_order_matching --agraph --snapshot Meal_Matching_Inputs_Round_1 --output meal_order_matching/output/agraph_round_1.ttl
+python -m meal_order_matching --agraph --snapshot Meal_Matching_Inputs_Round_2 --output meal_order_matching/output/agraph_round_2.ttl
+```
+
+These commands read the repository and export local results. Add **`--persist`** only when the result should also be recorded in the configured repository. Persistence uses the existing default graph; it does not clear the repository or upload the ontology automatically. Each round's evaluations, decision and candidate-plan records are written as one coherent result. A database write does not reserve a provider's external capacity.
+
+The local result file is prepared before a database write. If an error occurs, inspect the JSON error's `persistence_status` and `output` fields before retrying: a connection error can leave the write unconfirmed or occur after a confirmed commit.
+
+The adapter's local tests exercise its contract with controlled connections. A live server check is still required before presenting the AllegroGraph path as verified. See [tests/](tests/README.md) and the [implementation notes](docs/Implementation_Notes.md).
+
+## Files and responsibilities
+
+| Location | Contents |
 |---|---|
-| [src/](src/README.md) | Planned Python matching logic, input/result objects, and AllegroGraph access. |
-| [docs/](docs/README.md) | Ontology proposal, modeling decisions, and future demonstration walkthrough. |
-| [tests/](tests/README.md) | Planned semantic checks and AllegroGraph integration checks. |
-| [queries/](queries/README.md) | Planned SPARQL inspection and explanation queries. |
-| [docs/Example_2_Ontology_Proposal.md](docs/Example_2_Ontology_Proposal.md) | Review draft of reused vocabulary, proposed additions, and the matching contract. |
+| [src/](src/README.md) | Python matching logic, graph input/output, native AllegroGraph access, and CLI. |
+| [docs/](docs/README.md) | Original proposal, implementation decisions, and demonstration notes. |
+| [tests/](tests/README.md) | Matcher, graph-contract, and integration checks. |
+| [queries/](queries/README.md) | Inputs, assessment evidence, decisions and allocations. |
+| [bpmn/](bpmn/README.md) | Two descriptive process views and their explicit domain bindings. |
 
-## Working ontology and conventions
+The matcher operates on ordinary Python objects containing values and IRIs. It does not open database connections. The adapter reads only the offers and evidence named by the selected input snapshot, then records the returned results. RDFLib supports local RDF loading and output inspection; it is not interposed between the native client and AllegroGraph.
 
-The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). Schema changes and stable example data will be made in that file after the proposal is reviewed. This directory does not contain another authoritative ontology.
+## Working ontology and history
+
+The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). It contains the schema and stable demonstration data. The separately maintained `process_model_with_examples_12-19-26.rdf` backup is not the working source.
 
 - Ontology IRI: `https://in2use.com/process_model`
-- Entity namespace: `https://in2use.com/process_model/`
-- All example data remain in the existing **default graph**.
-- Local classes and individuals use `Title_Case_With_Underscores`; properties use `lower_case_with_underscores`.
-- Labels use English language tags and replace underscores with spaces. Imported vocabulary retains its original IRIs.
-- Preserve the existing RDF/XML structure and SWRL rules when editing the ontology.
-- Preserve the distinction between reusable methodology, a project-specific Plan, and actual execution.
+- Local entity namespace: `https://in2use.com/process_model/`
+- All example assertions use the existing default graph.
+- Preserve RDF/XML structure, existing SWRL rules, imported IRIs, and the distinction between methodology, a particular Plan, and actual execution.
 
-The separately maintained stable backup named `process_model_with_examples_12-19-26.rdf` is not the working source.
+Inputs are immutable versions: the order line, specifications, offers, requirements, intervals and evidence used by an earlier round remain unchanged. A new offer or revision belongs to a new input snapshot. Decisions refer to their exact snapshot and assessments, and selected assignments identify their offer versions.
 
-## Planned implementation
+Writing runtime results to AllegroGraph does not update the RDF/XML file in Git. Changes to the working source are deliberate, validated repository changes.
 
-| Component | Responsibility |
-|---|---|
-| Knowledge graph | Represent orders, specifications, requirements, versioned offers, evidence, input snapshots, assessments, decisions, and planned assignments. |
-| Python matcher | Validate the supplied inputs, assess eligibility, select a coalition, allocate quantities, and return structured results. |
-| AllegroGraph Python client | Read the explicit input snapshot and persist the resulting records using the native repository API. |
-| SPARQL / GraphTalker | Inspect graph objects and explain why offers were included or excluded and what changed between rounds. |
-| Future web interface | Invoke the same application functions and display their results. |
+With the offline and test dependencies installed, check that the reference report and the marked result/BPMN block reproduce from the current inputs:
 
-The matcher will operate on ordinary Python objects containing values and IRIs. Database access will be kept in a separate module. The AllegroGraph Python client is the primary runtime database interface; RDFLib may be used for offline utilities where useful.
+```sh
+python meal_order_matching/tools/materialize_demo.py --check
+```
 
-Repository writes and source-file edits are separate operations: writing results to AllegroGraph does not update the RDF/XML file in Git. The implementation must preserve the source ontology deliberately and record each matching round coherently in the database.
+The contributor utility regenerates those two outputs when run without `--check`; it preserves the rest of the RDF/XML byte for byte. Its BPMN RDF fragments are generation inputs, not separate authoritative ontologies. The working RDF/XML remains the source loaded into AllegroGraph.
 
-## Evidence and history
+## Next work
 
-Only offers and evidence explicitly included in a matching input snapshot may influence its result. The referenced order line, specifications, requirements, intervals, and evidence versions must remain unchanged so earlier results can be reproduced.
+Complete and inspect this example before extending the toolchain. The next converter increment should support only the BPMN constructs required by the examples, adding coverage when a concrete case needs it. Build and validate deterministic import/export before starting the GUI. The current BPMN files are descriptive models; they are not evidence of executable Camunda workflows or a completed general-purpose converter.
 
-Missing evidence is generally `Unknown`, not a claim that a provider does not exist. An explicit incompatibility can be `Unsatisfied`; a technical failure is `Evaluation_Error`. A feasible selection is `Proposed`, with commitments pending. The precise proposed vocabulary and assessment rules are in the [ontology proposal](docs/Example_2_Ontology_Proposal.md).
+## Related material
 
-## Start here
-
-1. Review the [ontology proposal](docs/Example_2_Ontology_Proposal.md), including its pickup/delivery scope and evidence assumptions.
-2. Add the agreed vocabulary and illustrative inputs to the working ontology and validate preservation of the existing model.
-3. Implement the matcher and the acceptance checks described in [tests/](tests/README.md).
-4. Integrate reads and writes through the AllegroGraph Python client, then add the inspection queries and walkthrough.
-
-Installation instructions, dependency versions, repository configuration, and runnable commands will be documented with the implementation. There is currently no executable entry point in this directory.
-
-## Related work in this repository
-
-- [Repository overview](../README.md)
+- [Implementation notes](docs/Implementation_Notes.md)
+- [Original ontology proposal](docs/Example_2_Ontology_Proposal.md)
 - [Figure 3 coverage and mapping](../docs/Figure_3_Coverage_Mapping.md)
-- [Lavatory UI prototype brief](../docs/Lavatory_UI_Prototype.md)
-- [Source and design notes](docs/README.md)
+- [Earlier UI prototype brief](../docs/Lavatory_UI_Prototype.md)
+- [Source notes](docs/README.md#scenario-sources)

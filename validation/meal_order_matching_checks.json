@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "ontology_sha256": "ea37cc35044baa05ee5164e8c34f21d6dcec2205bf8d6824e62677efbee51c4c",
+  "base_main_commit": "6fc38a3870e729be865733ce6e2bc933a7e64c3e",
+  "asserted_triples": 15772,
+  "pytest": {
+    "passed": 76,
+    "command": "python -m pytest meal_order_matching/tests -q",
+    "dependencies": {
+      "rdflib": "7.6.0",
+      "pytest": "9.2.0",
+      "agraph-python": "105.4.0"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "decision": "Deferred",
+      "eligible_capacity": 750,
+      "threshold": 990
+    },
+    {
+      "round": 2,
+      "decision": "Proposed",
+      "eligible_capacity": 1050,
+      "threshold": 990,
+      "allocations": {
+        "Spice_Garden": 300,
+        "Udupi_Kitchen": 343,
+        "Rasoi_Collective": 257
+      },
+      "unreserved_headroom": 150
+    }
+  ],
+  "query_rows": {
+    "01_inputs.rq": 11,
+    "02_assessments_and_evidence.rq": 200,
+    "03_decisions_and_allocations.rq": 4
+  },
+  "bpmn": {
+    "files": 2,
+    "elements": 124,
+    "representation_triples": 1243,
+    "explicit_binding_links": 43,
+    "BPMN20_xsd": "passed",
+    "bpmn_moddle_version": "10.4.0",
+    "bpmn_moddle_import_warnings": 0,
+    "visual_review": "not performed"
+  },
+  "preservation": {
+    "preexisting_rdfxml_bytes": "unchanged after removing two additive blocks",
+    "backup_file": "unchanged",
+    "swrl_rules": 10,
+    "figure3_regression": "passed",
+    "materialize_demo_check": "passed"
+  },
+  "limits": [
+    "No live AllegroGraph or Protege session",
+    "No native Camunda visual review or engine execution",
+    "No GUI, general BPMN exporter, automatic message/timer service or provider commitment/reservation"
+  ],
+  "reasoning_report": "meal_order_matching_reasoning.json"
+}
