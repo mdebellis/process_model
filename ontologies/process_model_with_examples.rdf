@@ -858,6 +858,39 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
     
 
 
+    <!-- https://in2use.com/process_model/has_source_document -->
+
+    <owl:AnnotationProperty rdf:about="https://in2use.com/process_model/has_source_document">
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-09T20:25:05Z</dcterms:created>
+        <dcterms:creator>Michael DeBellis</dcterms:creator>
+        <rdfs:label xml:lang="en">has source document</rdfs:label>
+        <skos:definition xml:lang="en">Identifies a document used as a source for the definition, description, or modeling of the annotated ontology entity or axiom. This annotation records the documentary basis of the model; it does not assert that an execution activity used the document.</skos:definition>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- https://in2use.com/process_model/has_source_locator -->
+
+    <owl:AnnotationProperty rdf:about="https://in2use.com/process_model/has_source_locator">
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-09T20:26:01Z</dcterms:created>
+        <dcterms:creator>Michael DeBellis</dcterms:creator>
+        <rdfs:label xml:lang="en">has source locator</rdfs:label>
+        <skos:definition xml:lang="en">Specifies the relevant location within a cited source document, such as a page, figure, table, section, or XML element. It qualifies a source-document reference and does not identify a document independently.</skos:definition>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- https://in2use.com/process_model/has_xml_element_reference -->
+
+    <owl:AnnotationProperty rdf:about="https://in2use.com/process_model/has_xml_element_reference">
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-09T20:24:09Z</dcterms:created>
+        <dcterms:creator>Michael DeBellis</dcterms:creator>
+        <rdfs:label xml:lang="en">has xml element reference</rdfs:label>
+        <skos:definition xml:lang="en">Identifies a specific XML element that represents or is explicitly mapped to the annotated ontology entity. The reference identifies both the XML document and the element within that document. It records a representation correspondence without asserting identity between the ontology entity and the XML element.</skos:definition>
+    </owl:AnnotationProperty>
+    
+
+
     <!-- https://schema.org/funding -->
 
     <owl:AnnotationProperty rdf:about="https://schema.org/funding"/>
@@ -20189,13 +20222,13 @@ ASK {
         <prov:wasRevisionOf rdf:resource="http://www.w3.org/ns/prov-o-20130312"/>
     </owl:NamedIndividual>
     <rdf:Description>
-        <xsd:pattern>---(0[1-9]|[1-9][0-9])(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?</xsd:pattern>
+        <xsd:pattern>--(0[1-9]|1[0-9]|20)(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?</xsd:pattern>
     </rdf:Description>
     <rdf:Description>
         <xsd:pattern>-?([1-9][0-9]{3,}|0[0-9]{3})(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?</xsd:pattern>
     </rdf:Description>
     <rdf:Description>
-        <xsd:pattern>--(0[1-9]|1[0-9]|20)(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?</xsd:pattern>
+        <xsd:pattern>---(0[1-9]|[1-9][0-9])(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?</xsd:pattern>
     </rdf:Description>
     
 
