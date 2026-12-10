@@ -34,11 +34,11 @@ The important result checks are:
 
 Malformed mandatory inputs raise errors before selection. The CLI reports technical failure separately from a business outcome; it must not export a fabricated successful or deferred result for invalid inputs.
 
-## Live AllegroGraph checks still required
+## Live AllegroGraph pilot and remaining checks
 
-The user's Windows/AllegroGraph 9.1.0 run confirmed ontology loading and Round 1 persistence. It also exposed a timestamp representation discrepancy, described in the [investigation](../docs/AllegroGraph_Timestamps.md). The revised reader needs a corrected live timestamp check and matching rerun; no server is available in this development environment. Use an explicitly configured disposable repository and the updated working ontology. Keep the same local namespace and default graph inside that test repository.
+The user-operated Windows/AllegroGraph 9.1.0 pilot passed all 346 source timestamp assertions after the reader correction described in the [investigation](../docs/AllegroGraph_Timestamps.md). Both live matching rounds exactly match the reference business fields and all 67 assessments, and both CLI reports confirm successful persistence. See the [live check report](../../validation/meal_order_matching_live_checks.json). Separate database readback through the [pilot query](../../validation/meal_order_matching_live_results.rq) remains pending. No server is directly available in this development environment.
 
-Check that:
+The broader live integration coverage includes the following. Connectivity, both matching outcomes, source timestamp reading, and normal CLI commit paths were exercised by the pilot; the remaining checks are not established by those successful reports. Use an explicitly configured disposable repository for failure-injection checks, retaining the same namespace and default graph.
 
 1. The native client connects to the intended existing repository with the installed server/client versions.
 2. Reading both snapshots produces the documented capacity and allocation results.

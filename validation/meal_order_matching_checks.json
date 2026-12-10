@@ -55,7 +55,7 @@
     "materialize_demo_check": "passed"
   },
   "limits": [
-    "Corrected datetime reader still requires live verification; no automated live AllegroGraph or Protege session",
+    "User-operated timestamp and both matching checks passed; separate database readback pending, and no automated live failure-injection or Protege session",
     "No native Camunda visual review or engine execution",
     "No GUI, general BPMN exporter, automatic message/timer service or provider commitment/reservation"
   ],
@@ -68,9 +68,12 @@
     "server_numeric_offset": "PT5H30M",
     "fix": "Use TIMEZONE for xsd:dateTime offsets; preserve xsd:dateTimeStamp literals",
     "source_timestamp_assertions_checked_locally": 346,
-    "live_verification": "pending",
+    "live_verification": "passed: user-operated check of 346 source assertions, zero mismatches",
     "verification_command": "python -m meal_order_matching.verify_timestamps",
     "details": "../meal_order_matching/docs/AllegroGraph_Timestamps.md",
-    "adapter_sha256": "16303af2fcd0f6b180d8473f1f5c478ce6a10ba74b857a1e742925cddab42695"
+    "adapter_sha256": "16303af2fcd0f6b180d8473f1f5c478ce6a10ba74b857a1e742925cddab42695",
+    "live_report": "meal_order_matching_live_checks.json",
+    "live_matching_reruns": "both passed reference comparison; all 67 assessments match; both CLI commits confirmed",
+    "database_readback": "pending"
   }
 }

@@ -4,6 +4,8 @@ Start with the [implementation notes](Implementation_Notes.md) for the implement
 
 The generated [Example 2 result report](Example_2_Results.json) contains both reference decisions, allocations and assessments. Its computation timestamp is distinct from the synthetic scenario's as-of and production dates. Check its reproducibility with `python meal_order_matching/tools/materialize_demo.py --check` from the repository root after installing the offline and test dependencies.
 
+The later [live AllegroGraph check report](../../validation/meal_order_matching_live_checks.json) records the user-operated timestamp verification and corrected matching runs. It is separate from the reproducible offline reference report. The [pilot query](../../validation/meal_order_matching_live_results.rq) retrieves only those live decisions and assignments.
+
 The [Example 2 ontology proposal](Example_2_Ontology_Proposal.md) is the historical design draft. Its vocabulary and assessment contract guided the implementation. Preserve that history and record implementation decisions in the notes rather than silently rewriting the original proposal.
 
 ## Scenario sources

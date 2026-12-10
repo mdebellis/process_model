@@ -31,7 +31,7 @@ The documented [presentationTimeZone option](https://franz.com/agraph/support/do
 
 Local tests exercise the real native client's query, binding, dataset, and result conversion with a controlled transport. The tests reproduce the observed incorrect datetime text plus correct numeric offset and verify that both complete matching-input snapshots equal their offline counterparts. They also cover negative and quarter-hour offsets, UTC, date-boundary crossings, missing/invalid offsets, and untouched `xsd:dateTimeStamp` values.
 
-The corrected reader needs a live check. From the repository root, with the AllegroGraph environment configured, run:
+The user-operated live check passed on 9 December 2026 (America/Los_Angeles). To repeat it from the repository root with the AllegroGraph environment configured, run:
 
 ```sh
 python -m meal_order_matching.verify_timestamps
@@ -39,7 +39,9 @@ python -m meal_order_matching.verify_timestamps
 
 This read-only check compares all **346 explicit named datetime assertions** in the authoritative RDF/XML with values obtained through the reader. It compares instants and datatypes, allowing equivalent timezone representations. It uses only the standard library and the native AllegroGraph client, with no RDFLib runtime dependency. Its bounded XML extraction is separately checked against RDFLib's complete parse of the authoritative file.
 
-The expected result is `status: passed`, `checked: 346`, `mismatches: []`, and `database_modified: false`. This result is still pending on the user's server. After it passes, rerun both matching rounds with fresh output filenames and inspect their persisted results. Local tests do not establish the outcome of those live reruns.
+The returned result was `status: passed`, `checked: 346`, `mismatches: []`, and `database_modified: false`. The subsequent live Round 1 report uses `2027-03-10T12:00:00+05:30`; Round 2 uses `2027-03-10T12:30:00+05:30`. Both reports match the reference business fields, allocations and all 67 assessments, and both report `persisted: true`. Their run identities and comparison results are in the [live check report](../../validation/meal_order_matching_live_checks.json).
+
+Separate database readback remains pending. The [pilot query](../../validation/meal_order_matching_live_results.rq) selects only the two corrected live decision IRIs, so preloaded reference records and the earlier diagnostic run cannot produce a false positive. Expect four rows: one Deferred row with no assignment, and three Proposed rows allocating 257, 300 and 343 meals to Rasoi Collective, Spice Garden and Udupi Kitchen respectively. These are candidate assignments; no provider commitment or physical execution is established.
 
 ## Minimal server-side reproducer
 

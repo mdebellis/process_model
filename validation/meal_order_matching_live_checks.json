@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "scope": "User-operated live timestamp and matching checks; command reports compared with the offline reference. Separate database readback pending.",
+  "local_date": "2026-12-09",
+  "timezone": "America/Los_Angeles",
+  "environment": {
+    "os": "Windows 11",
+    "server": "AllegroGraph 9.1.0",
+    "client": "agraph-python 105.4.0",
+    "repository": "meal_order_matching"
+  },
+  "reviewed_implementation_commit": "624afd7644c52782a298c000f020f2d608043790",
+  "reference_ontology_sha256": "ea37cc35044baa05ee5164e8c34f21d6dcec2205bf8d6824e62677efbee51c4c",
+  "reference_report": "../meal_order_matching/docs/Example_2_Results.json",
+  "timestamp_check": {
+    "evidence": "User-pasted output of python -m meal_order_matching.verify_timestamps",
+    "status": "passed",
+    "checked": 346,
+    "mismatches": [],
+    "database_modified": false
+  },
+  "rounds": [
+    {
+      "snapshot": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+      "run_name": "Run_20261210_032136_d47f161c882a41eeb77a56c3b3fae3bb",
+      "evaluated_at": "2026-12-10T03:21:36.064229+00:00",
+      "as_of": "2027-03-10T12:00:00+05:30",
+      "decision": "Deferred",
+      "required_quantity": 900,
+      "capacity_threshold": 990,
+      "eligible_capacity": 750,
+      "selected_capacity": 0,
+      "unreserved_headroom": 0,
+      "allocations": [],
+      "persisted": true,
+      "round": 1,
+      "decision_iri": "https://in2use.com/process_model/Meal_Matching_Decision_Run_20261210_032136_d47f161c882a41eeb77a56c3b3fae3bb",
+      "result_filename": "agraph_live_1_corrected.ttl",
+      "reference_comparison": {
+        "status": "passed",
+        "fields_compared": [
+          "snapshot",
+          "as_of",
+          "decision",
+          "required_quantity",
+          "capacity_threshold",
+          "eligible_capacity",
+          "selected_capacity",
+          "unreserved_headroom",
+          "allocations",
+          "assessments",
+          "limitations"
+        ],
+        "mismatches": [],
+        "assessment_count": 29,
+        "assessment_counts": {
+          "Satisfied": 24,
+          "Unknown": 3,
+          "Unsatisfied": 2
+        },
+        "assessment_explanations_and_evidence_match": true
+      },
+      "reported_summary_sha256": "ac94bb5de62a6f55cf2937a166f31ef2b9ea10043eb12b627d234f5412d4fa08"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+      "run_name": "Run_20261210_032256_d2d32f8fb600400ba8fa66f1aa239b37",
+      "evaluated_at": "2026-12-10T03:22:56.041729+00:00",
+      "as_of": "2027-03-10T12:30:00+05:30",
+      "decision": "Proposed",
+      "required_quantity": 900,
+      "capacity_threshold": 990,
+      "eligible_capacity": 1050,
+      "selected_capacity": 1050,
+      "unreserved_headroom": 150,
+      "allocations": [
+        {
+          "offer_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Rasoi_Collective",
+          "quantity": 257
+        },
+        {
+          "offer_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Spice_Garden",
+          "quantity": 300
+        },
+        {
+          "offer_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Udupi_Kitchen",
+          "quantity": 343
+        }
+      ],
+      "persisted": true,
+      "round": 2,
+      "decision_iri": "https://in2use.com/process_model/Meal_Matching_Decision_Run_20261210_032256_d2d32f8fb600400ba8fa66f1aa239b37",
+      "result_filename": "agraph_live_2.ttl",
+      "reference_comparison": {
+        "status": "passed",
+        "fields_compared": [
+          "snapshot",
+          "as_of",
+          "decision",
+          "required_quantity",
+          "capacity_threshold",
+          "eligible_capacity",
+          "selected_capacity",
+          "unreserved_headroom",
+          "allocations",
+          "assessments",
+          "limitations"
+        ],
+        "mismatches": [],
+        "assessment_count": 38,
+        "assessment_counts": {
+          "Satisfied": 34,
+          "Unknown": 3,
+          "Unsatisfied": 1
+        },
+        "assessment_explanations_and_evidence_match": true
+      },
+      "reported_summary_sha256": "88e52bffb4a95e7d20afbf39274d781e3dd9538f648de56b182f2af3b15dddab"
+    }
+  ],
+  "evaluator": {
+    "reported": "meal_order_matching 0.1.0; model/core/graph_io SHA256=bc2760ad409791fc67e5aa0a823fa5770df41c04cb515af3551b870f587a4dc9",
+    "windows_crlf_digest_reproduced": true,
+    "note": "The evaluator hashes raw source bytes; the Windows CRLF digest differs from the offline LF reference without changing the source logic."
+  },
+  "database_readback": {
+    "status": "pending",
+    "query": "meal_order_matching_live_results.rq",
+    "query_checked_locally": true,
+    "preloaded_reference_rows_returned": 0,
+    "expected_rows": [
+      [
+        1,
+        "Deferred",
+        null,
+        null
+      ],
+      [
+        2,
+        "Proposed",
+        "Rasoi_Collective",
+        257
+      ],
+      [
+        2,
+        "Proposed",
+        "Spice_Garden",
+        300
+      ],
+      [
+        2,
+        "Proposed",
+        "Udupi_Kitchen",
+        343
+      ]
+    ]
+  },
+  "limits": [
+    "Live results are user-provided CLI reports; the assistant has no direct connection to this AllegroGraph server.",
+    "Separate database readback, failure-injection/rollback and concurrency checks are not established by this pilot.",
+    "Synthetic offers and evidence; Proposed does not establish provider acceptance, capacity reservation or physical execution."
+  ]
+}
