@@ -4,7 +4,7 @@
   "base_main_commit": "6fc38a3870e729be865733ce6e2bc933a7e64c3e",
   "asserted_triples": 15772,
   "pytest": {
-    "passed": 76,
+    "passed": 95,
     "command": "python -m pytest meal_order_matching/tests -q",
     "dependencies": {
       "rdflib": "7.6.0",
@@ -55,9 +55,22 @@
     "materialize_demo_check": "passed"
   },
   "limits": [
-    "No live AllegroGraph or Protege session",
+    "Corrected datetime reader still requires live verification; no automated live AllegroGraph or Protege session",
     "No native Camunda visual review or engine execution",
     "No GUI, general BPMN exporter, automatic message/timer service or provider commitment/reservation"
   ],
-  "reasoning_report": "meal_order_matching_reasoning.json"
+  "reasoning_report": "meal_order_matching_reasoning.json",
+  "timestamp_correction": {
+    "server_observed": "AllegroGraph 9.1.0",
+    "client_observed": "agraph-python 105.4.0",
+    "initial_round_1": "persisted; all 29 assessments match reference; as_of offset text incorrect",
+    "observed_offset_text": "+06:30",
+    "server_numeric_offset": "PT5H30M",
+    "fix": "Use TIMEZONE for xsd:dateTime offsets; preserve xsd:dateTimeStamp literals",
+    "source_timestamp_assertions_checked_locally": 346,
+    "live_verification": "pending",
+    "verification_command": "python -m meal_order_matching.verify_timestamps",
+    "details": "../meal_order_matching/docs/AllegroGraph_Timestamps.md",
+    "adapter_sha256": "16303af2fcd0f6b180d8473f1f5c478ce6a10ba74b857a1e742925cddab42695"
+  }
 }

@@ -15,7 +15,8 @@ The native-client extra is needed for adapter contract tests using AllegroGraph 
 |---|---|
 | [test_matching.py](test_matching.py) | Both documented rounds; incompatible versus unknown evidence; exact capacity thresholds; provider limits; deterministic selection and integer allocation; time/freshness boundaries; invalid inputs; out-of-snapshot assignments; duplicate or overlapping provider capacity. |
 | [test_graph_io.py](test_graph_io.py) | Reads the actual RDF/XML fixture; generates independent RDF result records; preserves input membership, IRIs, provenance and plan/assignment scope; checks CLI output and invalid-input behavior. |
-| [test_adapter.py](test_adapter.py) | Uses native client terms with a controlled connection to check asserted default-graph reads, coherent insertion/commit requests, and refusal to overwrite existing result subjects. |
+| [test_adapter.py](test_adapter.py) | Uses native client query/result conversion with a controlled transport to check numeric timezone recovery, asserted default-graph reads, term preservation, subject caching, and equality of both complete input snapshots despite incorrect datetime offset text; checks coherent insertion/commit requests and refusal to overwrite existing result subjects. |
+| [test_timestamp_verification.py](test_timestamp_verification.py) | Checks coverage of the read-only timestamp verifier against the full RDF/XML parse and distinguishes equivalent timezone representations from changed instants. |
 | [test_boundary_review.py](test_boundary_review.py) | Protects existing files, prepares output before database mutation, and reports uncertain or confirmed writes when subsequent operations fail. |
 | [test_ontology.py](test_ontology.py) | Checks the new vocabulary, typed fixture values, explicit snapshot membership, evidence semantics, and local reference resolution. |
 | BPMN checks | See the [BPMN README](../bpmn/README.md) for structural validation, explicit binding coverage, and its limits. |
@@ -35,7 +36,7 @@ Malformed mandatory inputs raise errors before selection. The CLI reports techni
 
 ## Live AllegroGraph checks still required
 
-No live AllegroGraph server has been used for validation in this development environment. Before the database path is demonstrated as verified, use an explicitly configured disposable repository and the updated working ontology. Keep the same local namespace and default graph inside that test repository.
+The user's Windows/AllegroGraph 9.1.0 run confirmed ontology loading and Round 1 persistence. It also exposed a timestamp representation discrepancy, described in the [investigation](../docs/AllegroGraph_Timestamps.md). The revised reader needs a corrected live timestamp check and matching rerun; no server is available in this development environment. Use an explicitly configured disposable repository and the updated working ontology. Keep the same local namespace and default graph inside that test repository.
 
 Check that:
 

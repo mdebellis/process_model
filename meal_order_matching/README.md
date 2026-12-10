@@ -2,9 +2,9 @@
 
 A worked example of the Collaboration Design Method (CDM): combine several kitchens' declared spare capacity to fulfill one order for identical meals, and explain how the provider selection was made.
 
-The implementation combines the process ontology, a deterministic Python matcher, a command-line interface, a native AllegroGraph adapter, inspection queries, and descriptive BPMN models. The scenario and its evidence are illustrative. Live AllegroGraph execution has not been validated in the development environment; local checks do not establish a successful connection to a running server.
+The implementation combines the process ontology, a deterministic Python matcher, a command-line interface, a native AllegroGraph adapter, inspection queries, and descriptive BPMN models. The scenario and its evidence are illustrative. A live Windows/AllegroGraph 9.1.0 run confirmed ontology loading and Round 1 persistence, but exposed a timestamp representation discrepancy. The reader now uses the server's numeric timezone values through native prepared queries; the corrected live check remains pending. See the [timestamp investigation](docs/AllegroGraph_Timestamps.md).
 
-Validation passed **76 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged and parse successfully. The BPMN files pass schema and native-reader checks with zero import warnings. See the [check report](../validation/meal_order_matching_checks.json) and [reasoning report](../validation/meal_order_matching_reasoning.json). Visual review in a BPMN modeler has not been performed.
+Validation passed **95 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged and parse successfully. The BPMN files pass schema and native-reader checks with zero import warnings. See the [check report](../validation/meal_order_matching_checks.json) and [reasoning report](../validation/meal_order_matching_reasoning.json). Visual review in a BPMN modeler has not been performed.
 
 ## Demonstration
 
@@ -57,7 +57,7 @@ These commands read the repository and export local results. Add **`--persist`**
 
 The local result file is prepared before a database write. If an error occurs, inspect the JSON error's `persistence_status` and `output` fields before retrying: a connection error can leave the write unconfirmed or occur after a confirmed commit.
 
-The adapter's local tests exercise its contract with controlled connections. A live server check is still required before presenting the AllegroGraph path as verified. See [tests/](tests/README.md) and the [implementation notes](docs/Implementation_Notes.md).
+The adapter's local tests exercise its contract with controlled connections, including explicit default-graph scope and datetime offset reconstruction. Complete the corrected live server check before presenting the AllegroGraph path as fully verified. See [tests/](tests/README.md), the [timestamp investigation](docs/AllegroGraph_Timestamps.md), and the [implementation notes](docs/Implementation_Notes.md).
 
 ## Files and responsibilities
 

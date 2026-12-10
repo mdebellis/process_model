@@ -12,7 +12,7 @@ The new classes are `Capacity_Offer`, `Matching_Requirements`, `Matching_Input_S
 
 ## Completed validation
 
-The complete local suite passed **76 tests**. The [check report](../../validation/meal_order_matching_checks.json) records the input/output, adapter-contract, ontology, BPMN, and preservation checks. Both BPMN files pass the official XML schema and import through bpmn-moddle 10.4.0 with zero warnings; this is not a visual review in a modeler.
+The complete local suite passed **95 tests**. The [check report](../../validation/meal_order_matching_checks.json) records the input/output, adapter-contract, ontology, BPMN, and preservation checks. Both BPMN files pass the official XML schema and import through bpmn-moddle 10.4.0 with zero warnings; this is not a visual review in a modeler.
 
 The [reasoning report](../../validation/meal_order_matching_reasoning.json) records a consistent complete ontology under Pellet 2.3.1 / OWLAPI 3.4.3, with no unsatisfiable named classes, new identity merges, or specification/execution overlap. All ten pre-existing SWRL rules are unchanged and parse successfully. The pre-existing RDF/XML bytes are preserved, and the full graph is isomorphic to the baseline plus the intended additions. These checks do not substitute for live AllegroGraph or Protégé validation, and no inferred-axiom export was generated.
 
@@ -85,7 +85,7 @@ The CLI exports generated results in N-Triples syntax (also valid Turtle) and pr
 
 The CLI exclusively creates a new output file before attempting persistence. Existing paths are rejected. Error reports retain the prepared file's path and distinguish an unattempted write, an unconfirmed commit and a confirmed commit. Inspect that state before retrying a failed database operation; a failed connection cleanup does not undo a confirmed commit.
 
-Local tests of an adapter with a controlled connection establish its request and serialization contract. They do not establish real-server authentication, transaction behavior or deployment compatibility. No live AllegroGraph connection has been validated in this environment. Before a live demonstration, use an explicitly configured disposable repository for the integration checks in [tests/](../tests/README.md).
+Local tests of an adapter with a controlled connection establish its request and serialization contract. They do not establish real-server authentication, transaction behavior or deployment compatibility. The user's Windows/AllegroGraph 9.1.0 run confirmed ontology loading and Round 1 persistence, but exposed a discrepancy in returned timezone text. The adapter now obtains numeric timezone values through a prepared native-client query and uses them to reconstruct xsd:dateTime offsets, with an explicit unnamed-graph dataset and inferred triples disabled. A corrected live rerun remains required. See the [timestamp investigation](AllegroGraph_Timestamps.md) and the remaining integration checks in [tests/](../tests/README.md).
 
 The [inspection queries](../queries/README.md) retrieve exact snapshot members, recorded assessment evidence, and candidate allocations. Exported local results become visible to those repository queries only after import or explicit persistence. The stable reference records in the working ontology can be inspected after the updated ontology is loaded.
 
