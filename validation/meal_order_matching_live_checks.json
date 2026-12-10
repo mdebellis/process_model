@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "scope": "User-operated live timestamp and matching checks; command reports compared with the offline reference. Separate database readback pending.",
+  "scope": "User-operated live timestamp and matching checks; command reports compared with the offline reference. Separate WebView readback confirmed both decisions and three assignments.",
   "local_date": "2026-12-09",
   "timezone": "America/Los_Angeles",
   "environment": {
@@ -127,7 +127,7 @@
     "note": "The evaluator hashes raw source bytes; the Windows CRLF digest differs from the offline LF reference without changing the source logic."
   },
   "database_readback": {
-    "status": "pending",
+    "status": "passed",
     "query": "meal_order_matching_live_results.rq",
     "query_checked_locally": true,
     "preloaded_reference_rows_returned": 0,
@@ -156,11 +156,14 @@
         "Udupi_Kitchen",
         343
       ]
-    ]
+    ],
+    "evidence": "User-supplied WebView screenshot of the pilot query results",
+    "returned_rows": 4,
+    "matches_expected_rows": true
   },
   "limits": [
     "Live results are user-provided CLI reports; the assistant has no direct connection to this AllegroGraph server.",
-    "Separate database readback, failure-injection/rollback and concurrency checks are not established by this pilot.",
+    "Live failure-injection/rollback and concurrency checks are not established by this pilot.",
     "Synthetic offers and evidence; Proposed does not establish provider acceptance, capacity reservation or physical execution."
   ]
 }

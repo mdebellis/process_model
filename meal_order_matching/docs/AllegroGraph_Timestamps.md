@@ -41,7 +41,7 @@ This read-only check compares all **346 explicit named datetime assertions** in 
 
 The returned result was `status: passed`, `checked: 346`, `mismatches: []`, and `database_modified: false`. The subsequent live Round 1 report uses `2027-03-10T12:00:00+05:30`; Round 2 uses `2027-03-10T12:30:00+05:30`. Both reports match the reference business fields, allocations and all 67 assessments, and both report `persisted: true`. Their run identities and comparison results are in the [live check report](../../validation/meal_order_matching_live_checks.json).
 
-Separate database readback remains pending. The [pilot query](../../validation/meal_order_matching_live_results.rq) selects only the two corrected live decision IRIs, so preloaded reference records and the earlier diagnostic run cannot produce a false positive. Expect four rows: one Deferred row with no assignment, and three Proposed rows allocating 257, 300 and 343 meals to Rasoi Collective, Spice Garden and Udupi Kitchen respectively. These are candidate assignments; no provider commitment or physical execution is established.
+Separate database readback passed in the user-operated WebView session. The [pilot query](../../validation/meal_order_matching_live_results.rq) selects only the two corrected live decision IRIs, so preloaded reference records and the earlier diagnostic run cannot produce a false positive. The user-supplied screenshot confirms the expected four rows: one Deferred row with no assignment, and three Proposed rows allocating 257, 300 and 343 meals to Rasoi Collective, Spice Garden and Udupi Kitchen respectively. These are candidate assignments; no provider commitment or physical execution is established.
 
 ## Minimal server-side reproducer
 

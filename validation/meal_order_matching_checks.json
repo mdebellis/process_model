@@ -55,7 +55,7 @@
     "materialize_demo_check": "passed"
   },
   "limits": [
-    "User-operated timestamp and both matching checks passed; separate database readback pending, and no automated live failure-injection or Protege session",
+    "User-operated timestamp, both matching checks and decision/assignment readback passed; no automated live failure-injection or Protege session",
     "No native Camunda visual review or engine execution",
     "No GUI, general BPMN exporter, automatic message/timer service or provider commitment/reservation"
   ],
@@ -74,6 +74,6 @@
     "adapter_sha256": "16303af2fcd0f6b180d8473f1f5c478ce6a10ba74b857a1e742925cddab42695",
     "live_report": "meal_order_matching_live_checks.json",
     "live_matching_reruns": "both passed reference comparison; all 67 assessments match; both CLI commits confirmed",
-    "database_readback": "pending"
+    "database_readback": "passed: user-supplied WebView screenshot matches all four expected decision/assignment rows"
   }
 }
