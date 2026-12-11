@@ -1,0 +1,109 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pp: <http://purl.org/net/p-plan#>
+
+# Read-only, connected presentation of the canonical revised approval.
+# Evidence still identifies candidate assignments; wasRevisionOf maps the identical
+# approved assignments back to them. This query creates no new assertions in storage.
+CONSTRUCT {
+  ?matchingDecision pm:has_documented_specification ?candidatePlan ;
+                    prov:wasDerivedFrom ?snapshot .
+  ?snapshot pm:has_matching_requirements ?requirements .
+  ?requirements pm:has_subject_order_line ?orderLine ;
+                pm:has_required_process_specification ?requiredProcess .
+  ?orderLine pm:has_item_specification ?requiredItem ;
+             pm:has_quantity ?orderedMeals .
+
+  ?reviewDecision pm:has_subject_version ?candidateDescription ;
+                  prov:wasDerivedFrom ?reviewInput ;
+                  pm:has_documented_specification ?approvedPlan ;
+                  pm:has_outcome pm:Approved .
+  ?candidateDescription pm:has_documented_specification ?candidatePlan .
+  ?approvedPlan prov:wasRevisionOf ?candidatePlan .
+
+  ?reviewInput prov:wasDerivedFrom ?response, ?reservation .
+  ?response pm:has_subject_version ?request ;
+            pm:has_outcome pm:Approved .
+  ?request pm:has_documented_specification ?candidateAssignment .
+  ?reservation pm:has_documented_specification ?candidateAssignment ;
+               pm:has_quantity ?reservedQuantity ;
+               pm:has_reserved_interval ?reservedInterval .
+
+  ?assignment prov:wasRevisionOf ?candidateAssignment ;
+              pm:has_assigned_step ?step ;
+              pm:has_assigned_agent ?provider ;
+              pm:has_selected_offer ?offer ;
+              pm:has_quantity ?allocatedMeals .
+  ?step pp:isStepOfPlan ?approvedPlan .
+  ?offer pm:has_offering_agent ?provider ;
+         pm:has_documented_specification ?offeredProcess ;
+         pm:has_item_specification ?offeredItem .
+}
+WHERE {
+  # Resolve the bounded review context first, before expanding its assignments.
+  {
+    SELECT ?reviewDecision ?candidateDescription ?reviewInput ?approvedPlan ?candidatePlan
+    WHERE {
+      VALUES ?reviewDecision {
+        pm:Meal_Order_Review_Evaluation_Decision_Round_3_Lifecycle_Reference
+      }
+      ?reviewDecision a pm:Decision_Result ;
+                      pm:has_subject_version ?candidateDescription ;
+                      prov:wasDerivedFrom ?reviewInput ;
+                      pm:has_documented_specification ?approvedPlan ;
+                      pm:has_outcome pm:Approved .
+      ?candidateDescription pm:has_documented_specification ?candidatePlan .
+      ?candidatePlan a pm:Collaboration_Plan .
+      ?approvedPlan a pm:Collaboration_Plan ;
+                    prov:wasRevisionOf ?candidatePlan .
+      ?reviewInput a pm:Document_Version ;
+                   prov:wasDerivedFrom ?candidateDescription .
+    }
+  }
+
+  {
+    ?matchingDecision a pm:Decision_Result ;
+                      pm:has_documented_specification ?candidatePlan ;
+                      prov:wasDerivedFrom ?snapshot .
+    ?snapshot a pm:Matching_Input_Snapshot ;
+              pm:has_matching_requirements ?requirements .
+    ?requirements pm:has_subject_order_line ?orderLine ;
+                  pm:has_required_process_specification ?requiredProcess .
+    ?orderLine pm:has_item_specification ?requiredItem ;
+               pm:has_quantity ?orderedMeals .
+  }
+  UNION
+  {
+    ?reviewDecision pm:has_documented_specification ?assignment .
+    ?assignment a pm:Planned_Assignment ;
+                prov:wasRevisionOf ?candidateAssignment ;
+                pm:has_assigned_step ?step ;
+                pm:has_assigned_agent ?provider ;
+                pm:has_selected_offer ?offer ;
+                pm:has_quantity ?allocatedMeals .
+    ?step pp:isStepOfPlan ?approvedPlan .
+    ?candidateDescription pm:has_documented_specification ?candidateAssignment .
+    ?offer pm:has_offering_agent ?provider ;
+           pm:has_documented_specification ?offeredProcess ;
+           pm:has_item_specification ?offeredItem .
+  }
+  UNION
+  {
+    ?candidateDescription pm:has_documented_specification ?candidateAssignment .
+    ?candidateAssignment a pm:Planned_Assignment ;
+                         pm:has_assigned_agent ?provider .
+    ?reviewInput prov:wasDerivedFrom ?request, ?response, ?reservation .
+    ?request a pm:Document_Version ;
+             prov:wasDerivedFrom ?candidateDescription ;
+             pm:has_documented_specification ?candidateAssignment .
+    ?response a pm:Decision_Result ;
+              pm:has_subject_version ?request ;
+              pm:has_record_issuer ?provider ;
+              pm:has_outcome pm:Approved .
+    ?reservation a pm:Capacity_Reservation_Record ;
+                 pm:has_documented_specification ?candidateAssignment ;
+                 pm:has_record_issuer ?provider ;
+                 pm:has_quantity ?reservedQuantity ;
+                 pm:has_reserved_interval ?reservedInterval .
+  }
+}

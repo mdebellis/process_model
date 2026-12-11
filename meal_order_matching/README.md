@@ -4,11 +4,13 @@ A worked example of the Collaboration Design Method (CDM): combine several kitch
 
 The implementation combines the process ontology, a deterministic Python matcher, a command-line interface, a native AllegroGraph adapter, inspection queries, and descriptive BPMN models. The scenario and its evidence are illustrative. A user-operated Windows/AllegroGraph 9.1.0 pilot passed all 346 source timestamp checks after correcting the reader's handling of returned timezone text. Both live matching rounds then matched the reference, including all 67 assessments, and reported successful persistence. A separate WebView query retrieved the expected four rows for those exact live decisions and assignments. See the [live check report](../validation/meal_order_matching_live_checks.json) and [timestamp investigation](docs/AllegroGraph_Timestamps.md).
 
-Validation passed **95 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged and parse successfully. The BPMN files pass schema and native-reader checks with zero import warnings. See the [check report](../validation/meal_order_matching_checks.json) and [reasoning report](../validation/meal_order_matching_reasoning.json). Visual review in a BPMN modeler has not been performed.
+The completed [lifecycle example](docs/Lifecycle_Implementation.md) adds provider confirmation, reservation evidence, a distinct approved Plan, a capacity revision and an explicitly synthetic trace to **meals ready for pickup**. Its native-client interface has local contract tests; the new lifecycle has not yet been run on the live server used for the earlier matching pilot.
+
+Validation passed **172 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged. Three BPMN views pass schema/binding checks and bpmn-js import with zero warnings, and their rendered layouts were visually reviewed. See the [increment checks](../validation/meal_order_lifecycle_checks.json), [reasoning report](../validation/meal_order_lifecycle_reasoning.json) and [previews](bpmn/README.md). Native Camunda execution has not been tested.
 
 ## Demonstration
 
-The order requests **900 identical vegetarian meals**, ready for pickup after the required kitchen-production window, 15:00–18:00 on the illustrative date **10 March 2027, UTC+05:30**. The input snapshots represent information supplied at 12:00 and 12:30 that day.
+The order requests **900 identical vegetarian meals**, ready for pickup by **18:00**, at the end of the required kitchen-production window, 15:00–18:00 on the illustrative date **10 March 2027, UTC+05:30**. The input snapshots represent information supplied at 12:00 and 12:30 that day.
 
 The graph supplies the required item and process specifications, production interval, credential type, 10 percent capacity buffer, and maximum of three providers. Python evaluates those inputs and records the result.
 
@@ -22,6 +24,8 @@ Trattoria's meal specification is incompatible. Cloud Kitchen's required credent
 The second round's 150 unallocated portions of declared capacity are headroom. They are not reserved. The result is a candidate operational plan; provider confirmation, physical availability, cooking and delivery require separate evidence. This example checks capacity matching for meals ready for pickup. It does not establish transport or delivery feasibility.
 
 The checked-in [result report](docs/Example_2_Results.json) records both reference rounds, their assessments, and the time the computation was performed. That timestamp is separate from the synthetic scenario dates.
+
+The extended [lifecycle report](docs/Lifecycle_Results.json) preserves these results, records Rasoi reducing capacity from 300 to 250 before approval, and produces revised allocations **315 / 360 / 225**. Separate positive provider responses and reservation evidence for exactly 900 meals support coordinator approval. Explicit fictional authorization, cooking and ready reports then satisfy the pickup-readiness check. The extra 100 units of declared capacity remain unreserved.
 
 ## Run locally
 
@@ -67,7 +71,8 @@ The adapter's local tests exercise its contract with controlled connections, inc
 | [docs/](docs/README.md) | Original proposal, implementation decisions, and demonstration notes. |
 | [tests/](tests/README.md) | Matcher, graph-contract, and integration checks. |
 | [queries/](queries/README.md) | Inputs, assessment evidence, decisions and allocations. |
-| [bpmn/](bpmn/README.md) | Two descriptive process views and their explicit domain bindings. |
+| [bpmn/](bpmn/README.md) | Three descriptive process views, rendered previews and explicit domain bindings. |
+| [lifecycle/](lifecycle/README.md) | Reviewed schema, scoped evidence fixtures, synthetic trace templates and an import addition for the existing repository. |
 
 The matcher operates on ordinary Python objects containing values and IRIs. It does not open database connections. The adapter reads only the offers and evidence named by the selected input snapshot, then records the returned results. RDFLib supports local RDF loading and output inspection; it is not interposed between the native client and AllegroGraph.
 
@@ -92,13 +97,22 @@ python meal_order_matching/tools/materialize_demo.py --check
 
 The contributor utility regenerates those two outputs when run without `--check`; it preserves the rest of the RDF/XML byte for byte. Its BPMN RDF fragments are generation inputs, not separate authoritative ontologies. The working RDF/XML remains the source loaded into AllegroGraph.
 
-## Next work
+## Lifecycle run and next work
 
-Complete and inspect this example before extending the toolchain. The next converter increment should support only the BPMN constructs required by the examples, adding coverage when a concrete case needs it. Build and validate deterministic import/export before starting the GUI. The current BPMN files are descriptive models; they are not evidence of executable Camunda workflows or a completed general-purpose converter.
+After updating the source, reproduce the synthetic lifecycle locally:
+
+```sh
+python -m meal_order_matching.lifecycle_demo --ontology ontologies/process_model_with_examples.rdf --output meal_order_matching/output/lifecycle_run_1.ttl
+```
+
+See the [lifecycle instructions](docs/Lifecycle_Implementation.md) for adding the new resources to the existing AllegroGraph repository, using `--agraph`/`--persist`, and inspecting the complete trace in Gruff. The [approved design](docs/Confirmation_Approval_Revision_Proposal.md) is retained as design history.
+
+The agreed presentation, confirmation/approval and revision increment is implemented through a synthetic readiness result. Review this completed example and exercise the new lifecycle on the live repository before drafting the paper section. Camunda implementation, simulation and testing remain a subsequent learning exercise. Deterministic BPMN import/export and a GUI also remain subsequent work, adding construct coverage only when an example needs it.
 
 ## Related material
 
 - [Implementation notes](docs/Implementation_Notes.md)
+- [Lifecycle implementation and run instructions](docs/Lifecycle_Implementation.md)
 - [Original ontology proposal](docs/Example_2_Ontology_Proposal.md)
 - [Figure 3 coverage and mapping](../docs/Figure_3_Coverage_Mapping.md)
 - [Earlier UI prototype brief](../docs/Lavatory_UI_Prototype.md)

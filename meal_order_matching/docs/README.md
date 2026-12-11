@@ -8,6 +8,10 @@ The later [live AllegroGraph check report](../../validation/meal_order_matching_
 
 The [Example 2 ontology proposal](Example_2_Ontology_Proposal.md) is the historical design draft. Its vocabulary and assessment contract guided the implementation. Preserve that history and record implementation decisions in the notes rather than silently rewriting the original proposal.
 
+The [lifecycle implementation](Lifecycle_Implementation.md) completes the approved confirmation, reservation, plan approval and revision increment through a synthetic meals-ready-for-pickup trace. The [approved design](Confirmation_Approval_Revision_Proposal.md) records the vocabulary and evidence contracts; [Lifecycle_Results.json](Lifecycle_Results.json) contains the generated reference results. Paper writing and Camunda execution setup remain subsequent work.
+
+The [presentation review](Presentation_Review.md) links all three BPMN previews and connected Gruff queries and distinguishes the preserved original candidate view from the new lifecycle view.
+
 ## Scenario sources
 
 The example is based on materials supplied by Nikolai Kazantsev:

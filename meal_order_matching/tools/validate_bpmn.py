@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and project the two descriptive meal-order BPMN files.
+"""Validate and project the descriptive meal-order BPMN files.
 
 This bounded projection preserves representation objects and explicit bindings.
 It is not a general BPMN importer, XML exporter, layout engine or executor.
@@ -18,7 +18,8 @@ from rdflib.compare import isomorphic
 
 ROOT = Path(__file__).resolve().parents[2]
 BPMN_DIR = ROOT / 'meal_order_matching/bpmn'
-FILES = ('Meal_Order_Matching.bpmn', 'Meal_Order_Collaboration.bpmn')
+FILES = ('Meal_Order_Matching.bpmn', 'Meal_Order_Collaboration.bpmn',
+         'Meal_Order_Lifecycle.bpmn')
 B = 'http://www.omg.org/spec/BPMN/20100524/MODEL'
 NS = {'b': B, 'bd': 'http://www.omg.org/spec/BPMN/20100524/DI',
       'dc': 'http://www.omg.org/spec/DD/20100524/DC',

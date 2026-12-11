@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "baseline_commit": "440753c81d788d0a6bb6e0848df7ed4bf5abab47",
+  "ontology_sha256": "f8ad58cb3cf80883749282ff85a535fc3ce70661c796896dce3a134444e0826c",
+  "asserted_triples": 18531,
+  "schema": {
+    "new_classes": [
+      "Capacity_Reservation_Record"
+    ],
+    "new_object_properties": [
+      "has_record_issuer",
+      "has_reserved_interval"
+    ],
+    "namespace": "https://in2use.com/process_model/",
+    "graph": "default"
+  },
+  "pytest": {
+    "passed": 172,
+    "skipped": 0,
+    "command": "python -m pytest meal_order_matching/tests -q",
+    "dependencies": {
+      "pytest": "9.2.0",
+      "rdflib": "7.6.0",
+      "lxml": "6.1.1",
+      "agraph-python": "105.4.0"
+    }
+  },
+  "lifecycle": {
+    "round_2_review": "Rejected",
+    "round_3_matching": "Proposed",
+    "round_3_review": "Approved",
+    "allocations": {
+      "Spice_Garden": 315,
+      "Udupi_Kitchen": 360,
+      "Rasoi_Collective": 225
+    },
+    "declared_capacity": 1000,
+    "capacity_threshold": 990,
+    "reserved_capacity_in_synthetic_evidence": 900,
+    "unreserved_declared_headroom": 100,
+    "readiness": "Satisfied",
+    "ready_quantity": 900,
+    "scenario_date": "2027-03-10",
+    "scenario_timezone": "+05:30",
+    "pickup_deadline": "18:00",
+    "local_cli": "passed; exported new result file without persistence"
+  },
+  "bpmn": {
+    "files": 3,
+    "elements": 196,
+    "representation_triples": 1972,
+    "binding_links": 62,
+    "BPMN20_xsd": "passed",
+    "viewer": "bpmn-js 18.33.1",
+    "import_warnings": 0,
+    "rendered_visual_review": "passed",
+    "existing_semantic_xml_unchanged": [
+      "Meal_Order_Matching.bpmn",
+      "Meal_Order_Collaboration.bpmn"
+    ],
+    "native_camunda": "not exercised"
+  },
+  "queries": {
+    "04_select_rows": 3,
+    "05_construct_triples": 35,
+    "05_nodes": 24,
+    "06_trace_rows": 16,
+    "07_construct_triples": 64,
+    "07_nodes": 41,
+    "constructed_views_connected": true,
+    "parallel_endpoint_pairs": 0,
+    "all_constructed_triples_asserted": true
+  },
+  "preservation": {
+    "outside_generated_blocks": "byte-for-byte unchanged",
+    "previous_generated_assertions": "all preserved except two refreshed BPMN source-digest literals",
+    "dated_backup": "byte-for-byte unchanged",
+    "swrl_rules": 10,
+    "unresolved_new_local_references": []
+  },
+  "import_addition": {
+    "file": "../meal_order_matching/lifecycle/lifecycle_additions.nt",
+    "triples": 2759,
+    "new_subjects": 257,
+    "existing_subject_writes": 0,
+    "baseline_plus_addition_trace_test": "passed"
+  },
+  "reproduction": {
+    "original_matching_and_bpmn_block": "passed",
+    "lifecycle_input_block": "passed",
+    "lifecycle_results_block": "passed",
+    "import_addition": "passed"
+  },
+  "reasoning_report": "meal_order_lifecycle_reasoning.json",
+  "limits": [
+    "Explicitly synthetic provider, reservation, authorization and execution evidence; no real kitchen or booking service invoked.",
+    "New lifecycle native-client contract tests passed; no live AllegroGraph lifecycle run or failure injection.",
+    "BPMN remains descriptive; no native Camunda Implement configuration, simulation or engine execution.",
+    "Runtime CLI verifies loaded canonical candidates; event-driven rematching and external evidence acquisition are not implemented.",
+    "Revision precedes reservation/final approval; cancellation or release of an existing booking is not modeled."
+  ]
+}

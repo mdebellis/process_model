@@ -1,0 +1,40 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pplan: <http://purl.org/net/p-plan#>
+
+# Stable, ontology-materialized Round 2 reference result, not a timestamped live run.
+# Include intermediate nodes so the full requirement-to-assignment path is inspectable.
+SELECT ?decision ?outcome ?snapshot ?requirements ?orderLine
+       ?requiredItem ?requiredProcess ?orderedMeals
+       ?plan ?assignment ?step ?provider ?offer ?allocatedMeals
+WHERE {
+  VALUES ?decision { pm:Meal_Matching_Decision_Round_2 }
+
+  ?decision a pm:Decision_Result ;
+            pm:has_outcome ?outcome ;
+            prov:wasDerivedFrom ?snapshot ;
+            pm:has_documented_specification ?plan, ?assignment .
+  FILTER (?outcome = pm:Proposed)
+
+  ?snapshot a pm:Matching_Input_Snapshot ;
+            pm:has_matching_requirements ?requirements ;
+            pm:has_candidate_offer ?offer .
+
+  ?requirements pm:has_subject_order_line ?orderLine ;
+                pm:has_required_process_specification ?requiredProcess .
+
+  ?orderLine pm:has_item_specification ?requiredItem ;
+             pm:has_quantity ?orderedMeals .
+
+  ?plan a pm:Collaboration_Plan .
+
+  ?assignment a pm:Planned_Assignment ;
+              pm:has_assigned_step ?step ;
+              pm:has_assigned_agent ?provider ;
+              pm:has_selected_offer ?offer ;
+              pm:has_quantity ?allocatedMeals .
+
+  ?step pplan:isStepOfPlan ?plan .
+  ?offer pm:has_offering_agent ?provider .
+}
+ORDER BY ?provider

@@ -1,0 +1,97 @@
+{
+  "consistent": true,
+  "limits": [
+    "No live Prot\u00e9g\u00e9 or AllegroGraph session.",
+    "No inferred-axiom export generated."
+  ],
+  "new_identity_merges": [],
+  "new_named_individuals": 254,
+  "passed": true,
+  "reasoner": "Pellet 2.3.1 / OWLAPI 3.4.3",
+  "rule_parse_failures": [],
+  "specification_execution_overlap": [],
+  "swrl_rule_count": 10,
+  "swrl_rules_exactly_equal": true,
+  "unsatisfiable_named_classes": [],
+  "ontology_sha256": "f8ad58cb3cf80883749282ff85a535fc3ce70661c796896dce3a134444e0826c",
+  "baseline_commit": "440753c81d788d0a6bb6e0848df7ed4bf5abab47",
+  "baseline_sha256": "ea37cc35044baa05ee5164e8c34f21d6dcec2205bf8d6824e62677efbee51c4c",
+  "runtime": "OpenJDK 21.0.13.1; Owlready2 0.51 distribution of Pellet 2.3.1 / OWLAPI 3.4.3 jars",
+  "validator": "validation/Validate_Supply_Chain.java + validation/Check_RDFXML_Rules.java",
+  "reasoning_seconds": 24.02,
+  "all_precomputations_pass": true,
+  "axioms": 16474,
+  "logical_axioms": 9239,
+  "activity_entity_disjointness": "Declared in the ontology; full consistency check passed",
+  "precomputed_inferences": [
+    "class_hierarchy",
+    "object_property_hierarchy",
+    "data_property_hierarchy",
+    "class_assertions",
+    "object_property_assertions",
+    "data_property_assertions",
+    "same_individual"
+  ],
+  "rule_details": {
+    "[<http://www.w3.org/2006/time#intervalBefore>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=3;data_property=4;object_property=4",
+      "body_atoms": 11,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalContains>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=4;data_property=4;object_property=4",
+      "body_atoms": 12,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalEquals>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#equal|arguments=2=2;builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=2;data_property=4;object_property=4",
+      "body_atoms": 12,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalFinishes>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#equal|arguments=2=1;builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=3;data_property=4;object_property=4",
+      "body_atoms": 12,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalMeets>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#equal|arguments=2=1;builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=2;data_property=4;object_property=4",
+      "body_atoms": 11,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalOverlaps>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=5;data_property=4;object_property=4",
+      "body_atoms": 13,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/2006/time#intervalStarts>]": {
+      "body_atom_kinds": "builtin|http://www.w3.org/2003/11/swrlb#equal|arguments=2=1;builtin|http://www.w3.org/2003/11/swrlb#lessThan|arguments=2=3;data_property=4;object_property=4",
+      "body_atoms": 12,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<http://www.w3.org/ns/prov#wasAssociatedWith>]": {
+      "body_atom_kinds": "object_property=2",
+      "body_atoms": 2,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<https://in2use.com/process_model/has_flow_dependency>]": {
+      "body_atom_kinds": "class=2;different_individuals=1;object_property=4",
+      "body_atoms": 7,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    },
+    "[<https://in2use.com/process_model/shares_input_variable>]": {
+      "body_atom_kinds": "class=2;different_individuals=1;object_property=4",
+      "body_atoms": 7,
+      "head_atom_kinds": "object_property=1",
+      "head_atoms": 1
+    }
+  }
+}

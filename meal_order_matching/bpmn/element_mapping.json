@@ -5,7 +5,7 @@
     {
       "file": "Meal_Order_Matching.bpmn",
       "source_path": "meal_order_matching/bpmn/Meal_Order_Matching.bpmn",
-      "sha256": "b6eb3050f6fea4d547bf3228c7d6de7e2fbe93be142e14c5ee4af21abf2411a7",
+      "sha256": "5b19c7d295133024734b86dfb022bc85880112c96def37c79ae7efd84d6bf399",
       "model_iri": "https://in2use.com/process_model/Meal_Order_Matching_BPMN_Model",
       "records": [
         {
@@ -787,7 +787,7 @@
     {
       "file": "Meal_Order_Collaboration.bpmn",
       "source_path": "meal_order_matching/bpmn/Meal_Order_Collaboration.bpmn",
-      "sha256": "125b3ec76d7dc80fae5870a8597557e2a4f3729b1da82d86544fff51499ca7ed",
+      "sha256": "6e067a1bcf584532a9aa08d969e69befb7eb8ff3976e89aa4020a8cd27d82ce3",
       "model_iri": "https://in2use.com/process_model/Meal_Order_Collaboration_BPMN_Model",
       "records": [
         {
@@ -2315,6 +2315,1347 @@
           "binding": {
             "profile": "https://in2use.com/process_model/bpmn-mapping/1",
             "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element"
+          }
+        }
+      ]
+    },
+    {
+      "file": "Meal_Order_Lifecycle.bpmn",
+      "source_path": "meal_order_matching/bpmn/Meal_Order_Lifecycle.bpmn",
+      "sha256": "016ab0457be2f25a346b8f53112db246aca341f0f4ad6585e0e21f440b92f3a4",
+      "model_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_BPMN_Model",
+      "records": [
+        {
+          "id": "Meal_Lifecycle_Accepted",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F12"
+          },
+          "name": "Coordinator accepts\nthis exact candidate?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Accepted_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Approved_Plan",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Create distinct approved Plan;\nretain candidate and decision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Approved_Plan_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Publish_Approved_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Problem",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Authorization blocked;\nresolve before cooking",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Problem_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated authorization evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for authorization\nevidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Authorization_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Authorization_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorize",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record cooking authorization\nfor approved allocations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorize_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorize_Cooking",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorized",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F18"
+          },
+          "name": "Valid authorization\nfor this approved Plan?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorized_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated batch evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for completion\nor batch evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Batch_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Batch_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Boundary",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: This is a non-executable coordinator view. The three kitchens can work independently\nafter authorization; their separate internal processes are not repeated here.\nMessages denote evidence updates. Delivery, actual pickup and buyer handover are outside scope.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Boundary_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Changed_Offer",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record refusal and\nnew Rasoi offer: 250",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Changed_Offer_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Changed_Offer",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Collect",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Obtain exact-allocation\nresponses and reservations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Collect_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Collect_Commitments",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated commitment evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for provider\nevidence update",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Commitment_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Commitment_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Committed",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F07"
+          },
+          "name": "All providers confirmed\nand capacity reserved?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Committed_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Deferred",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Deferred; preserve\ninputs and assessments",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Deferred_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Evidence",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Planned Steps, decisions and operational Activities remain distinct.\nApproval produces a new Plan version; it does not start cooking.\nOnly explicitly recorded synthetic starts/completions create the demonstration trace.\nReadiness is assessed from all three allocations, quantity, specification and time.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Evidence_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Execution_Evidence",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Collect three kitchens’ cooking\nand batch evidence (synthetic)",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Execution_Evidence_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Record_Cooking_Evidence",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Start",
+          "target": "Meal_Lifecycle_Changed_Offer",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Changed_Offer",
+          "target": "Meal_Lifecycle_Rematch",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Rematch",
+          "target": "Meal_Lifecycle_Feasible",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F04",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "No eligible coalition",
+          "source": "Meal_Lifecycle_Feasible",
+          "target": "Meal_Lifecycle_Deferred",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F04_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F05",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Proposed",
+          "source": "Meal_Lifecycle_Feasible",
+          "target": "Meal_Lifecycle_Collect",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F05_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F05_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F05",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "matching_outcome_is_proposed",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F05_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F06",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Collect",
+          "target": "Meal_Lifecycle_Committed",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F06_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F07",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Commitment_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F07_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F08",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Commitment_Wait",
+          "target": "Meal_Lifecycle_Collect",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F08_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F09",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicit refusal",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Provider_Rejected",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F09_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F09_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F09",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "current_provider_response_is_rejected",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F09_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F10",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "All evidenced",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F10_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F10_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F10",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "all_current_provider_confirmations_and_reservations_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F10_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F11",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Review",
+          "target": "Meal_Lifecycle_Accepted",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F11_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F12",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Review_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F12_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F13",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Review_Wait",
+          "target": "Meal_Lifecycle_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F13_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F14",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Rejected",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Review_Rejected",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F14_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F14_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F14",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "coordinator_review_is_rejected",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F14_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F15",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Accepted",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Approved_Plan",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F15_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F15_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F15",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "coordinator_accepts_exact_candidate_and_commitment_gate_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F15_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F16",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Approved_Plan",
+          "target": "Meal_Lifecycle_Authorize",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F16_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F17",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Authorize",
+          "target": "Meal_Lifecycle_Authorized",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F17_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F18",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Authorization_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F18_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F19",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Authorization_Wait",
+          "target": "Meal_Lifecycle_Authorize",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F19_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F20",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicitly unsatisfied",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Authorization_Problem",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F20_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F20_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F20",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "authorization_assessment_is_unsatisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F20_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F21",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Satisfied",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Execution_Evidence",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F21_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F21_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F21",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "authorization_assessment_is_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F21_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F22",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Execution_Evidence",
+          "target": "Meal_Lifecycle_Readiness",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F22_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F23",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Readiness",
+          "target": "Meal_Lifecycle_Ready",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F23_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F24",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Batch_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F24_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F25",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Batch_Wait",
+          "target": "Meal_Lifecycle_Execution_Evidence",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F25_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F26",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Unsatisfied",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Readiness_Problem",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F26_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F26_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F26",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "pickup_readiness_assessment_is_unsatisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F26_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F27",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Satisfied",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Ready_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F27_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F27_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F27",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "pickup_readiness_assessment_is_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F27_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Feasible",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F04"
+          },
+          "name": "Admissible\ncandidate?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Feasible_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Revise, approve and assess a meal-order collaboration",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Descriptive coordinator view of the added illustrative lifecycle. Rasoi rejects the original Round 2 slice and supplies a new offer with capacity 250; an immutable Round 3 snapshot is rematched to 315/360/225 meals. Provider responses and reservations precede a separate coordinator review. An accepted review produces a distinct approved Plan. Authorization is distinct from execution. The fixture records a labeled synthetic execution trace and pickup-readiness evidence; these are not real catering events. Pending evidence waits, explicit refusals return for revision, and failed readiness does not reach the ready endpoint. No message subscription, timer or Camunda engine configuration is implemented here."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Process_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed.",
+            "semantic_iri": "https://in2use.com/process_model/Collaboration_Design_Methodology"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Provider_Rejected",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicit refusal;\nreturn for revision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Provider_Rejected_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Readiness",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Assess quantity, shared spec\nand pickup deadline evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Readiness_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Assess_Pickup_Readiness",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Readiness_Problem",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Readiness unsatisfied;\nresolve batch or timing problem",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Readiness_Problem_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Ready",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F24"
+          },
+          "name": "All 900 meals ready\nby the pickup deadline?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Ready_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Ready_End",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Meals ready for pickup\n(synthetic demonstration)",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Ready_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Rematch",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Rematch immutable Round 3;\nallocate 315 / 360 / 225",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Rematch_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Rematch",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record separate\ncoordinator review decision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Rejected",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Review rejected;\nreturn for revision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Rejected_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated review evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for coordinator\nreview evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Review_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Review_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Scope",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Added illustrative revision: Rasoi capacity 300 → 250 before approval.\nRound 2 remains intact; a new Round 3 snapshot yields 315 / 360 / 225 meals.\nDeclared capacity is 1,000; allocations and reservations total 900.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Scope_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Start",
+          "type": "startEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Round 2 candidate;\ncommitments pending",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Start_BPMN_Element"
           }
         }
       ]

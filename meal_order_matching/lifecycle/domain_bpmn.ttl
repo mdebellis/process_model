@@ -1,0 +1,60 @@
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Planned coordinator lifecycle for the added illustrative revision scenario.
+# This file supplies no actual cooking Activity or satisfied-state assertion.
+
+pm:Meal_Order_Lifecycle_Plan a pm:Collaboration_Plan ;
+    rdfs:label "Meal Order Lifecycle Plan"@en ;
+    skos:definition "An illustrative coordinator Plan for revising a proposed meal-order collaboration before approval, obtaining allocation-specific commitments and reservations, recording a separate coordinator review, issuing a distinct approved Plan and cooking authorization, and assessing evidence for meals ready for pickup."@en ;
+    prov:wasDerivedFrom pm:Collaboration_Design_Methodology ;
+    pm:has_source_document <https://github.com/mdebellis/process_model/blob/main/meal_order_matching/bpmn/Meal_Order_Lifecycle.bpmn> ;
+    pm:has_source_locator "Meal_Lifecycle_Process" ;
+    skos:scopeNote "A planned coordinator workflow, distinct from each candidate and approved operational Plan and from any actual execution. The added example uses explicitly labeled synthetic execution evidence; it does not describe real catering. Delivery and physical pickup are outside scope."@en .
+
+pm:Meal_Lifecycle_Review_Changed_Offer a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Review Changed Offer"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    skos:definition "Record Rasoi's refusal of its original Round 2 allocation and the new declared-capacity offer of 250 meals before operational approval. Retain the original candidate, provider response and offer; place the new version in a distinct Round 3 input snapshot."@en .
+
+pm:Meal_Lifecycle_Rematch a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Rematch"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    prov:wasDerivedFrom pm:Meal_Matching_Select_Coalition ;
+    skos:definition "Reassess the immutable Round 3 input snapshot and derive a new matching decision, candidate Plan and assignments. In the illustrative revised inputs, selected declared capacity is 1,000 meals and the allocations are 315 to Spice Garden, 360 to Udupi Kitchen and 225 to Rasoi Collective."@en .
+
+pm:Meal_Lifecycle_Collect_Commitments a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Collect Commitments"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    skos:definition "Obtain provider responses and capacity-reservation records for the exact candidate version and assignments, checking issuer, quantity and time coverage. Missing or inapplicable evidence remains pending; explicit refusal requires revision. Declared headroom is not automatically reserved."@en .
+
+pm:Meal_Lifecycle_Review_Plan a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Review Plan"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    skos:definition "Record the authorized coordinator's review of the exact candidate and its applicable commitment evidence. Preserve the review inputs and decision. Provider confirmation is distinct from this coordinator approval; an unknown review does not approve a Plan."@en .
+
+pm:Meal_Lifecycle_Publish_Approved_Plan a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Publish Approved Plan"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_precondition pm:Meal_Plan_Approval_Condition ;
+    skos:definition "Produce a distinct approved operational Plan only when the exact candidate, provider commitments, reservations and coordinator acceptance satisfy the approval conditions. Preserve the candidate, review decision and provenance; do not relabel or overwrite the candidate as approved."@en .
+
+pm:Meal_Lifecycle_Authorize_Cooking a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Authorize Cooking"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_precondition pm:Meal_Plan_Approval_Condition ;
+    skos:definition "Record explicit cooking authorization by the authorized issuer for the exact approved Plan and allocations. Verify that approval and required commitments remain applicable. Authorization permits the planned work; it does not assert that any kitchen has started."@en .
+
+pm:Meal_Lifecycle_Record_Cooking_Evidence a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Record Cooking Evidence"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_precondition pm:Meal_Cooking_Authorization_Condition ;
+    skos:definition "Collect explicitly recorded start, completion and batch evidence from the three authorized cooking allocations. The kitchens may operate independently. The demonstration labels its operational trace as synthetic; this planned evidence-collection Step alone asserts neither operational starts nor completed meals."@en .
+
+pm:Meal_Lifecycle_Assess_Pickup_Readiness a pm:Task_Step ;
+    rdfs:label "Meal Lifecycle Assess Pickup Readiness"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Lifecycle_Plan ;
+    skos:definition "Assess whether evidence for all approved allocations establishes the required 900 meals, shared item specification and pickup deadline. Missing evidence remains unknown; positive contradictory or late evidence makes readiness unsatisfied. A satisfied assessment establishes the modeled readiness condition, not physical pickup, transport or buyer handover."@en .

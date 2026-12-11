@@ -20,6 +20,10 @@ The native-client extra is needed for adapter contract tests using AllegroGraph 
 | [test_boundary_review.py](test_boundary_review.py) | Protects existing files, prepares output before database mutation, and reports uncertain or confirmed writes when subsequent operations fail. |
 | [test_ontology.py](test_ontology.py) | Checks the new vocabulary, typed fixture values, explicit snapshot membership, evidence semantics, and local reference resolution. |
 | BPMN checks | See the [BPMN README](../bpmn/README.md) for structural validation, explicit binding coverage, and its limits. |
+| [test_presentation_queries.py](test_presentation_queries.py) | Retrieves the three reference Round 2 assignments and verifies that the Gruff CONSTRUCT view is a connected subgraph of asserted data without parallel links between the same pair of nodes. |
+| [test_lifecycle.py](test_lifecycle.py) | Confirmation, reservation, separate approval and authorization, immutable approved mappings, stale/incorrect evidence, and synthetic readiness including missing, short, late and duplicate reports. |
+| [test_lifecycle_io.py](test_lifecycle_io.py) | Scoped RDF loading, native-reader parity, synthetic record/Activity separation, CLI output and persistence failure boundaries. |
+| Lifecycle ontology, generation and query tests | Protect the reviewed one-class/two-property schema, generated-block preservation, import additions that preserve old subjects, exact result queries and connected graph views. |
 
 The important result checks are:
 
@@ -39,6 +43,8 @@ Malformed mandatory inputs raise errors before selection. The CLI reports techni
 The user-operated Windows/AllegroGraph 9.1.0 pilot passed all 346 source timestamp assertions after the reader correction described in the [investigation](../docs/AllegroGraph_Timestamps.md). Both live matching rounds exactly match the reference business fields and all 67 assessments, and both CLI reports confirm successful persistence. See the [live check report](../../validation/meal_order_matching_live_checks.json). Separate database readback through the [pilot query](../../validation/meal_order_matching_live_results.rq) returned the expected four decision/assignment rows, confirmed by the user-supplied WebView screenshot. No server is directly available in this development environment.
 
 The broader live integration coverage includes the following. Connectivity, both matching outcomes, source timestamp reading, normal CLI commit paths, and decision/assignment retrieval were exercised by the pilot; the remaining checks are not established by those successful reports. Use an explicitly configured disposable repository for failure-injection checks, retaining the same namespace and default graph.
+
+The new lifecycle increment passes its local tests and native-client contract checks; it has not yet been run on the user's AllegroGraph server. The [lifecycle instructions](../docs/Lifecycle_Implementation.md) describe adding its new resources without replacing the earlier example or live results.
 
 1. The native client connects to the intended existing repository with the installed server/client versions.
 2. Reading both snapshots produces the documented capacity and allocation results.

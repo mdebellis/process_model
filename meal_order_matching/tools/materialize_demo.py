@@ -41,6 +41,20 @@ def without_output_block(data):
     return before + after
 
 
+def replace_marked_block(data, begin, end, fragment):
+    """Replace one generated block in place, preserving all neighboring bytes."""
+    block = begin + fragment + end
+    if begin not in data and end not in data:
+        if data.count(b"</rdf:RDF>") != 1:
+            raise ValueError("Expected one RDF/XML closing element")
+        return data.replace(b"</rdf:RDF>", block + b"</rdf:RDF>", 1)
+    if data.count(begin) != 1 or data.count(end) != 1:
+        raise ValueError("Expected exactly one complete generated block")
+    before, rest = data.split(begin, 1)
+    _, after = rest.split(end, 1)
+    return before + block + after
+
+
 def xml_fragment(graph, nsmap):
     wrapper = etree.Element("{" + str(RDF) + "}RDF", nsmap=nsmap)
     for subject in sorted(set(graph.subjects()), key=str):
@@ -78,6 +92,9 @@ def build(evaluated_at):
                 URIRef(PM + "Meal_Matching_Decision_Round_2")))
     for filename in ("domain_additions.ttl", "representation_additions.ttl"):
         output.parse(ROOT / "meal_order_matching/bpmn" / filename)
+    lifecycle_bpmn = ROOT / "meal_order_matching/lifecycle/domain_bpmn.ttl"
+    if lifecycle_bpmn.exists():
+        output.parse(lifecycle_bpmn)
     report = {
         "assessment_performed_at": evaluated_at.isoformat(),
         "time_note": "Computation performed at the stated assessment time against a stipulated future scenario. Snapshot as-of and production dates are synthetic, not observations.",
@@ -101,7 +118,7 @@ def main():
     base = without_output_block(original)
     nsmap = etree.fromstring(base).nsmap
     fragment = xml_fragment(graph, nsmap)
-    updated = base.replace(b"</rdf:RDF>", BEGIN + fragment + END + b"</rdf:RDF>", 1)
+    updated = replace_marked_block(original, BEGIN, END, fragment)
     if args.check:
         assert updated == original, "Generated RDF/XML output block is stale"
         assert REPORT.read_text(encoding="utf-8") == report, "Generated result report is stale"

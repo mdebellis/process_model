@@ -2,6 +2,8 @@
 
 This increment implements the meal-order matching example using the shared process ontology and ordinary Python matching functions, with native AllegroGraph access separated from the algorithm. The [original proposal](Example_2_Ontology_Proposal.md) remains the historical design draft. Run commands are in the [main README](../README.md).
 
+These notes describe the original matching increment. The subsequent [lifecycle implementation](Lifecycle_Implementation.md) adds confirmations, reservation evidence, distinct plan approval, the Round 3 capacity revision and an explicitly synthetic completion trace. The original two matching rounds and their live-pilot evidence remain unchanged.
+
 ## Implemented scope
 
 The example has one order line for 900 meals, one required meal specification, one required cook-batch process specification, a required kitchen window, a 10 percent capacity buffer, and a limit of three providers. Each input snapshot includes at most one offer per provider. The matching procedure consumes the graph's requirements; these quantities and limits are not hidden as algorithm constants.

@@ -188,7 +188,7 @@ The local CLI reproduces the two rounds from explicit snapshots; it does not run
       <bpmndi:BPMNShape id="Meal_Matching_Feasible_Shape" bpmnElement="Meal_Matching_Feasible" isMarkerVisible="true">
         <dc:Bounds x="1210" y="138" width="50" height="50"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1155" y="194" width="160" height="38"/>
+          <dc:Bounds x="1250" y="205" width="160" height="38"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Meal_Matching_Candidate_Shape" bpmnElement="Meal_Matching_Candidate">
@@ -206,7 +206,7 @@ The local CLI reproduces the two rounds from explicit snapshots; it does not run
       <bpmndi:BPMNShape id="Meal_Matching_Wait_Shape" bpmnElement="Meal_Matching_Wait" isMarkerVisible="true">
         <dc:Bounds x="1400" y="360" width="50" height="50"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1345" y="416" width="160" height="38"/>
+          <dc:Bounds x="1345" y="315" width="160" height="38"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Meal_Matching_New_Inputs_Shape" bpmnElement="Meal_Matching_New_Inputs">
@@ -298,7 +298,9 @@ The local CLI reproduces the two rounds from explicit snapshots; it does not run
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Matching_F13_Edge" bpmnElement="Meal_Matching_F13">
         <di:waypoint x="1250" y="578"/>
-        <di:waypoint x="415" y="578"/>
+        <di:waypoint x="850" y="578"/>
+        <di:waypoint x="850" y="260"/>
+        <di:waypoint x="415" y="260"/>
         <di:waypoint x="415" y="188"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Matching_F14_Edge" bpmnElement="Meal_Matching_F14">

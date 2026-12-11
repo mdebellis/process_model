@@ -1,0 +1,62 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pplan: <http://purl.org/net/p-plan#>
+
+# Read-only presentation of the stable Round 2 reference result.
+# Emit selected asserted links only; omit parallel predicates between the same nodes.
+CONSTRUCT {
+  ?decision pm:has_outcome pm:Proposed ;
+            prov:wasDerivedFrom ?snapshot ;
+            pm:has_documented_specification ?plan, ?assignment .
+
+  ?snapshot pm:has_matching_requirements ?requirements .
+
+  ?requirements pm:has_subject_order_line ?orderLine ;
+                pm:has_required_process_specification ?requiredProcess .
+
+  ?orderLine pm:has_item_specification ?requiredItem ;
+             pm:has_quantity ?orderedMeals .
+
+  ?assignment pm:has_assigned_step ?step ;
+              pm:has_assigned_agent ?provider ;
+              pm:has_selected_offer ?offer ;
+              pm:has_quantity ?allocatedMeals .
+
+  ?step pplan:isStepOfPlan ?plan .
+
+  ?offer pm:has_offering_agent ?provider ;
+         pm:has_documented_specification ?offeredProcess ;
+         pm:has_item_specification ?offeredItem .
+}
+WHERE {
+  VALUES ?decision { pm:Meal_Matching_Decision_Round_2 }
+
+  ?decision a pm:Decision_Result ;
+            pm:has_outcome pm:Proposed ;
+            prov:wasDerivedFrom ?snapshot ;
+            pm:has_documented_specification ?plan, ?assignment .
+
+  ?snapshot a pm:Matching_Input_Snapshot ;
+            pm:has_matching_requirements ?requirements ;
+            pm:has_candidate_offer ?offer .
+
+  ?requirements pm:has_subject_order_line ?orderLine ;
+                pm:has_required_process_specification ?requiredProcess .
+
+  ?orderLine pm:has_item_specification ?requiredItem ;
+             pm:has_quantity ?orderedMeals .
+
+  ?plan a pm:Collaboration_Plan .
+
+  ?assignment a pm:Planned_Assignment ;
+              pm:has_assigned_step ?step ;
+              pm:has_assigned_agent ?provider ;
+              pm:has_selected_offer ?offer ;
+              pm:has_quantity ?allocatedMeals .
+
+  ?step pplan:isStepOfPlan ?plan .
+
+  ?offer pm:has_offering_agent ?provider ;
+         pm:has_documented_specification ?offeredProcess ;
+         pm:has_item_specification ?offeredItem .
+}

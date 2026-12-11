@@ -323,7 +323,7 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
       <bpmndi:BPMNShape id="Meal_Collaboration_Authorized_Shape" bpmnElement="Meal_Collaboration_Authorized" isMarkerVisible="true">
         <dc:Bounds x="550" y="202" width="50" height="50"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="495" y="258" width="160" height="38"/>
+          <dc:Bounds x="390" y="278" width="170" height="38"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Meal_Collaboration_Authorize_Shape" bpmnElement="Meal_Collaboration_Authorize">
@@ -438,10 +438,10 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Meal_Collaboration_Scope_Shape" bpmnElement="Meal_Collaboration_Scope">
-        <dc:Bounds x="900" y="425" width="850" height="85"/>
+        <dc:Bounds x="900" y="425" width="750" height="85"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Meal_Collaboration_Guards_Shape" bpmnElement="Meal_Collaboration_Guards">
-        <dc:Bounds x="100" y="90" width="520" height="80"/>
+        <dc:Bounds x="140" y="90" width="480" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C01_Edge" bpmnElement="Meal_Collaboration_C01">
         <di:waypoint x="196" y="228.0"/>
@@ -462,7 +462,7 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
         <di:waypoint x="575" y="252"/>
         <di:waypoint x="575" y="410"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="415" y="335" width="145" height="25"/>
+          <dc:Bounds x="430" y="310" width="145" height="20"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C05_Edge" bpmnElement="Meal_Collaboration_C05">
@@ -476,7 +476,7 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
         <di:waypoint x="625" y="428"/>
         <di:waypoint x="790" y="428"/>
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="640" y="380" width="135" height="20"/>
+          <dc:Bounds x="650" y="390" width="135" height="20"/>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C07_Edge" bpmnElement="Meal_Collaboration_C07">
@@ -484,40 +484,32 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
         <di:waypoint x="960" y="227.0"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_1_Edge" bpmnElement="Meal_Collaboration_C_Fork_1">
-        <di:waypoint x="985" y="227"/>
-        <di:waypoint x="1040" y="227"/>
-        <di:waypoint x="1040" y="125"/>
+        <di:waypoint x="985" y="202"/>
+        <di:waypoint x="985" y="125"/>
         <di:waypoint x="1130" y="125"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_1_Edge" bpmnElement="Meal_Collaboration_C_Join_1">
         <di:waypoint x="1166" y="125"/>
-        <di:waypoint x="1250" y="125"/>
-        <di:waypoint x="1250" y="227"/>
-        <di:waypoint x="1310" y="227"/>
+        <di:waypoint x="1335" y="125"/>
+        <di:waypoint x="1335" y="202"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_2_Edge" bpmnElement="Meal_Collaboration_C_Fork_2">
-        <di:waypoint x="985" y="227"/>
-        <di:waypoint x="1040" y="227"/>
-        <di:waypoint x="1040" y="225"/>
+        <di:waypoint x="1010" y="227"/>
         <di:waypoint x="1130" y="225"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_2_Edge" bpmnElement="Meal_Collaboration_C_Join_2">
         <di:waypoint x="1166" y="225"/>
-        <di:waypoint x="1250" y="225"/>
-        <di:waypoint x="1250" y="227"/>
         <di:waypoint x="1310" y="227"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Fork_3_Edge" bpmnElement="Meal_Collaboration_C_Fork_3">
-        <di:waypoint x="985" y="227"/>
-        <di:waypoint x="1040" y="227"/>
-        <di:waypoint x="1040" y="325"/>
+        <di:waypoint x="985" y="252"/>
+        <di:waypoint x="985" y="325"/>
         <di:waypoint x="1130" y="325"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C_Join_3_Edge" bpmnElement="Meal_Collaboration_C_Join_3">
         <di:waypoint x="1166" y="325"/>
-        <di:waypoint x="1250" y="325"/>
-        <di:waypoint x="1250" y="227"/>
-        <di:waypoint x="1310" y="227"/>
+        <di:waypoint x="1335" y="325"/>
+        <di:waypoint x="1335" y="252"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_C08_Edge" bpmnElement="Meal_Collaboration_C08">
         <di:waypoint x="1360" y="227.0"/>
@@ -540,16 +532,28 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
         <di:waypoint x="1580" y="706.0"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Spice_Garden_Edge" bpmnElement="Meal_Collaboration_Authorize_Spice_Garden">
-        <di:waypoint x="700" y="270"/>
-        <di:waypoint x="700" y="706"/>
-        <di:waypoint x="755" y="706"/>
+        <di:waypoint x="860" y="270"/>
+        <di:waypoint x="860" y="560"/>
+        <di:waypoint x="600" y="560"/>
+        <di:waypoint x="600" y="650"/>
+        <di:waypoint x="773" y="650"/>
+        <di:waypoint x="773" y="688"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="620" y="620" width="140" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Spice_Garden_Edge" bpmnElement="Meal_Collaboration_Ready_Spice_Garden">
-        <di:waypoint x="1460" y="707.5"/>
-        <di:waypoint x="1900" y="707.5"/>
-        <di:waypoint x="1900" y="85"/>
+        <di:waypoint x="1345" y="665"/>
+        <di:waypoint x="1345" y="580"/>
+        <di:waypoint x="1900" y="580"/>
+        <di:waypoint x="1900" y="435"/>
+        <di:waypoint x="1670" y="435"/>
+        <di:waypoint x="1670" y="85"/>
         <di:waypoint x="1148" y="85"/>
         <di:waypoint x="1148" y="107"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1385" y="635" width="140" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Udupi_F01_Edge" bpmnElement="Meal_Collaboration_Udupi_F01">
         <di:waypoint x="791" y="956.0"/>
@@ -565,17 +569,30 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Udupi_Edge" bpmnElement="Meal_Collaboration_Authorize_Udupi">
         <di:waypoint x="720" y="270"/>
-        <di:waypoint x="720" y="956"/>
+        <di:waypoint x="720" y="340"/>
+        <di:waypoint x="500" y="340"/>
+        <di:waypoint x="500" y="630"/>
+        <di:waypoint x="580" y="630"/>
+        <di:waypoint x="580" y="956"/>
         <di:waypoint x="755" y="956"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="620" y="900" width="160" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Udupi_Edge" bpmnElement="Meal_Collaboration_Ready_Udupi">
-        <di:waypoint x="1460" y="957.5"/>
-        <di:waypoint x="1965" y="957.5"/>
-        <di:waypoint x="1965" y="95"/>
+        <di:waypoint x="1345" y="915"/>
+        <di:waypoint x="1345" y="845"/>
+        <di:waypoint x="1965" y="845"/>
+        <di:waypoint x="1965" y="570"/>
+        <di:waypoint x="1660" y="570"/>
+        <di:waypoint x="1660" y="95"/>
         <di:waypoint x="1180" y="95"/>
         <di:waypoint x="1180" y="190"/>
         <di:waypoint x="1148" y="190"/>
         <di:waypoint x="1148" y="207"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1385" y="885" width="140" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Rasoi_F01_Edge" bpmnElement="Meal_Collaboration_Rasoi_F01">
         <di:waypoint x="791" y="1206.0"/>
@@ -591,17 +608,30 @@ Unknown stays pending; explicit rejection returns for revision.</bpmn:text>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Authorize_Rasoi_Edge" bpmnElement="Meal_Collaboration_Authorize_Rasoi">
         <di:waypoint x="740" y="270"/>
-        <di:waypoint x="740" y="1206"/>
+        <di:waypoint x="740" y="360"/>
+        <di:waypoint x="300" y="360"/>
+        <di:waypoint x="300" y="745"/>
+        <di:waypoint x="400" y="745"/>
+        <di:waypoint x="400" y="1206"/>
         <di:waypoint x="755" y="1206"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="450" y="1150" width="160" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Ready_Rasoi_Edge" bpmnElement="Meal_Collaboration_Ready_Rasoi">
-        <di:waypoint x="1460" y="1207.5"/>
-        <di:waypoint x="2030" y="1207.5"/>
-        <di:waypoint x="2030" y="105"/>
+        <di:waypoint x="1345" y="1165"/>
+        <di:waypoint x="1345" y="1095"/>
+        <di:waypoint x="2030" y="1095"/>
+        <di:waypoint x="2030" y="615"/>
+        <di:waypoint x="1830" y="615"/>
+        <di:waypoint x="1830" y="105"/>
         <di:waypoint x="1212" y="105"/>
         <di:waypoint x="1212" y="290"/>
         <di:waypoint x="1148" y="290"/>
         <di:waypoint x="1148" y="307"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1385" y="1135" width="140" height="20"/>
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Meal_Collaboration_Guards_Association_Edge" bpmnElement="Meal_Collaboration_Guards_Association">
         <di:waypoint x="550" y="227"/>

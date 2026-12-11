@@ -24,12 +24,15 @@ def altered_file(tmp_path, filename, change):
 
 def test_bpmn_projection_and_domain_bindings_match_canonical_source():
     documents, graph, manifest = bpmn.build()
-    assert len(documents) == 2
-    assert sum(len(d['records']) for d in documents) == 124
+    assert len(documents) == 3
+    # The two historical views retain their semantic elements; the new lifecycle
+    # view adds a separate specification instead of rewriting the old candidate.
+    assert sum(len(d['records']) for d in documents[:2]) == 124
+    assert len(documents[2]['records']) == 72
     assert isomorphic(graph, Graph().parse(bpmn.BPMN_DIR / 'representation_additions.ttl'))
     assert manifest == json.loads((bpmn.BPMN_DIR / 'element_mapping.json').read_text())
     ontology = Graph().parse(ROOT / 'ontologies/process_model_with_examples.rdf')
-    assert bpmn.validate_bindings(graph, ontology) == 43
+    assert bpmn.validate_bindings(graph, ontology) == 62
 
 
 def test_missing_flow_endpoint_is_rejected(tmp_path):
