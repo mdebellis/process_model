@@ -1,0 +1,41 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX pp: <http://purl.org/net/p-plan#>
+
+# Read-only check of Michael's 2026-12-11 live run, not Lifecycle_Reference.
+# Expected: one rejected Round 2 row and three approved Round 3 allocations.
+SELECT ?round ?outcome ?provider ?allocated ?ready ?authorization ?readiness
+WHERE {
+  VALUES (?round ?decision) {
+    (2 pm:Meal_Order_Review_Evaluation_Decision_Round_2_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba)
+    (3 pm:Meal_Order_Review_Evaluation_Decision_Round_3_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba)
+  }
+  ?decision pm:has_outcome ?outcome .
+  OPTIONAL {
+    ?decision pm:has_documented_specification ?plan, ?assignment .
+    ?plan a pm:Collaboration_Plan .
+    ?assignment a pm:Planned_Assignment ;
+                pm:has_assigned_step ?step ;
+                pm:has_assigned_agent ?provider ;
+                pm:has_quantity ?allocated .
+    ?step pp:isStepOfPlan ?plan .
+    OPTIONAL {
+      VALUES ?readyCheck {
+        pm:Meal_Order_Pickup_Readiness_Evaluation_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba
+      }
+      ?readyCheck pm:has_evaluated_entity ?plan ;
+                  pm:has_evaluation_result ?readiness ;
+                  pm:has_evidence ?report .
+      ?report pm:has_documented_specification ?assignment ;
+              pm:has_record_issuer ?provider ;
+              pm:has_quantity ?ready .
+    }
+    OPTIONAL {
+      VALUES ?authorizationRecord {
+        pm:Meal_Order_Cooking_Authorization_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba
+      }
+      ?authorizationRecord pm:has_documented_specification ?plan ;
+                           pm:has_outcome ?authorization .
+    }
+  }
+}
+ORDER BY ?round ?provider

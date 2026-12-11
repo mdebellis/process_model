@@ -10,6 +10,8 @@ The [Example 2 ontology proposal](Example_2_Ontology_Proposal.md) is the histori
 
 The [lifecycle implementation](Lifecycle_Implementation.md) completes the approved confirmation, reservation, plan approval and revision increment through a synthetic meals-ready-for-pickup trace. The [approved design](Confirmation_Approval_Revision_Proposal.md) records the vocabulary and evidence contracts; [Lifecycle_Results.json](Lifecycle_Results.json) contains the generated reference results. Paper writing and Camunda execution setup remain subsequent work.
 
+The [lifecycle live check report](../../validation/meal_order_lifecycle_live_checks.json) records the successful user-operated AllegroGraph run, complete reference comparison including 42 assessments, and four-row Gruff readback. Its [readback query](../../validation/meal_order_lifecycle_live_results.rq) and [connected graph query](../../validation/meal_order_lifecycle_live_connected_graph.rq) select the exact live run rather than the preloaded reference records.
+
 The [presentation review](Presentation_Review.md) links all three BPMN previews and connected Gruff queries and distinguishes the preserved original candidate view from the new lifecycle view.
 
 ## Scenario sources

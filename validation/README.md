@@ -2,6 +2,27 @@
 
 The repository has one ontology source: [process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). Validation records document checks on this source and the earlier stages from which it was assembled.
 
+## Meal-order lifecycle and live validation
+
+The complete source at the lifecycle increment contains **18,531 asserted triples**.
+[Lifecycle checks](meal_order_lifecycle_checks.json) record 172 passing local tests,
+three BPMN views, connected graph queries and preservation of the earlier model.
+[Lifecycle reasoning](meal_order_lifecycle_reasoning.json) confirms consistency,
+zero unsatisfiable named classes and all ten unchanged SWRL rules.
+
+The subsequent [live lifecycle report](meal_order_lifecycle_live_checks.json)
+records the user-operated AllegroGraph 9.1.0 run on 11 December 2026. The complete
+CLI result, including all 42 assessments, matches the reference; the CLI reported
+successful persistence. Separate Gruff readback returned the four expected rows
+for the exact live review decisions, allocations, ready quantities, authorization
+and readiness. The [readback query](meal_order_lifecycle_live_results.rq) and
+[connected graph query](meal_order_lifecycle_live_connected_graph.rq) select that
+run. The connected view has local topology checks, but no live layout review.
+
+The demonstration uses explicit synthetic evidence. This pilot does not exercise
+real bookings, kitchens, Camunda execution or live failure/concurrency cases.
+Earlier reports retain their historical counts and validation scope.
+
 ## Meal-order matching increment
 
 The meal-order addition contains **15,772 asserted triples** in the complete source.

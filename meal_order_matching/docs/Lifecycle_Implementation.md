@@ -57,7 +57,9 @@ python -m meal_order_matching.lifecycle_demo --agraph --output meal_order_matchi
 
 Add `--persist` to write that new synthetic run to the database. Without it, the command reads the repository and exports a local result only. Persistence reuses the existing transaction and identity-collision checks; it does not overwrite earlier results or perform any external reservation. The local output file is prepared before database writes. Inspect the reported persistence status before retrying a failed write.
 
-The new lifecycle's native-reader and persistence contracts have local tests. The earlier live AllegroGraph pilot covered the two matching rounds; this new lifecycle increment has **not yet been run on Michael's server**.
+The new lifecycle passed a user-operated run on Michael's Windows/AllegroGraph 9.1.0 environment on **11 December 2026**. After importing 2,759 lifecycle assertions, the native-client command produced the expected Round 2 rejection, Round 3 approval, 315/360/225 allocations and 900-meal synthetic readiness. The complete CLI result, including all 42 assessments, matches the reference after normalizing run identities and calculation metadata. The CLI reported successful persistence. A separate Gruff query retrieved four expected rows for the exact live run: the rejected Round 2 review and three approved Round 3 allocations with equal ready quantities, approved authorization and satisfied readiness.
+
+See the [live check report](../../validation/meal_order_lifecycle_live_checks.json), [exact-run readback query](../../validation/meal_order_lifecycle_live_results.rq), and [exact-run connected graph query](../../validation/meal_order_lifecycle_live_connected_graph.rq). The connected graph query has local topology checks; its live layout has not been reviewed. The readback confirms the selected decision, assignment, ready-report, authorization and readiness values; it does not constitute an exhaustive database export comparison. Live failure-injection, rollback and concurrent-write testing remain outside this pilot.
 
 ## Inspect and reproduce
 
@@ -79,4 +81,4 @@ python meal_order_matching/tools/export_lifecycle_increment.py --check
 python -m pytest meal_order_matching/tests
 ```
 
-The three descriptive BPMN files have schema, binding and bpmn-js import/visual checks. Native Camunda Implement configuration, simulation and engine testing are still the subsequent learning exercise. Paper-section drafting also remains deferred until this completed example has been reviewed.
+The three descriptive BPMN files have schema, binding and bpmn-js import/visual checks. With the lifecycle pilot and selected-record readback complete, the scoped example is ready to support paper-section drafting. Native Camunda Implement configuration, simulation and engine testing remain the subsequent learning exercise.

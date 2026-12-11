@@ -1,0 +1,257 @@
+{
+  "status": "passed",
+  "scope": "User-operated native-client lifecycle run; complete CLI result compared with the offline reference. Separate Gruff readback confirmed selected records for the exact live run.",
+  "local_date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "environment": {
+    "os": "Windows 11",
+    "server": "AllegroGraph 9.1.0",
+    "client": "agraph-python 105.4.0",
+    "repository": "meal_order_matching",
+    "graph": "default"
+  },
+  "reviewed_implementation_commit": "c570f05126e268058f64dcbbd696900df304c199",
+  "reference_ontology_sha256": "f8ad58cb3cf80883749282ff85a535fc3ce70661c796896dce3a134444e0826c",
+  "reference_report": "../meal_order_matching/docs/Lifecycle_Results.json",
+  "import": {
+    "evidence": "User-supplied WebView screenshot",
+    "file": "../meal_order_matching/lifecycle/lifecycle_additions.nt",
+    "imported_statements": 2759,
+    "post_import_repository_statements": 20025
+  },
+  "run_name": "Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+  "evaluated_at": "2026-12-11T22:27:31.488789+00:00",
+  "reported_result_sha256": "8ca40913edc5993571b8dae5dc447d1fcb0136b9089a99d333f144d3ddd1c6ca",
+  "reference_comparison": {
+    "status": "passed",
+    "normalized_fields": [
+      "run_name and its occurrences in generated identities",
+      "evaluated_at",
+      "persisted",
+      "output"
+    ],
+    "full_remaining_payload_equal": true,
+    "assessment_count": 42,
+    "mismatches": [],
+    "exact_run_offline_reproduction": "passed"
+  },
+  "reviews": [
+    {
+      "round": 2,
+      "decision": "https://in2use.com/process_model/Meal_Order_Review_Evaluation_Decision_Round_2_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+      "as_of": "2027-03-10T12:40:00+05:30",
+      "outcome": "Rejected",
+      "approved_plan": null,
+      "assessment_count": 13,
+      "assessment_result_counts": {
+        "Satisfied": 5,
+        "Unsatisfied": 3,
+        "Unknown": 5
+      }
+    },
+    {
+      "round": 3,
+      "decision": "https://in2use.com/process_model/Meal_Order_Review_Evaluation_Decision_Round_3_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+      "as_of": "2027-03-10T12:50:00+05:30",
+      "outcome": "Approved",
+      "approved_plan": "https://in2use.com/process_model/Meal_Order_Approved_Plan_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+      "assessment_count": 18,
+      "assessment_result_counts": {
+        "Satisfied": 18
+      }
+    }
+  ],
+  "approved_plan": "https://in2use.com/process_model/Meal_Order_Approved_Plan_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+  "approved_assignments": [
+    {
+      "assignment": "https://in2use.com/process_model/Meal_Order_Approved_Plan_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba_Assignment_1",
+      "candidate_assignment": "https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3",
+      "provider": "https://in2use.com/process_model/Rasoi_Collective",
+      "offer": "https://in2use.com/process_model/Rasoi_Collective_Offer_V2",
+      "quantity": 225,
+      "offer_capacity": 250,
+      "interval": {
+        "iri": "https://in2use.com/process_model/Meal_Production_Window_V1",
+        "start": "2027-03-10T15:00:00+05:30",
+        "end": "2027-03-10T18:00:00+05:30"
+      }
+    },
+    {
+      "assignment": "https://in2use.com/process_model/Meal_Order_Approved_Plan_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba_Assignment_2",
+      "candidate_assignment": "https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3",
+      "provider": "https://in2use.com/process_model/Spice_Garden",
+      "offer": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+      "quantity": 315,
+      "offer_capacity": 350,
+      "interval": {
+        "iri": "https://in2use.com/process_model/Meal_Production_Window_V1",
+        "start": "2027-03-10T15:00:00+05:30",
+        "end": "2027-03-10T18:00:00+05:30"
+      }
+    },
+    {
+      "assignment": "https://in2use.com/process_model/Meal_Order_Approved_Plan_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba_Assignment_3",
+      "candidate_assignment": "https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3",
+      "provider": "https://in2use.com/process_model/Udupi_Kitchen",
+      "offer": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+      "quantity": 360,
+      "offer_capacity": 400,
+      "interval": {
+        "iri": "https://in2use.com/process_model/Meal_Production_Window_V1",
+        "start": "2027-03-10T15:00:00+05:30",
+        "end": "2027-03-10T18:00:00+05:30"
+      }
+    }
+  ],
+  "authorization": {
+    "record": "https://in2use.com/process_model/Meal_Order_Cooking_Authorization_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+    "outcome": "Approved",
+    "issued_at": "2027-03-10T13:00:00+05:30"
+  },
+  "readiness": {
+    "record": "https://in2use.com/process_model/Meal_Order_Pickup_Readiness_Evaluation_Lifecycle_Run_20261211_222731_acbc55cce32e4c93acdc4a5bc68fb4ba",
+    "result": "Satisfied",
+    "scenario_as_of": "2027-03-10T18:00:00+05:30",
+    "ready_quantity": 900,
+    "assessment_count": 11,
+    "assessment_result_counts": {
+      "Satisfied": 11
+    },
+    "providers": [
+      {
+        "provider": "https://in2use.com/process_model/Rasoi_Collective",
+        "quantity": 225,
+        "ready_at": "2027-03-10T17:54:00+05:30"
+      },
+      {
+        "provider": "https://in2use.com/process_model/Spice_Garden",
+        "quantity": 315,
+        "ready_at": "2027-03-10T17:50:00+05:30"
+      },
+      {
+        "provider": "https://in2use.com/process_model/Udupi_Kitchen",
+        "quantity": 360,
+        "ready_at": "2027-03-10T17:52:00+05:30"
+      }
+    ]
+  },
+  "persistence": {
+    "reported": true,
+    "output": "meal_order_matching\\output\\lifecycle_agraph_1.ttl",
+    "evidence": "Complete successful CLI JSON output and returned PowerShell prompt; separate Gruff query retrieved the expected selected records."
+  },
+  "database_readback": {
+    "status": "passed",
+    "query": "meal_order_lifecycle_live_results.rq",
+    "query_checked_locally": true,
+    "columns": [
+      "round",
+      "outcome",
+      "provider",
+      "allocated",
+      "ready",
+      "authorization",
+      "readiness"
+    ],
+    "expected_rows": [
+      [
+        2,
+        "Rejected",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        3,
+        "Approved",
+        "Rasoi_Collective",
+        225,
+        225,
+        "Approved",
+        "Satisfied"
+      ],
+      [
+        3,
+        "Approved",
+        "Spice_Garden",
+        315,
+        315,
+        "Approved",
+        "Satisfied"
+      ],
+      [
+        3,
+        "Approved",
+        "Udupi_Kitchen",
+        360,
+        360,
+        "Approved",
+        "Satisfied"
+      ]
+    ],
+    "local_check_data": "Working ontology plus locally reproduced results using the reported live run identity and calculation time; not a connection to the live server",
+    "preloaded_reference_rows_returned": 0,
+    "evidence": "User-supplied Gruff query-results screenshot in response to the exact-run readback query",
+    "returned_rows": 4,
+    "matches_expected_rows": true,
+    "observed_rows": [
+      [
+        2,
+        "Rejected",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        3,
+        "Approved",
+        "Rasoi_Collective",
+        225,
+        225,
+        "Approved",
+        "Satisfied"
+      ],
+      [
+        3,
+        "Approved",
+        "Spice_Garden",
+        315,
+        315,
+        "Approved",
+        "Satisfied"
+      ],
+      [
+        3,
+        "Approved",
+        "Udupi_Kitchen",
+        360,
+        360,
+        "Approved",
+        "Satisfied"
+      ]
+    ],
+    "evidence_image_sha256": "04745b7ab1fa7651fff83ae3d16e8cbbcffa716d3b744eddf7129b4e7146e459",
+    "scope": "Selected review outcomes, approved assignment quantities, ready-report quantities, authorization and aggregate readiness; not an exhaustive export comparison of all generated assertions."
+  },
+  "connected_graph": {
+    "query": "meal_order_lifecycle_live_connected_graph.rq",
+    "checked_locally": true,
+    "live_review": "not performed; optional presentation review",
+    "triples": 64,
+    "nodes": 41,
+    "components": 1,
+    "parallel_endpoint_pairs": 0,
+    "all_triples_asserted": true
+  },
+  "limits": [
+    "The assistant has no direct connection to the user AllegroGraph server; the live result evidence is user-supplied.",
+    "Separate readback verifies the selected records; full graph equality and live connected-layout review were not established.",
+    "Synthetic provider, reservation, authorization and execution evidence; no real kitchen or booking service invoked.",
+    "Live failure-injection, rollback and concurrency checks are outside this pilot.",
+    "Camunda Implement configuration, simulation and engine execution remain deferred."
+  ]
+}
