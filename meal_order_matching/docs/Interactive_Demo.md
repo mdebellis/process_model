@@ -69,9 +69,17 @@ $env:GRAPH_TALKER_PASSWORD = $reader.GetNetworkCredential().Password
 .\.venv\Scripts\python.exe -m meal_order_matching.ui --agraph
 ```
 
-The app opens a fresh session for each submitted question. The prompt identifies the selected reference round and distinguishes missing evidence from failure. The model may receive the question and graph excerpts. Check model-generated claims against the evidence.
+### Asking follow-up questions
 
-The app uses the [GraphTalker web API](https://franz.com/agraph/support/documentation/9.1.0/graphtalker.html). It sends one `POST /stream` through the repository's AllegroGraph proxy and displays the final answer after the completion event. The Python client's optional `/eval` endpoint can remain disabled. The app sends heartbeats during a long question, then lets the instance expire. If a launch fails because the server has reached its session limit, allow unused instances time to expire. The app never retries a Claude question automatically.
+**Max iterations** starts at 25. Enter a whole number from 1 to 100 for the next question. This demo setting remains in effect as you move between rounds. The limit applies separately to each submission. Higher limits can use more Claude credit. The reply shows the iteration count when GraphTalker reports it.
+
+The first question opens a conversation. Subsequent questions in the same page can use previous queries and evidence, even after closing **Ask the graph** or changing rounds. Choose **Earlier questions** to review past exchanges. Use **New conversation** to clear the displayed history and send the next question with a fresh context. Separate tabs and page reloads start independently. The demo lets a conversation expire after ten minutes without a new question. If the session ends, include the relevant details in your next question.
+
+Try asking “Why was Round 1 deferred even though Ghost Kitchen offered 900 meals?” from Round 3. The app supplies the Round 1 records because you named the round. Then ask “What changed since the previous round?” The selected round supplies the default, so from Round 3 this compares Rounds 2 and 3. The prompt distinguishes missing evidence from failure. Check model-generated claims against the evidence.
+
+If GraphTalker reaches the limit, you can raise it and send again. GraphTalker receives a follow-up in the current conversation. It may reuse available context, but the server can discard unfinished work. The demo never automatically resends a question. Claude may receive questions and graph excerpts.
+
+The app uses the [GraphTalker web API](https://franz.com/agraph/support/documentation/9.1.0/graphtalker.html). It sends one `POST /stream` per question with `maxIterations` and `continue` and reads the final answer and iteration count. The optional `/eval` endpoint can remain disabled. Only the local server holds the instance address. The app sends heartbeats during a question and while the page waits for a follow-up. If the server reaches its process limit, allow unused instances time to expire.
 
 ## Implementation and checks
 

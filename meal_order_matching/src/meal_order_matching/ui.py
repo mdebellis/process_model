@@ -38,6 +38,11 @@ def page(data, *, agraph=False, token=None):
     source = "AllegroGraph" if agraph else "RDF/XML"
     model = dict(data, source=source, token=token,
                  nativeUrl=ui_graphtalker.native_url() if agraph else None)
+    if token:
+        model["chat"] = dict(defaultIterations=ui_graphtalker.DEFAULT_ITERATIONS,
+                             maxIterations=ui_graphtalker.MAX_ITERATIONS,
+                             heartbeatSeconds=ui_graphtalker.HEARTBEAT_SECONDS,
+                             idleSeconds=ui_graphtalker.IDLE_SECONDS)
     # The JSON is inside a script element, even in the standalone file.
     payload = json.dumps(model, allow_nan=False).replace("<", "\\u003c")
     return ((WEB / "index.html").read_text(encoding="utf-8")
@@ -52,6 +57,7 @@ def create_app(data, *, agraph=False):
     app = Flask(__name__, static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=32768, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
     token = secrets.token_urlsafe() if agraph and ui_graphtalker.configured() else None
+    chats = ui_graphtalker.Conversations()
     html = page(data, agraph=agraph, token=token)
 
     @app.after_request
@@ -66,21 +72,37 @@ def create_app(data, *, agraph=False):
     def index():
         return html
 
-    @app.post("/api/ask")
-    def ask():
+    def chat_request():
         supplied = request.headers.get("X-Meal-Session", "")
         if not token or not supplied.isascii() or not secrets.compare_digest(supplied, token):
             abort(403)
-        payload = request.get_json(silent=True)
+        return request.get_json(silent=True)
+
+    @app.post("/api/heartbeat")
+    def heartbeat():
+        payload = chat_request()
+        if not isinstance(payload, dict) or not chats.heartbeat(payload.get("conversation")):
+            return "", 410
+        return "", 204
+
+    @app.post("/api/ask")
+    def ask():
+        payload = chat_request()
         if not isinstance(payload, dict):
             return jsonify(error="Expected a question and a round."), 400
         try:
-            answer = ui_graphtalker.ask(payload.get("question"), payload.get("round"))
+            reply = chats.ask(payload.get("question"), payload.get("round"),
+                              max_iterations=payload.get("maxIterations", ui_graphtalker.DEFAULT_ITERATIONS),
+                              conversation=payload.get("conversation"),
+                              follow_up=payload.get("continue", False))
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
+        except ui_graphtalker.ConversationExpired as exc:
+            return jsonify(error=str(exc)), 410
         except RuntimeError as exc:
             return jsonify(error=str(exc)), 502
-        return jsonify(answer=answer)
+        return jsonify(answer=reply.answer, iterations=reply.iterations,
+                       limitReached=reply.limit_reached, conversation=reply.conversation)
 
     return app
 

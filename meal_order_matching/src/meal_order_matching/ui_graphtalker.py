@@ -1,4 +1,4 @@
-"""Optional, one-question GraphTalker sessions for the reference meal order.
+"""Optional, read-only GraphTalker conversations for the reference meal order.
 
 AllegroGraph permissions enforce read-only data access. The prompt only guides
 the answer. The browser link uses the browser's own login, independently.
@@ -10,10 +10,17 @@ from dataclasses import dataclass
 import json
 import os
 import re
-from threading import Event, Thread
+import secrets
+from threading import Event, Lock, Thread
+from time import monotonic
 from urllib.parse import quote, urlsplit
 
 from .graph_io import PM
+
+DEFAULT_ITERATIONS = 25
+MAX_ITERATIONS = 100
+IDLE_SECONDS = 10 * 60
+HEARTBEAT_SECONDS = 15
 
 
 @dataclass(frozen=True)
@@ -94,7 +101,7 @@ def _read_only(target: _Target, auth: tuple[str, str]) -> bool:
     )
 
 
-def _prompt(question: str, number: int) -> str:
+def _anchors(number: int) -> list[str]:
     anchors = [f"pm:Meal_Matching_Inputs_Round_{number}", f"pm:Meal_Matching_Decision_Round_{number}"]
     if number >= 2:
         anchors.extend([f"pm:Meal_Order_Review_Inputs_Round_{number}",
@@ -102,10 +109,23 @@ def _prompt(question: str, number: int) -> str:
     if number == 3:
         anchors.extend(["pm:Meal_Order_Cooking_Authorization_Lifecycle_Reference",
                         "pm:Meal_Order_Pickup_Readiness_Evaluation_Lifecycle_Reference"])
+    return anchors
+
+
+def _prompt(question: str, number: int) -> str:
+    # A user can ask about Round 1 while looking at the final plan. An explicit
+    # round takes priority over the default, including in a follow-up.
+    explicit = re.findall(r"\brounds?\s*([123])\b", question, re.I)
+    focus = int(explicit[0]) if explicit else number
+    relevant = [int(n) for n in explicit] or [focus]
+    if focus > 1 and re.search(r"\b(previous|prior|preceding|last)\s+round\b", question, re.I):
+        relevant.append(focus - 1)
+    anchors = [a for n in dict.fromkeys(relevant) for a in _anchors(n)]
     return f"""Answer from read-only SPARQL SELECT or ASK queries on the asserted default graph.
 Use PREFIX pm: <{PM}>. Start at {', '.join(anchors)}.
 Use only the canonical synthetic meal-order example, excluding separately persisted runs.
-Focus on Round {number}. Only discuss other rounds if the question explicitly asks.
+For this question default to Round {focus}. Follow explicit round references and comparisons.
+Reuse earlier evidence when applicable, keeping each round's records distinct.
 Cite the supporting records briefly. If evidence is missing, say what is unknown.
 Distinguish matching, provider responses, reservations, coordinator approval, cooking
 authorization and synthetic pickup readiness. A proposal alone establishes no commitment.
@@ -135,21 +155,25 @@ def _launch(session, target: _Target) -> str:
     return f"{target.origin}/graphtalker/{match[1]}"
 
 
-@contextmanager
-def _keep_alive(base: str, auth: tuple[str, str]):
-    """A long query can outlive a browser-less instance's idle timeout."""
+def _heartbeat(base: str, auth: tuple[str, str]) -> bool:
     import requests
 
+    try:
+        with requests.post(base + "/api/heartbeat", auth=auth, timeout=(3, 5),
+                           allow_redirects=False) as response:
+            return 200 <= response.status_code < 300
+    except requests.RequestException:
+        return False
+
+
+@contextmanager
+def _keep_alive(base: str, auth: tuple[str, str]):
+    """Keep the instance alive even while the browser waits for a long answer."""
     finished = Event()
 
     def heartbeat():
-        while not finished.wait(15):
-            try:
-                with requests.post(base + "/api/heartbeat", auth=auth, timeout=(3, 5),
-                                   allow_redirects=False) as response:
-                    if not response.ok:
-                        return
-            except requests.RequestException:
+        while not finished.wait(HEARTBEAT_SECONDS):
+            if not _heartbeat(base, auth):
                 return  # The question's own response determines success.
 
     worker = Thread(target=heartbeat, daemon=True)
@@ -177,7 +201,7 @@ def _events(lines):
             data.append(value.removeprefix(b" "))
 
 
-def _answer(lines) -> str:
+def _answer(lines) -> tuple[str, int | None]:
     """GraphTalker 2.0 sends the complete answer before context and done."""
     answer = None
     for event, data in _events(lines):
@@ -187,60 +211,142 @@ def _answer(lines) -> str:
         if event == "answer":
             answer = json.loads(data).get("text")
         if event == "done":
-            if json.loads(data).get("aborted"):
+            done = json.loads(data)
+            if done.get("aborted"):
                 raise _ServiceError("GraphTalker stopped before completing the question.")
             if not isinstance(answer, str) or not answer.strip():
                 raise _ServiceError("GraphTalker finished without an answer. "
                                     "Try a more specific question.")
-            return answer.strip()
+            count = done.get("iterations")
+            return answer.strip(), count if type(count) is int and count >= 0 else None
     raise _ServiceError("GraphTalker’s stream ended without a completion event.")
 
 
-def ask(question: str, round_number: int) -> str:
-    """Ask one independent question using a dedicated AllegroGraph account."""
-    if type(round_number) is not int or round_number not in (1, 2, 3):
-        raise ValueError("Choose round 1, 2 or 3.")
-    if not isinstance(question, str) or not question.strip() or len(question) > 2000:
-        raise ValueError("Enter a question of up to 2,000 characters.")
-    target, auth = _target(), _credentials()
-    if not target or not auth:
-        raise RuntimeError("Set a repository and separate read-only GraphTalker credentials.")
-    try:
-        import requests
-    except ImportError:
-        raise RuntimeError("Install the meal_order_matching[ui,agraph] dependencies.") from None
-    try:
-        permitted = _read_only(target, auth)
-    except Exception:
-        permitted = False
-    if not permitted:
-        raise RuntimeError("Cannot verify read-only access. Check the reader’s AllegroGraph "
-                           "login and ensure it has read access and no writable catalogs.")
+@dataclass(frozen=True)
+class Reply:
+    answer: str
+    iterations: int | None
+    conversation: str
 
-    # The SDK's claude_ask and key check both depend on the optional /eval
-    # endpoint. The web interface's /stream accepts the question directly.
-    stage = "launch"
-    try:
-        with requests.Session() as session:
-            session.auth = auth
-            base = _launch(session, target)
-            stage = "question"
-            body = {"question": _prompt(question.strip(), round_number),
-                    "continue": False, "maxIterations": 10}
-            with _keep_alive(base, auth), session.post(
-                base + "/stream", json=body, stream=True, timeout=(5, 300),
-                allow_redirects=False,
-            ) as response:
-                if response.status_code != 200:
-                    raise _ServiceError(f"GraphTalker question failed (HTTP {response.status_code} "
-                                        "from /stream).")
-                stage = "response"
-                return _answer(response.iter_lines())
-    except _ServiceError:
-        raise
-    except requests.Timeout:
-        raise RuntimeError(f"GraphTalker timed out during the {stage}.") from None
-    except Exception:
-        # Provider errors and raw events can contain private prompts and credentials.
-        raise RuntimeError(f"GraphTalker {stage} failed. Try Open GraphTalker to check "
-                           "the same question directly.") from None
+    @property
+    def limit_reached(self) -> bool:
+        return self.answer.casefold().rstrip(".") == "maximum iterations reached without completion"
+
+
+@dataclass(frozen=True)
+class _Idle:
+    base: str
+    target: _Target
+    user: str
+    expires: float
+
+
+class ConversationExpired(RuntimeError):
+    """A follow-up cannot be sent with its requested context."""
+
+
+class Conversations:
+    """Per-Flask-app, short-lived references to idle GraphTalker instances.
+
+    A turn consumes its random handle and returns a new one. This prevents two
+    simultaneous questions on one instance. Never accept a proxy URL from JS
+    or retain passwords, prompts or answers in this registry.
+    """
+
+    def __init__(self):
+        self._idle: dict[str, _Idle] = {}
+        self._lock = Lock()
+
+    def _lookup(self, handle, *, take=False) -> _Idle | None:
+        if not isinstance(handle, str):
+            return None
+        with self._lock:
+            item = self._idle.pop(handle, None) if take else self._idle.get(handle)
+        return item if item and item.expires > monotonic() else None
+
+    def _remember(self, base, target, user) -> str:
+        handle = secrets.token_urlsafe(24)
+        now = monotonic()
+        with self._lock:
+            self._idle = {k: v for k, v in self._idle.items() if v.expires > now}
+            self._idle[handle] = _Idle(base, target, user, now + IDLE_SECONDS)
+        return handle
+
+    def heartbeat(self, handle) -> bool:
+        item = self._lookup(handle)
+        auth = _credentials()
+        if not item or not auth or item.user != auth[0] or item.target != _target():
+            return False
+        if _heartbeat(item.base, auth):
+            return True
+        self._lookup(handle, take=True)
+        return False
+
+    def ask(self, question: str, round_number: int, *, max_iterations=DEFAULT_ITERATIONS,
+            conversation=None, follow_up=False) -> Reply:
+        if type(round_number) is not int or round_number not in (1, 2, 3):
+            raise ValueError("Choose round 1, 2 or 3.")
+        if not isinstance(question, str) or not question.strip() or len(question) > 2000:
+            raise ValueError("Enter a question of up to 2,000 characters.")
+        if type(max_iterations) is not int or not 1 <= max_iterations <= MAX_ITERATIONS:
+            raise ValueError(f"Choose a whole number of iterations from 1 to {MAX_ITERATIONS}.")
+        if type(follow_up) is not bool or (conversation is not None and not isinstance(conversation, str)):
+            raise ValueError("Invalid conversation settings.")
+        target, auth = _target(), _credentials()
+        if not target or not auth:
+            raise RuntimeError("Set a repository and separate read-only GraphTalker credentials.")
+        try:
+            import requests
+        except ImportError:
+            raise RuntimeError("Install the meal_order_matching[ui,agraph] dependencies.") from None
+        try:
+            permitted = _read_only(target, auth)
+        except Exception:
+            permitted = False
+        if not permitted:
+            raise RuntimeError("Cannot verify read-only access. Check the reader’s AllegroGraph "
+                               "login and ensure it has read access and no writable catalogs.")
+
+        item = self._lookup(conversation, take=True)
+        if item and (item.target != target or item.user != auth[0]):
+            item = None
+        if follow_up and not item:
+            raise ConversationExpired("The conversation is no longer available. "
+                                      "Start a new conversation and include the relevant details.")
+
+        # /stream works even when AllegroGraph's optional /eval is disabled.
+        stage = "launch"
+        try:
+            with requests.Session() as session:
+                session.auth = auth
+                base = item.base if item else _launch(session, target)
+                stage = "question"
+                body = {"question": _prompt(question.strip(), round_number),
+                        "continue": follow_up, "maxIterations": max_iterations}
+                with _keep_alive(base, auth), session.post(
+                    base + "/stream", json=body, stream=True, timeout=(5, 300),
+                    allow_redirects=False,
+                ) as response:
+                    if response.status_code in (404, 410) and item:
+                        raise ConversationExpired("GraphTalker closed this session. "
+                                                  "Start a new conversation.")
+                    if response.status_code != 200:
+                        raise _ServiceError(f"GraphTalker question failed (HTTP {response.status_code} "
+                                            "from /stream).")
+                    stage = "response"
+                    text, count = _answer(response.iter_lines())
+        except (_ServiceError, ConversationExpired):
+            raise
+        except requests.Timeout:
+            raise RuntimeError(f"GraphTalker timed out during the {stage}.") from None
+        except Exception:
+            # Raw service errors may contain private prompts or credentials.
+            raise RuntimeError(f"GraphTalker {stage} failed. Try Open GraphTalker to check "
+                               "the same question directly.") from None
+
+        return Reply(text, count, self._remember(base, target, auth[0]))
+
+
+def ask(question: str, round_number: int, *, max_iterations=DEFAULT_ITERATIONS) -> str:
+    """Ask a standalone question. Use Conversations for multi-turn interactions."""
+    return Conversations().ask(question, round_number, max_iterations=max_iterations).answer

@@ -7,13 +7,13 @@
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
-button,select,textarea,a{font:inherit;color:inherit}
+button,select,textarea,input,a{font:inherit;color:inherit}
 button,summary,select{cursor:pointer}
 button{background:none;border:0;padding:0}
 button:disabled{opacity:.4;cursor:default}
 button, a{touch-action:manipulation}
 a{text-decoration:none}
-button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #329278;outline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #329278;outline-offset:3px}
 h1,h2,h3{line-height:1.23;letter-spacing:-.035em;font-weight:650}
 h1{font-size:clamp(26px,2.5vw,36px);margin:5px 0 9px}
 h2{font-size:20px}
@@ -170,7 +170,19 @@ label{display:block;font-size:14px;font-weight:600}
 .feedback{color:var(--green);font-weight:600;font-size:14px}
 .questions{display:grid;gap:6px}
 .questions button{border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-align:left;font-size:14px;gap:10px}
-#answer p,#reply{white-space:pre-line;margin:8px 0;line-height:1.55}
+#answer p,#reply,#earlier div{white-space:pre-line;margin:8px 0;line-height:1.55}
+.chat-heading,.chat-settings{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.chat-heading{justify-content:space-between}
+#content .chat-heading h3{margin:0}
+#content .chat-help{font-size:14px;margin-top:7px}
+.chat-settings{background:var(--paper);border-radius:9px;padding:10px 13px}
+.chat-settings small{flex:1 0 160px;line-height:1.35}
+#iterations{font-weight:600;width:74px;border:1px solid #bdcfc3;border-radius:7px;padding:5px 7px}
+#content #iterations{margin:0}
+#chat-status:empty,.feedback:empty{display:none}
+#chat-status,#reply.limited{color:#704600;background:#fff5dc;border-radius:9px;padding:12px 14px;font-size:14px}
+#earlier div{max-height:220px;overflow:auto;padding:0 12px;border-left:3px solid var(--line)}
+#reply:empty{display:none}
 hr{border:0;border-top:1px solid var(--line)}
 @media(max-width:1190px){
   .wrap{width:96%}

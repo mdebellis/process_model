@@ -333,6 +333,80 @@ function guided(r) {
     "\nThese are synthetic reports.",r.readiness.reports.map(t=>t.iri)]);
   return items;
 }
+// Keep the handle and display history in this page only. The server owns the
+// proxy address. Each successful turn replaces the handle used by the last one.
+const chat = {limit:data.chat?.defaultIterations, handle:null, turns:[], drafts:{},
+  pending:null, notice:"", timer:null, until:0};
+const chatHeaders = {"Content-Type":"application/json","X-Meal-Session":data.token};
+function expireChat(message) {
+  clearTimeout(chat.timer);
+  chat.handle = null;
+  chat.notice = message + " The next question starts a new conversation.";
+  paintChat();
+}
+function scheduleHeartbeat() {
+  clearTimeout(chat.timer);
+  const handle = chat.handle;
+  if (!handle || chat.pending) return;
+  chat.timer = setTimeout(async () => {
+    if (handle !== chat.handle || chat.pending) return;
+    let active = false;
+    if (Date.now() < chat.until) {
+      try {
+        const response = await fetch("/api/heartbeat", {method:"POST", headers:chatHeaders,
+          body:JSON.stringify({conversation:handle})});
+        active = response.ok;
+      } catch { /* A follow-up needs a known live instance. */ }
+    }
+    if (handle !== chat.handle || chat.pending) return;
+    if (active) scheduleHeartbeat();
+    else expireChat("GraphTalker’s session has ended.");
+  }, data.chat.heartbeatSeconds * 1000);
+}
+function questionRound(question, selectedRound) {
+  const named = question.match(/\brounds?\s*([123])\b/i);
+  return named ? rounds[Number(named[1])-1] : selectedRound;
+}
+function turnText(turn, latest = false) {
+  const usage = turn.count == null ? `Limit ${turn.limit}` : `${turn.count} of ${turn.limit} iterations`;
+  let answer = turn.answer;
+  if (turn.limited) {
+    answer = `GraphTalker reached the ${turn.limit}-iteration limit.`;
+    if (latest && chat.handle) answer += turn.limit < data.chat.maxIterations
+      ? " Increase Max iterations and send again to continue with the available context."
+      : " Try a narrower follow-up question.";
+  }
+  return `${turn.question}\n\n${answer}\n\nGraphTalker · Round ${turn.round} · ${usage}`;
+}
+function paintChat() {
+  const button = $('[data-action="send"]');
+  if (!button) return;
+  const busy = Boolean(chat.pending);
+  button.disabled = busy;
+  $("#iterations").disabled = busy;
+  $('[data-action="fresh"]').disabled = busy || (!chat.turns.length && !chat.notice);
+  const last = chat.turns.at(-1);
+  const earlier = chat.turns.slice(0,-1);
+  $("#earlier").hidden = !earlier.length;
+  $("#earlier summary").textContent = `Earlier questions (${earlier.length})`;
+  $("#earlier div").textContent = earlier.map(turn => turnText(turn)).join("\n\n");
+  $("#chat-status").textContent = chat.notice;
+  $("#reply").classList.toggle("limited", Boolean(last?.limited && !busy));
+  $("#reply").textContent = busy ? `Waiting for GraphTalker… Up to ${chat.pending.limit} iterations.`
+    : last ? turnText(last, true) : "";
+}
+function newConversation() {
+  if (chat.pending) return;
+  // Reuse a live instance with continue=false on the next submission.
+  chat.turns = [];
+  chat.notice = "";
+  chat.drafts = {};
+  $("#answer").replaceChildren();
+  $(".feedback").textContent = "";
+  paintChat();
+  $("#question").focus();
+  $("#question").select();
+}
 function openAsk(r) {
   const answers = guided(r);
   const live = Boolean(data.token);
@@ -340,9 +414,15 @@ function openAsk(r) {
     <h3>Guided questions</h3><p>Explore answers calculated from this snapshot.</p>
     <div class="questions">${answers.map(([q],i)=>`<button data-q="${i}">${esc(q)} ${icon("chevron")}</button>`).join("")}</div>
     <div id="answer" aria-live="polite"></div>
-    <hr><h3>GraphTalker</h3>
-    <p>${live ? "Each question starts a new session. Sending may share your question and graph excerpts with Claude." :
-      "Copy a question with its round context, then paste it into GraphTalker in AllegroGraph. This view sends nothing."}</p>
+    <hr>${live ? `<div class="chat-heading"><h3>GraphTalker</h3>
+      <button class="link" data-action="fresh">${icon("reset")} New conversation</button></div>
+      <p class="chat-help">Follow-ups share context across rounds. Claude may receive your questions and graph excerpts.</p>
+      <div class="chat-settings"><label for="iterations">Max iterations</label>
+      <input id="iterations" type="number" step="1" min="1" max="${data.chat.maxIterations}" value="${chat.limit}" required aria-describedby="iteration-note">
+      <small id="iteration-note">Higher limits can use more Claude credit.</small></div>
+      <details id="earlier" hidden><summary></summary><div></div></details>
+      <div id="chat-status" role="status"></div>` :
+      `<h3>GraphTalker</h3><p>Copy a question with its round context, then paste it into GraphTalker in AllegroGraph. This view sends nothing.</p>`}
     <label for="question">Your question</label>
     <textarea id="question" maxlength="2000" rows="3" placeholder="Which records support the decision?"></textarea>
     <div class="actions">${live ? `<button class="btn primary" data-action="send">Ask GraphTalker ${icon("right")}</button>`:""}
@@ -350,11 +430,19 @@ function openAsk(r) {
     ${data.nativeUrl ? `<a class="btn" href="${esc(data.nativeUrl)}" target="_blank" rel="noopener noreferrer">Open GraphTalker ${icon("external")}</a>`:""}
     <span class="feedback" role="status"></span></div>
     <div id="reply" role="status"></div>`);
-  $("#question").value = answers[0][0];
+  const input = $("#question");
+  input.value = chat.drafts[r.round] ?? answers[0][0];
+  input.oninput = () => { chat.drafts[r.round] = input.value; };
+  if (live) {
+    $("#iterations").oninput = event => {
+      if (event.target.validity.valid) chat.limit = event.target.valueAsNumber;
+    };
+    paintChat();
+  }
   document.querySelectorAll("[data-q]").forEach(button => button.onclick = () => {
     const [q,answer,evidence] = answers[Number(button.dataset.q)];
     $("#answer").innerHTML = `<section class="note"><b>${esc(q)}</b><p>${esc(answer)}</p>${records("Supporting records", evidence)}</section>`;
-    $("#question").value = q;
+    chat.drafts[r.round] = input.value = q;
     $(".feedback").textContent = "";
   });
 }
@@ -363,20 +451,46 @@ async function askGraph(r, send) {
   const feedback = $(".feedback");
   feedback.textContent = "";
   if (!question) { feedback.textContent = "Enter a question first."; $("#question").focus(); return; }
+  const focus = questionRound(question, r);
   if (!send) {
-    const context = `Use read-only SPARQL on the synthetic meal-order reference example, Round ${r.round}. Start at <${r.snapshot}>. Distinguish matching from review, authorization and pickup readiness. Cite evidence, distinguish missing from failed checks, and verify dateTime offsets with TIMEZONE().\n\n`;
+    const context = `Use read-only SPARQL on the synthetic meal-order reference example. Default to Round ${focus.round} and follow explicit comparisons. Start at <${focus.snapshot}>. Distinguish matching from review, authorization and pickup readiness. Cite evidence, distinguish missing from failed checks, and verify dateTime offsets with TIMEZONE().\n\n`;
     return copyText(context+question,feedback);
   }
-  const button = $('[data-action="send"]'), reply = $("#reply");
-  button.disabled = true;
-  reply.textContent = "Waiting for GraphTalker…";
+  if (chat.pending || !$("#iterations").reportValidity()) return;
+  const limit = $("#iterations").valueAsNumber;
+  const continuing = Boolean(chat.handle && chat.turns.length);
+  clearTimeout(chat.timer);
+  chat.limit = limit;
+  chat.notice = "";
+  chat.pending = {limit};
+  paintChat();
   try {
-    const res = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json","X-Meal-Session":data.token},
-      body:JSON.stringify({question,round:r.round})});
+    const res = await fetch("/api/ask", {method:"POST", headers:chatHeaders,
+      body:JSON.stringify({question,round:r.round, maxIterations:limit,
+        conversation:chat.handle, continue:continuing})});
+    if (res.status === 403) {
+      expireChat("Refresh this page to reconnect to the local server.");
+      return;
+    }
     const result = await res.json();
-    reply.textContent = res.ok ? `GraphTalker · ${question}\n\n${result.answer}` : result.error;
-  } catch { reply.textContent = "Could not reach GraphTalker. Check the local server or copy the prompt."; }
-  finally { button.disabled = false; reply.scrollIntoView({block:"nearest"}); }
+    if (!res.ok) {
+      if (res.status === 400) chat.notice = result.error;
+      else expireChat(result.error);
+      return;
+    }
+    if (!continuing) chat.turns = [];
+    chat.handle = result.conversation;
+    chat.until = Date.now() + data.chat.idleSeconds * 1000;
+    chat.turns.push({question, round:focus.round, limit, answer:result.answer, count:result.iterations,
+                     limited:result.limitReached});
+  } catch {
+    expireChat("Could not reach the local server. Check that the demo is running.");
+  } finally {
+    chat.pending = null;
+    scheduleHeartbeat();
+    paintChat();
+    if (dialog.open) $(chat.notice ? "#chat-status" : "#reply")?.scrollIntoView({block:"nearest"});
+  }
 }
 
 document.addEventListener("click", event => {
@@ -400,6 +514,7 @@ document.addEventListener("click", event => {
     case "copy": copyText(activeQuery.text, $(".feedback")); break;
     case "download": download(); break;
     case "ask": openAsk(r); break;
+    case "fresh": newConversation(); break;
     case "send": case "prompt": askGraph(r, action==="send"); break;
     case "close": dialog.close(); break;
   }

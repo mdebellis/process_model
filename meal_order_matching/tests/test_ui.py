@@ -82,12 +82,32 @@ def test_agraph_question_requires_session_and_valid_request(configured, monkeypa
     assert client.post("/api/ask", headers=headers, json=[]).status_code == 400
     assert client.post("/api/ask", headers=headers, json={"round": 1}).status_code == 400
     assert client.post("/api/ask", headers=headers, json=dict(question, round=4)).status_code == 400
-    monkeypatch.setattr(ui.ui_graphtalker, "ask", lambda q, n: f"Round {n} · {q}")
-    assert client.post("/api/ask", headers=headers, json=question).json == {
-        "answer": "Round 3 · Which kitchens?"}
+    for bad in ({"maxIterations": 0}, {"maxIterations": "35"}, {"continue": "true"}, {"conversation": []}):
+        assert client.post("/api/ask", headers=headers, json=question | bad).status_code == 400
+    assert client.post("/api/heartbeat", json={}).status_code == 403
+    assert client.post("/api/heartbeat", headers=headers, json={}).status_code == 410
+    calls = []
 
-    def unavailable(*_):
+    def answer(self, q, n, **options):
+        calls.append(options)
+        return ui.ui_graphtalker.Reply(f"Round {n} · {q}", 14, "handle")
+
+    monkeypatch.setattr(ui.ui_graphtalker.Conversations, "ask", answer)
+    assert client.post("/api/ask", headers=headers, json=question).json == {
+        "answer": "Round 3 · Which kitchens?", "iterations": 14,
+        "conversation": "handle", "limitReached": False}
+    assert calls == [dict(max_iterations=25, conversation=None, follow_up=False)]
+    followup = question | {"conversation": "handle", "continue": True, "maxIterations": 40}
+    assert client.post("/api/ask", headers=headers, json=followup).status_code == 200
+    assert calls[-1] == dict(max_iterations=40, conversation="handle", follow_up=True)
+    monkeypatch.setattr(ui.ui_graphtalker.Conversations, "heartbeat", lambda self, h: h == "handle")
+    assert client.post("/api/heartbeat", headers=headers, json={"conversation": "handle"}).status_code == 204
+
+    def unavailable(*args, **options):
+        if options["follow_up"]:
+            raise ui.ui_graphtalker.ConversationExpired("Conversation expired.")
         raise RuntimeError("GraphTalker unavailable.")
-    monkeypatch.setattr(ui.ui_graphtalker, "ask", unavailable)
+    monkeypatch.setattr(ui.ui_graphtalker.Conversations, "ask", unavailable)
     failure = client.post("/api/ask", headers=headers, json=question)
     assert failure.status_code == 502 and failure.json["error"] == "GraphTalker unavailable."
+    assert client.post("/api/ask", headers=headers, json=followup).status_code == 410
