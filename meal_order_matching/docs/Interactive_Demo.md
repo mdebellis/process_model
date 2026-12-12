@@ -58,9 +58,9 @@ Open the new file in a browser with JavaScript enabled. Everything needed to rep
 
 The in-app **Ask GraphTalker** button appears in `--agraph` mode when the two additional settings below are present and the user differs from `AGRAPH_USER`. Without them, guided answers, prompt copying and the native browser link remain available.
 
-1. Use an AllegroGraph installation with GraphTalker and Claude configured on the server. The client integration was developed against `agraph-python` 105.4.0. If the existing CLI uses an older client without GraphTalker support, install `python -m pip install "agraph-python>=105.4,<106"` in the same virtual environment.
-2. Give a dedicated non-administrator account read access to the meal repository and no write grants in any catalog. GraphTalker can issue updates under the permissions of its account. The app checks [catalog access](https://franz.com/agraph/support/documentation/9.1.0/http-reference.html) before sending each question and declines to send if it cannot verify read-only access. The native browser link is independent of this check.
-3. In PowerShell set the dedicated credentials for the current session, then start or restart the application.
+1. Give a dedicated non-administrator account read access to the meal repository and no write grants in any catalog. GraphTalker can issue updates under the permissions of its account. The app checks [catalog access](https://franz.com/agraph/support/documentation/9.1.0/http-reference.html) before sending each question and declines to send if it cannot verify read-only access. The native browser link is independent of this check.
+2. Sign into WebView as that reader and open GraphTalker on the meal repository. If it requests an Anthropic API key, configure it there. Choosing **User** makes it available to new sessions for this reader and repository. A key saved only for **Session** expires with that instance.
+3. In PowerShell enter the reader's **AllegroGraph password** at the prompt. Keep the Anthropic API key in GraphTalker. Start or restart the application and refresh the browser page.
 
 ```powershell
 $reader = Get-Credential -Message "AllegroGraph read-only account"
@@ -69,7 +69,9 @@ $env:GRAPH_TALKER_PASSWORD = $reader.GetNetworkCredential().Password
 .\.venv\Scripts\python.exe -m meal_order_matching.ui --agraph
 ```
 
-The app opens a fresh session for each submitted question. The prompt identifies the selected reference round and distinguishes missing evidence from failure. The model may receive the question and graph excerpts. Check model-generated claims against the evidence. See [Franz's GraphTalker documentation](https://franz.com/agraph/support/documentation/9.1.0/graphtalker.html).
+The app opens a fresh session for each submitted question. The prompt identifies the selected reference round and distinguishes missing evidence from failure. The model may receive the question and graph excerpts. Check model-generated claims against the evidence.
+
+The app uses the [GraphTalker web API](https://franz.com/agraph/support/documentation/9.1.0/graphtalker.html). It sends one `POST /stream` through the repository's AllegroGraph proxy and displays the final answer after the completion event. The Python client's optional `/eval` endpoint can remain disabled. The app sends heartbeats during a long question, then lets the instance expire. If a launch fails because the server has reached its session limit, allow unused instances time to expire. The app never retries a Claude question automatically.
 
 ## Implementation and checks
 
