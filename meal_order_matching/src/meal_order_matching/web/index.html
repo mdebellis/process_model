@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Meal order matching · Collaboration Design Method</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#10493e"/>
+        <path d="M9 21H31Q29 31 20 31T9 21" fill="#c2e9b2"/>
+        <path d="M20 10V21M12 15L20 21 28 15" stroke="#fff" fill="none" stroke-width="1.6"/>
+        <g fill="#fff"><circle cx="12" cy="15" r="3"/><circle cx="28" cy="15" r="3"/></g>
+        <circle cx="20" cy="10" r="3" fill="#ffc077"/>
+      </svg>
+      <span>Meal order matching</span>
+    </div>
+    <nav aria-label="Knowledge graph tools">
+      <button class="btn" data-action="queries"><span data-icon="code"></span>SPARQL queries</button>
+      <button class="btn" data-action="ask"><span data-icon="chat"></span>Ask the graph</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="order" aria-label="Meal order">
+    <svg class="thali" viewBox="0 0 166 141" role="img" aria-label="Illustration of a vegetarian thali">
+      <defs>
+        <pattern id="cloth" width="11" height="11" patternUnits="userSpaceOnUse">
+          <rect width="11" height="11" fill="#ebac73"/>
+          <path d="M0 3H11M3 0V11" stroke-width="4" stroke="#fff5dc" opacity=".52"/>
+        </pattern>
+        <pattern id="rice" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M2 1l1 3M6 7l2 -2M1 8l3 1" stroke="#ead7ab" stroke-width="1.2" stroke-linecap="round"/>
+        </pattern>
+        <g id="bowl">
+          <circle cy="2.5" r="19" fill="#173d39" opacity=".38"/>
+          <circle r="18.5" fill="#fffcf0"/>
+          <circle r="16.7" fill="#c6c8aa"/>
+          <circle r="15.6" fill="currentColor"/>
+          <path d="M-10 -7q3 -5 10 -5" fill="none" stroke="#fff5dd" stroke-width="2" opacity=".48" stroke-linecap="round"/>
+        </g>
+        <g id="herb" fill="#458451">
+          <ellipse cx="-3" cy="-3" rx="2.7" ry="6" transform="rotate(-35 -3 -3)"/>
+          <ellipse cx="3" cy="-3" rx="2.7" ry="5" transform="rotate(36 3 -3)"/>
+          <path d="M0 0Q0 5 5 7" stroke="#458451" fill="none"/>
+        </g>
+      </defs>
+      <rect x="25" y="19" width="111" height="101" rx="4" transform="rotate(-15 80 69)" fill="url(#cloth)"/>
+      <path d="M116 44Q128 23 153 26Q150 43 116 44M120 46Q146 40 152 54Q132 61 120 46" fill="#679461"/>
+      <path d="M34 92Q25 116 4 113Q5 98 34 92M31 90Q16 95 7 79Q25 74 31 90" fill="#357052"/>
+      <circle cx="81" cy="73" r="62" fill="#15342c" opacity=".13"/>
+      <circle cx="81" cy="69" r="61" fill="#d5ded2" stroke="#507268" stroke-width="1.7"/>
+      <circle cx="81" cy="69" r="55.8" fill="#678c80" stroke="#fff" stroke-width="3"/>
+      <circle cx="81" cy="69" r="53" fill="#50766a"/>
+      <g transform="translate(50 46)" color="#f3ac2b">
+        <use href="#bowl"/><path d="M-10 4L-5 2M4 8L8 5M-3 -6L0 -3" stroke="#b96620" stroke-width="2.5"/>
+        <use href="#herb" transform="translate(3 0) scale(.75)"/>
+      </g>
+      <g transform="translate(86 34)" color="#bf4a20">
+        <use href="#bowl"/><path d="M-8 -6h6v6h-6zM0 3h7v6h-7zM4 -6h6v5h-6z" fill="#ffb760" transform="rotate(23)"/>
+        <use href="#herb" transform="translate(-5 5) scale(.63)"/>
+      </g>
+      <g transform="translate(118 56)" color="#70a15a">
+        <use href="#bowl"/><g fill="#bada73"><circle cx="-7" cy="4" r="4"/><circle cx="2" cy="7" r="3"/><circle cx="6" cy="-4" r="4"/></g>
+        <path d="M-2 -7l3 3M7 4l3 2" stroke-width="3.5" stroke="#e78e41"/>
+      </g>
+      <g transform="translate(99 91) rotate(-10)">
+        <ellipse cy="2" rx="27" ry="23" fill="#e4d5a8"/><ellipse rx="27" ry="23" fill="#fffced"/>
+        <ellipse rx="25" ry="21" fill="url(#rice)"/><use href="#herb"/>
+      </g>
+      <g transform="translate(58 87) rotate(18)">
+        <circle cy="3" r="25" fill="#ac6b33"/><circle r="25" fill="#e3a450"/>
+        <circle cx="-4" cy="-4" r="23.5" fill="#f9d38c" stroke="#bd7836" stroke-width="1.5"/>
+        <path d="M-16 -9l3 -2M1 -14l4 2M-8 5l2 -2M9 2l2 1M-20 0l3 2M-2 14l3 -2M-5 -17l-2 -1" stroke="#cb813a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M72 53A14 14 0 0 0 91 68L72 53" fill="#f5ed9b" stroke="#73973c" stroke-width="2"/>
+    </svg>
+    <div class="order-heading">
+      <div id="date" class="overline"></div>
+      <h1 id="item"></h1>
+      <button class="link" data-action="requirements">View requirements <span data-icon="chevron"></span></button>
+    </div>
+    <div id="numbers"></div>
+  </section>
+  <section class="round-bar" aria-label="Collaboration rounds">
+    <div id="steps"></div>
+    <div class="controls">
+      <button class="btn" id="back" data-action="back" aria-label="Previous round" title="Previous round"><span data-icon="left"></span></button>
+      <button class="btn primary" id="next" data-action="next"></button>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel offers">
+      <div class="section-title">
+        <h2>Kitchen offers <span id="count"></span></h2>
+        <div class="switch" role="group" aria-label="Filter offers">
+          <button data-action="all" aria-pressed="true">All offers</button>
+          <button data-action="eligible" aria-pressed="false">Eligible only</button>
+        </div>
+      </div>
+      <div class="scroll"><table id="offer-table"></table></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section id="decision" aria-label="Round outcome"></section>
+  </div>
+  <section class="panel" id="review" hidden></section>
+  <footer><span>Collaboration Design Method &nbsp; · &nbsp; Synthetic example</span>
+    <span id="source"></span>
+  </footer>
+  <p class="sr-only" id="announce" role="status"></p>
+</main>
+<dialog id="detail" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="btn" data-action="close" aria-label="Close" autofocus><span data-icon="close"></span></button></div>
+  <div id="content"></div>
+</dialog>
+<noscript>Open the downloaded file in a browser with JavaScript enabled to explore the three rounds.</noscript>
+<script type="application/json" id="data"><!--MODEL--></script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
