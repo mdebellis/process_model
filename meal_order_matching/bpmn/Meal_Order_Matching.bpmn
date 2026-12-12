@@ -1,0 +1,326 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pm="https://in2use.com/process_model/" id="Meal_Matching_Definitions" targetNamespace="https://in2use.com/process_model/" exporter="Process Model meal-order examples" exporterVersion="1">
+  <bpmn:message id="Meal_Matching_Offer_Update_Message" name="New candidate offer or evidence snapshot available">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Offer_Update_Message_BPMN_Element"}</bpmn:documentation>
+  </bpmn:message>
+  <bpmn:process id="Meal_Matching_Process" isExecutable="false" name="Design a meal-order candidate plan">
+    <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Process_BPMN_Element","semantic_iri":"https://in2use.com/process_model/Collaboration_Design_Methodology","example_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+    <bpmn:documentation>A descriptive refinement of the collaboration design method for the two-round meal-order fixture. The Python matcher implements validation, eligibility, selection and allocation. It does not run the message/timer wait, issue confirmations or execute the catering plan. Each retry uses a distinct immutable input snapshot. The visible timer is an unconfigured deadline requirement.</bpmn:documentation>
+    <bpmn:startEvent id="Meal_Matching_Start" name="Order available">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Start_BPMN_Element"}</bpmn:documentation>
+      <bpmn:outgoing>Meal_Matching_F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Meal_Matching_Requirements" name="Instantiate goals and&#10;matching requirements">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Requirements_BPMN_Element","semantic_iri":"https://in2use.com/process_model/B2B_Decompose_Goals","example_iri":"https://in2use.com/process_model/Meal_Matching_Define_Requirements","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F01</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Meal_Matching_Input_Merge" gatewayDirection="Converging">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Input_Merge_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F02</bpmn:incoming>
+      <bpmn:incoming>Meal_Matching_F13</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F03</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Meal_Matching_Inputs" name="Capture versioned offers&#10;and evidence snapshot">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Inputs_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Matching_Capture_Inputs","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F03</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Meal_Matching_Assess" name="Validate inputs and&#10;assess offer eligibility">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Assess_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Matching_Assess_Offers","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:documentation>Missing registry or credential evidence is Unknown. An incompatible menu is Unsatisfied. Malformed structural input is reported as an error; it must not be treated as a business deferral. Error recovery is outside this descriptive successful-input view.</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F04</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Meal_Matching_Select" name="Select coalition and&#10;allocate exactly 900 meals">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Select_BPMN_Element","semantic_iri":"https://in2use.com/process_model/B2B_Assign_Subgoals_To_Suppliers","example_iri":"https://in2use.com/process_model/Meal_Matching_Select_Coalition","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F05</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F06</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Meal_Matching_Feasible" gatewayDirection="Diverging" default="Meal_Matching_F09" name="Eligible coalition&#10;available?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Feasible_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F06</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F07</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Matching_F09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Meal_Matching_Candidate" name="Build candidate cooking&#10;and pickup specification">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Candidate_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Matching_Produce_Candidate","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F07</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Matching_Proposed" name="Candidate proposed;&#10;commitments pending">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Proposed_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F08</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Meal_Matching_Defer" name="Record Deferred;&#10;retain this round&#10;and its evidence">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Defer_BPMN_Element","semantic_iri":"https://in2use.com/process_model/B2B_Define_Coordination_Mechanisms","example_iri":"https://in2use.com/process_model/Meal_Matching_Record_Deferral","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F09</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:eventBasedGateway id="Meal_Matching_Wait" gatewayDirection="Diverging" eventGatewayType="Exclusive" instantiate="false" name="New inputs or&#10;matching deadline?">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Wait_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F10</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F11</bpmn:outgoing>
+      <bpmn:outgoing>Meal_Matching_F12</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Meal_Matching_New_Inputs" name="New inputs available">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_New_Inputs_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F11</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F13</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Meal_Matching_New_Inputs_Message_Definition" messageRef="Meal_Matching_Offer_Update_Message">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_New_Inputs_Message_Definition_BPMN_Element"}</bpmn:documentation>
+      </bpmn:messageEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Meal_Matching_Deadline" name="Matching deadline">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Deadline_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F12</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F14</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Meal_Matching_Deadline_Timer">
+        <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Deadline_Timer_BPMN_Element"}</bpmn:documentation>
+        <bpmn:documentation>A future application must supply the matching deadline and implement the timer. This example does not claim a running subscription.</bpmn:documentation>
+        <bpmn:timeDate id="Meal_Matching_Deadline_Time" xsi:type="bpmn:tFormalExpression">matching_deadline<bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Deadline_Time_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Symbolic deadline; no fixture date or timer is executed by this model.</bpmn:documentation></bpmn:timeDate>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Meal_Matching_Close" name="Record unmatched demand&#10;and notify the requester">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Close_BPMN_Element","example_iri":"https://in2use.com/process_model/Meal_Matching_Close_Unmatched","context_iri":"https://in2use.com/process_model/Meal_Order_Matching_Plan","example_scope":"Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F14</bpmn:incoming>
+      <bpmn:outgoing>Meal_Matching_F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Meal_Matching_Unmatched" name="No candidate by&#10;the deadline">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Unmatched_BPMN_Element"}</bpmn:documentation>
+      <bpmn:incoming>Meal_Matching_F15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Meal_Matching_F01" sourceRef="Meal_Matching_Start" targetRef="Meal_Matching_Requirements">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F01_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F02" sourceRef="Meal_Matching_Requirements" targetRef="Meal_Matching_Input_Merge">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F02_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F03" sourceRef="Meal_Matching_Input_Merge" targetRef="Meal_Matching_Inputs">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F03_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F04" sourceRef="Meal_Matching_Inputs" targetRef="Meal_Matching_Assess">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F04_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F05" sourceRef="Meal_Matching_Assess" targetRef="Meal_Matching_Select">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F05_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F06" sourceRef="Meal_Matching_Select" targetRef="Meal_Matching_Feasible">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F06_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F07" sourceRef="Meal_Matching_Feasible" targetRef="Meal_Matching_Candidate" name="Yes">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F07_BPMN_Element"}</bpmn:documentation>
+      <bpmn:conditionExpression id="Meal_Matching_F07_Condition" xsi:type="bpmn:tFormalExpression">eligible_coalition_available<bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F07_Condition_BPMN_Element"}</bpmn:documentation><bpmn:documentation>Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment.</bpmn:documentation></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F08" sourceRef="Meal_Matching_Candidate" targetRef="Meal_Matching_Proposed">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F08_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F09" sourceRef="Meal_Matching_Feasible" targetRef="Meal_Matching_Defer" name="No eligible coalition">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F09_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F10" sourceRef="Meal_Matching_Defer" targetRef="Meal_Matching_Wait">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F10_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F11" sourceRef="Meal_Matching_Wait" targetRef="Meal_Matching_New_Inputs">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F11_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F12" sourceRef="Meal_Matching_Wait" targetRef="Meal_Matching_Deadline">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F12_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F13" sourceRef="Meal_Matching_New_Inputs" targetRef="Meal_Matching_Input_Merge">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F13_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F14" sourceRef="Meal_Matching_Deadline" targetRef="Meal_Matching_Close">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F14_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Meal_Matching_F15" sourceRef="Meal_Matching_Close" targetRef="Meal_Matching_Unmatched">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_F15_BPMN_Element"}</bpmn:documentation>
+    </bpmn:sequenceFlow>
+    <bpmn:textAnnotation id="Meal_Matching_Scope">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Scope_BPMN_Element"}</bpmn:documentation>
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Meal_Matching_Process"}</bpmn:documentation>
+      <bpmn:text>Comment: 900 meals; eligible declared capacity at least 990; at most three providers.
+Round 1: 750 eligible capacity, Deferred. Round 2: 1,050, Proposed.
+The input fixture, method and candidate operational plan have separate identities.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Meal_Matching_Pending">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Pending_BPMN_Element"}</bpmn:documentation>
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Meal_Matching_Candidate"}</bpmn:documentation>
+      <bpmn:text>Comment: Candidate selection does not approve the specification, reserve capacity, confirm providers or authorize cooking.
+See the separate collaboration model for those planned gates.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Meal_Matching_Pending_Association" sourceRef="Meal_Matching_Candidate" targetRef="Meal_Matching_Pending" associationDirection="None">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Pending_Association_BPMN_Element"}</bpmn:documentation>
+    </bpmn:association>
+    <bpmn:textAnnotation id="Meal_Matching_Waiting">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Waiting_BPMN_Element"}</bpmn:documentation>
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-annotations/1","kind":"Comment","target_id":"Meal_Matching_Wait"}</bpmn:documentation>
+      <bpmn:text>Comment: The message/timer race specifies intended behavior.
+The local CLI reproduces the two rounds from explicit snapshots; it does not run this wait.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Meal_Matching_Waiting_Association" sourceRef="Meal_Matching_Wait" targetRef="Meal_Matching_Waiting" associationDirection="None">
+      <bpmn:documentation textFormat="application/json">{"profile":"https://in2use.com/process_model/bpmn-mapping/1","representation_iri":"https://in2use.com/process_model/Meal_Matching_Waiting_Association_BPMN_Element"}</bpmn:documentation>
+    </bpmn:association>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Meal_Matching_Diagram">
+    <bpmndi:BPMNPlane id="Meal_Matching_Plane" bpmnElement="Meal_Matching_Process">
+      <bpmndi:BPMNShape id="Meal_Matching_Start_Shape" bpmnElement="Meal_Matching_Start">
+        <dc:Bounds x="70" y="145" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="15" y="187" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Requirements_Shape" bpmnElement="Meal_Matching_Requirements">
+        <dc:Bounds x="160" y="120" width="170" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Input_Merge_Shape" bpmnElement="Meal_Matching_Input_Merge" isMarkerVisible="true">
+        <dc:Bounds x="390" y="138" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Inputs_Shape" bpmnElement="Meal_Matching_Inputs">
+        <dc:Bounds x="500" y="120" width="170" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Assess_Shape" bpmnElement="Meal_Matching_Assess">
+        <dc:Bounds x="730" y="120" width="170" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Select_Shape" bpmnElement="Meal_Matching_Select">
+        <dc:Bounds x="960" y="120" width="180" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Feasible_Shape" bpmnElement="Meal_Matching_Feasible" isMarkerVisible="true">
+        <dc:Bounds x="1210" y="138" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1250" y="205" width="160" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Candidate_Shape" bpmnElement="Meal_Matching_Candidate">
+        <dc:Bounds x="1330" y="120" width="190" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Proposed_Shape" bpmnElement="Meal_Matching_Proposed">
+        <dc:Bounds x="1590" y="145" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1535" y="187" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Defer_Shape" bpmnElement="Meal_Matching_Defer">
+        <dc:Bounds x="1150" y="340" width="180" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Wait_Shape" bpmnElement="Meal_Matching_Wait" isMarkerVisible="true">
+        <dc:Bounds x="1400" y="360" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1345" y="315" width="160" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_New_Inputs_Shape" bpmnElement="Meal_Matching_New_Inputs">
+        <dc:Bounds x="1250" y="560" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1195" y="602" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Deadline_Shape" bpmnElement="Meal_Matching_Deadline">
+        <dc:Bounds x="1580" y="560" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1525" y="602" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Close_Shape" bpmnElement="Meal_Matching_Close">
+        <dc:Bounds x="1690" y="540" width="190" height="85"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Unmatched_Shape" bpmnElement="Meal_Matching_Unmatched">
+        <dc:Bounds x="1950" y="565" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1895" y="607" width="146" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Scope_Shape" bpmnElement="Meal_Matching_Scope">
+        <dc:Bounds x="150" y="300" width="650" height="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Pending_Shape" bpmnElement="Meal_Matching_Pending">
+        <dc:Bounds x="1510" y="280" width="510" height="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Meal_Matching_Waiting_Shape" bpmnElement="Meal_Matching_Waiting">
+        <dc:Bounds x="800" y="680" width="730" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Meal_Matching_F01_Edge" bpmnElement="Meal_Matching_F01">
+        <di:waypoint x="106" y="163.0"/>
+        <di:waypoint x="160" y="162.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F02_Edge" bpmnElement="Meal_Matching_F02">
+        <di:waypoint x="330" y="162.5"/>
+        <di:waypoint x="390" y="163.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F03_Edge" bpmnElement="Meal_Matching_F03">
+        <di:waypoint x="440" y="163.0"/>
+        <di:waypoint x="500" y="162.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F04_Edge" bpmnElement="Meal_Matching_F04">
+        <di:waypoint x="670" y="162.5"/>
+        <di:waypoint x="730" y="162.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F05_Edge" bpmnElement="Meal_Matching_F05">
+        <di:waypoint x="900" y="162.5"/>
+        <di:waypoint x="960" y="162.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F06_Edge" bpmnElement="Meal_Matching_F06">
+        <di:waypoint x="1140" y="162.5"/>
+        <di:waypoint x="1210" y="163.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F07_Edge" bpmnElement="Meal_Matching_F07">
+        <di:waypoint x="1260" y="163.0"/>
+        <di:waypoint x="1330" y="162.5"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1270" y="130" width="40" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F08_Edge" bpmnElement="Meal_Matching_F08">
+        <di:waypoint x="1520" y="162.5"/>
+        <di:waypoint x="1590" y="163.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F09_Edge" bpmnElement="Meal_Matching_F09">
+        <di:waypoint x="1235" y="188"/>
+        <di:waypoint x="1235" y="340"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1250" y="260" width="145" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F10_Edge" bpmnElement="Meal_Matching_F10">
+        <di:waypoint x="1330" y="385"/>
+        <di:waypoint x="1400" y="385"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F11_Edge" bpmnElement="Meal_Matching_F11">
+        <di:waypoint x="1425" y="410"/>
+        <di:waypoint x="1425" y="480"/>
+        <di:waypoint x="1268" y="480"/>
+        <di:waypoint x="1268" y="560"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F12_Edge" bpmnElement="Meal_Matching_F12">
+        <di:waypoint x="1450" y="385"/>
+        <di:waypoint x="1598" y="385"/>
+        <di:waypoint x="1598" y="560"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F13_Edge" bpmnElement="Meal_Matching_F13">
+        <di:waypoint x="1250" y="578"/>
+        <di:waypoint x="850" y="578"/>
+        <di:waypoint x="850" y="260"/>
+        <di:waypoint x="415" y="260"/>
+        <di:waypoint x="415" y="188"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F14_Edge" bpmnElement="Meal_Matching_F14">
+        <di:waypoint x="1616" y="578"/>
+        <di:waypoint x="1690" y="578"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_F15_Edge" bpmnElement="Meal_Matching_F15">
+        <di:waypoint x="1880" y="582.5"/>
+        <di:waypoint x="1950" y="583"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_Pending_Association_Edge" bpmnElement="Meal_Matching_Pending_Association">
+        <di:waypoint x="1450" y="205"/>
+        <di:waypoint x="1450" y="250"/>
+        <di:waypoint x="1510" y="310"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Meal_Matching_Waiting_Association_Edge" bpmnElement="Meal_Matching_Waiting_Association">
+        <di:waypoint x="1425" y="410"/>
+        <di:waypoint x="1490" y="450"/>
+        <di:waypoint x="1490" y="680"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

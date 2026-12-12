@@ -1,0 +1,27 @@
+{
+  "renderer": "bpmn-js",
+  "version": "18.33.1",
+  "models": [
+    {
+      "file": "Meal_Order_Matching.bpmn",
+      "sha256": "5b19c7d295133024734b86dfb022bc85880112c96def37c79ae7efd84d6bf399",
+      "warnings": [],
+      "width": 2036,
+      "height": 645
+    },
+    {
+      "file": "Meal_Order_Collaboration.bpmn",
+      "sha256": "6e067a1bcf584532a9aa08d969e69befb7eb8ff3976e89aa4020a8cd27d82ce3",
+      "warnings": [],
+      "width": 2020,
+      "height": 1250
+    },
+    {
+      "file": "Meal_Order_Lifecycle.bpmn",
+      "sha256": "016ab0457be2f25a346b8f53112db246aca341f0f4ad6585e0e21f440b92f3a4",
+      "warnings": [],
+      "width": 1755,
+      "height": 945
+    }
+  ]
+}

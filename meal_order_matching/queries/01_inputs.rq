@@ -1,0 +1,40 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Edit VALUES to inspect one or both immutable input snapshots.
+# All matches use the existing default graph. Inclusion is not eligibility.
+SELECT ?snapshot ?asOf ?offer ?provider ?capacity
+       ?offeredSpecification ?requiredSpecification
+       ?offeredProcess ?requiredProcess
+       ?availableFrom ?availableUntil ?requiredFrom ?requiredUntil
+       ?orderedQuantity ?requiredCapacity ?maximumProviders ?registrySnapshot
+WHERE {
+  VALUES ?snapshot {
+    pm:Meal_Matching_Inputs_Round_1
+    pm:Meal_Matching_Inputs_Round_2
+  }
+  ?snapshot a pm:Matching_Input_Snapshot ;
+            pm:has_as_of_time ?asOf ;
+            pm:has_matching_requirements ?requirements ;
+            pm:has_candidate_offer ?offer ;
+            pm:has_registry_snapshot ?registrySnapshot .
+  ?requirements pm:has_subject_order_line ?orderLine ;
+                pm:has_required_process_specification ?requiredProcess ;
+                pm:has_required_availability_interval ?requiredWindow ;
+                pm:has_capacity_buffer_fraction ?bufferFraction ;
+                pm:has_maximum_provider_count ?maximumProviders .
+  ?orderLine pm:has_quantity ?orderedQuantity ;
+             pm:has_item_specification ?requiredSpecification .
+  ?offer pm:has_offering_agent ?provider ;
+         pm:has_declared_capacity ?capacity ;
+         pm:has_item_specification ?offeredSpecification ;
+         pm:has_documented_specification ?offeredProcess ;
+         pm:has_availability_interval ?availableWindow .
+  ?availableWindow time:hasBeginning/time:inXSDDateTimeStamp ?availableFrom ;
+                   time:hasEnd/time:inXSDDateTimeStamp ?availableUntil .
+  ?requiredWindow time:hasBeginning/time:inXSDDateTimeStamp ?requiredFrom ;
+                  time:hasEnd/time:inXSDDateTimeStamp ?requiredUntil .
+  BIND(xsd:integer(CEIL(?orderedQuantity * (1 + ?bufferFraction))) AS ?requiredCapacity)
+}
+ORDER BY ?snapshot ?offer

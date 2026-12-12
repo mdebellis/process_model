@@ -1,0 +1,106 @@
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix pp: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Planned design and coordination objects for the two descriptive BPMN models.
+# The matcher emits the candidate Plan, its three cooking Steps and assignments.
+# This file supplies no execution Activity or satisfied-state assertion.
+
+pm:Meal_Order_Matching_Plan a pm:Collaboration_Plan ;
+    rdfs:label "Meal Order Matching Plan"@en ;
+    skos:definition "A planned collaboration-design workflow for the illustrative 900-meal order. It instantiates matching requirements, assesses explicitly scoped inputs, proposes an allocation when possible, and retains a deferred matching choice when eligible capacity is insufficient."@en ;
+    prov:wasDerivedFrom pm:Collaboration_Design_Methodology ;
+    pm:has_source_document <https://github.com/mdebellis/process_model/blob/main/meal_order_matching/bpmn/Meal_Order_Matching.bpmn> ;
+    pm:has_source_locator "Meal_Matching_Process" ;
+    skos:scopeNote "This specification describes intended behavior. The Python application performs snapshot validation and matching; it does not execute BPMN message subscriptions or timers."@en .
+
+pm:Meal_Matching_Define_Requirements a pm:Task_Step ;
+    rdfs:label "Meal Matching Define Requirements"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    prov:wasDerivedFrom pm:B2B_Decompose_Goals ;
+    skos:definition "Instantiate the meal-order goal and explicit matching constraints for the selected immutable order line, including the shared item and process specifications, availability window, capacity buffer and provider limit."@en .
+
+pm:Meal_Matching_Capture_Inputs a pm:Task_Step ;
+    rdfs:label "Meal Matching Capture Inputs"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    skos:definition "Identify an immutable matching input snapshot containing the exact requirement, offer and evidence versions available for one assessment round."@en .
+
+pm:Meal_Matching_Assess_Offers a pm:Task_Step ;
+    rdfs:label "Meal Matching Assess Offers"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    skos:definition "Validate the supplied snapshot and assess each offer against the declared eligibility tests, retaining the result, explanation and evidence of each assessment. Unknown evidence does not establish real-world falsity."@en .
+
+pm:Meal_Matching_Select_Coalition a pm:Task_Step ;
+    rdfs:label "Meal Matching Select Coalition"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    prov:wasDerivedFrom pm:B2B_Assign_Subgoals_To_Suppliers ;
+    skos:definition "Select a coalition from eligible offers under the declared capacity, provider-count and preference rules, and allocate the requested integer meal count across its providers. Selection does not reserve capacity."@en .
+
+pm:Meal_Matching_Record_Deferral a pm:Task_Step ;
+    rdfs:label "Meal Matching Record Deferral"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    prov:wasDerivedFrom pm:B2B_Define_Coordination_Mechanisms ;
+    skos:definition "Record a Deferred matching decision, its inputs and its assessments when the supplied eligible offers cannot form a coalition satisfying the requirements. A later round may resolve this bounded matching choice."@en .
+
+pm:Meal_Matching_Produce_Candidate a pm:Task_Step ;
+    rdfs:label "Meal Matching Produce Candidate"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    prov:wasDerivedFrom pm:B2B_Operationalize_Subgoals ;
+    skos:definition "Produce a candidate operational plan with the selected cooking allocations and explicit planned coordination obligations, retaining a Proposed decision and its evidence. This does not produce an approved specification or authorize operational execution."@en .
+
+pm:Meal_Matching_Close_Unmatched a pm:Task_Step ;
+    rdfs:label "Meal Matching Close Unmatched"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Matching_Plan ;
+    skos:definition "Record that no candidate was obtained by the matching deadline and notify the requester under the selected application policy. This is planned behavior; the local two-round demonstration does not implement the timer or send notifications."@en .
+
+pm:Meal_Order_Approval_And_Commitments_Ready_Round_2 a pm:State_Description ;
+    rdfs:label "Meal Order Approval And Commitments Ready Round 2"@en ;
+    pm:has_sub_state pm:Meal_Provider_Commitments_Confirmed ;
+    skos:definition "For the exact Round 2 candidate and its three allocations, the specification review has approved the candidate, every selected provider has confirmed its allocation, and the required capacity and resources have been reserved. Positive evidence of every component is required before cooking authorization may be issued."@en ;
+    skos:scopeNote "An unassessed condition specification. The demonstration supplies no approval, provider-confirmation or reservation evidence, and this resource does not assert that those conditions hold."@en .
+
+pm:Meal_Order_Cooking_Authorized_Round_2 a pm:State_Description ;
+    rdfs:label "Meal Order Cooking Authorized Round 2"@en ;
+    pm:has_sub_state pm:Meal_Order_Approval_And_Commitments_Ready_Round_2 ;
+    skos:definition "The Round 2 approval-and-commitments condition is satisfied and the coordinator has explicitly authorized the relevant selected cooking allocation. Authorization evidence must identify the approved candidate and allocation; selection alone is insufficient."@en ;
+    skos:scopeNote "A required state for future execution. No authorization event, message receipt or satisfied assessment is supplied in this example."@en .
+
+pm:Meal_Order_Review_Commitments_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Review Commitments Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    skos:definition "Review the candidate specification and obtain or inspect provider confirmations and resource reservations for its exact allocations. Missing evidence keeps authorization pending; an explicit rejection returns the candidate for revision."@en .
+
+pm:Meal_Order_Authorize_Cooking_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Authorize Cooking Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_precondition pm:Meal_Order_Approval_And_Commitments_Ready_Round_2 ;
+    skos:definition "Issue explicit cooking authorization for the three selected allocations after the candidate review, provider confirmations and reservations have the required positive evidence."@en .
+
+pm:Meal_Order_Cook_Spice_Garden_Round_2
+    pm:has_precondition pm:Meal_Order_Cooking_Authorized_Round_2 .
+pm:Meal_Order_Cook_Udupi_Round_2
+    pm:has_precondition pm:Meal_Order_Cooking_Authorized_Round_2 .
+pm:Meal_Order_Cook_Rasoi_Round_2
+    pm:has_precondition pm:Meal_Order_Cooking_Authorized_Round_2 .
+
+pm:Meal_Order_Report_Ready_Spice_Garden_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Report Ready Spice Garden Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    skos:definition "Check that the Spice Garden allocation of 300 specified meals is ready for pickup by the agreed deadline and report its readiness to the coordinator. The planned report is not actual cooking or pickup evidence."@en .
+
+pm:Meal_Order_Report_Ready_Udupi_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Report Ready Udupi Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    skos:definition "Check that the Udupi Kitchen allocation of 343 specified meals is ready for pickup by the agreed deadline and report its readiness to the coordinator. The planned report is not actual cooking or pickup evidence."@en .
+
+pm:Meal_Order_Report_Ready_Rasoi_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Report Ready Rasoi Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    skos:definition "Check that the Rasoi Collective allocation of 257 specified meals is ready for pickup by the agreed deadline and report its readiness to the coordinator. The planned report is not actual cooking or pickup evidence."@en .
+
+pm:Meal_Order_Coordinate_Pickup_Round_2 a pm:Task_Step ;
+    rdfs:label "Meal Order Coordinate Pickup Round 2"@en ;
+    pp:isStepOfPlan pm:Meal_Order_Candidate_Plan_Round_2 ;
+    skos:definition "Inspect the three batch-ready notices and coordinate pickup slots for the selected allocations. This specifies readiness for pickup, not a delivery route, performed pickup, completed transport or buyer handover."@en .

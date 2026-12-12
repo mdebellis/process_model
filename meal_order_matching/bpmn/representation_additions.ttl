@@ -1,0 +1,2259 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pm:Meal_Order_Collaboration_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Meal Order Collaboration BPMN Model"@en ;
+    pm:has_bpmn_element pm:Meal_Collaboration_Authorize_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Rasoi_Message_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Spice_Garden_Message_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Udupi_Message_BPMN_Element,
+        pm:Meal_Collaboration_Authorized_BPMN_Element,
+        pm:Meal_Collaboration_Await_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Await_Rasoi_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Await_Spice_Garden_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_Await_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_Await_Udupi_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_C01_BPMN_Element,
+        pm:Meal_Collaboration_C02_BPMN_Element,
+        pm:Meal_Collaboration_C03_BPMN_Element,
+        pm:Meal_Collaboration_C03_Condition_BPMN_Element,
+        pm:Meal_Collaboration_C04_BPMN_Element,
+        pm:Meal_Collaboration_C05_BPMN_Element,
+        pm:Meal_Collaboration_C06_BPMN_Element,
+        pm:Meal_Collaboration_C06_Condition_BPMN_Element,
+        pm:Meal_Collaboration_C07_BPMN_Element,
+        pm:Meal_Collaboration_C08_BPMN_Element,
+        pm:Meal_Collaboration_C09_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_1_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_2_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_3_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_1_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_2_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_3_BPMN_Element,
+        pm:Meal_Collaboration_Collaboration_BPMN_Element,
+        pm:Meal_Collaboration_Commitment_Update_BPMN_Element,
+        pm:Meal_Collaboration_Commitment_Update_Message_BPMN_Element,
+        pm:Meal_Collaboration_Commitment_Update_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_Coordinator_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Coordinator_Process_BPMN_Element,
+        pm:Meal_Collaboration_End_BPMN_Element,
+        pm:Meal_Collaboration_Guards_Association_BPMN_Element,
+        pm:Meal_Collaboration_Guards_BPMN_Element,
+        pm:Meal_Collaboration_Pickup_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_End_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F01_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F02_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F03_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Process_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Report_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Start_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Start_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Fork_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Join_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Rasoi_Message_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Spice_Garden_Message_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Udupi_Message_BPMN_Element,
+        pm:Meal_Collaboration_Rejected_BPMN_Element,
+        pm:Meal_Collaboration_Review_BPMN_Element,
+        pm:Meal_Collaboration_Scope_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_End_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F01_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F02_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F03_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Process_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Start_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Start_Message_Definition_BPMN_Element,
+        pm:Meal_Collaboration_Start_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_End_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F01_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F02_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F03_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Process_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Report_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Start_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element ;
+    pm:has_bpmn_source_digest "6e067a1bcf584532a9aa08d969e69befb7eb8ff3976e89aa4020a8cd27d82ce3"^^xsd:string ;
+    pm:has_bpmn_source_path "meal_order_matching/bpmn/Meal_Order_Collaboration.bpmn"^^xsd:string .
+
+pm:Meal_Order_Lifecycle_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Meal Order Lifecycle BPMN Model"@en ;
+    pm:has_bpmn_element pm:Meal_Lifecycle_Accepted_BPMN_Element,
+        pm:Meal_Lifecycle_Approved_Plan_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Problem_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Update_Message_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Wait_Message_Definition_BPMN_Element,
+        pm:Meal_Lifecycle_Authorize_BPMN_Element,
+        pm:Meal_Lifecycle_Authorized_BPMN_Element,
+        pm:Meal_Lifecycle_Batch_Update_Message_BPMN_Element,
+        pm:Meal_Lifecycle_Batch_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Batch_Wait_Message_Definition_BPMN_Element,
+        pm:Meal_Lifecycle_Boundary_BPMN_Element,
+        pm:Meal_Lifecycle_Changed_Offer_BPMN_Element,
+        pm:Meal_Lifecycle_Collect_BPMN_Element,
+        pm:Meal_Lifecycle_Commitment_Update_Message_BPMN_Element,
+        pm:Meal_Lifecycle_Commitment_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Commitment_Wait_Message_Definition_BPMN_Element,
+        pm:Meal_Lifecycle_Committed_BPMN_Element,
+        pm:Meal_Lifecycle_Deferred_BPMN_Element,
+        pm:Meal_Lifecycle_Evidence_BPMN_Element,
+        pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element,
+        pm:Meal_Lifecycle_F01_BPMN_Element,
+        pm:Meal_Lifecycle_F02_BPMN_Element,
+        pm:Meal_Lifecycle_F03_BPMN_Element,
+        pm:Meal_Lifecycle_F04_BPMN_Element,
+        pm:Meal_Lifecycle_F05_BPMN_Element,
+        pm:Meal_Lifecycle_F05_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F06_BPMN_Element,
+        pm:Meal_Lifecycle_F07_BPMN_Element,
+        pm:Meal_Lifecycle_F08_BPMN_Element,
+        pm:Meal_Lifecycle_F09_BPMN_Element,
+        pm:Meal_Lifecycle_F09_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F10_BPMN_Element,
+        pm:Meal_Lifecycle_F10_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F11_BPMN_Element,
+        pm:Meal_Lifecycle_F12_BPMN_Element,
+        pm:Meal_Lifecycle_F13_BPMN_Element,
+        pm:Meal_Lifecycle_F14_BPMN_Element,
+        pm:Meal_Lifecycle_F14_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F15_BPMN_Element,
+        pm:Meal_Lifecycle_F15_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F16_BPMN_Element,
+        pm:Meal_Lifecycle_F17_BPMN_Element,
+        pm:Meal_Lifecycle_F18_BPMN_Element,
+        pm:Meal_Lifecycle_F19_BPMN_Element,
+        pm:Meal_Lifecycle_F20_BPMN_Element,
+        pm:Meal_Lifecycle_F20_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F21_BPMN_Element,
+        pm:Meal_Lifecycle_F21_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F22_BPMN_Element,
+        pm:Meal_Lifecycle_F23_BPMN_Element,
+        pm:Meal_Lifecycle_F24_BPMN_Element,
+        pm:Meal_Lifecycle_F25_BPMN_Element,
+        pm:Meal_Lifecycle_F26_BPMN_Element,
+        pm:Meal_Lifecycle_F26_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_F27_BPMN_Element,
+        pm:Meal_Lifecycle_F27_Condition_BPMN_Element,
+        pm:Meal_Lifecycle_Feasible_BPMN_Element,
+        pm:Meal_Lifecycle_Process_BPMN_Element,
+        pm:Meal_Lifecycle_Provider_Rejected_BPMN_Element,
+        pm:Meal_Lifecycle_Readiness_BPMN_Element,
+        pm:Meal_Lifecycle_Readiness_Problem_BPMN_Element,
+        pm:Meal_Lifecycle_Ready_BPMN_Element,
+        pm:Meal_Lifecycle_Ready_End_BPMN_Element,
+        pm:Meal_Lifecycle_Rematch_BPMN_Element,
+        pm:Meal_Lifecycle_Review_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Rejected_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Update_Message_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Wait_Message_Definition_BPMN_Element,
+        pm:Meal_Lifecycle_Scope_BPMN_Element,
+        pm:Meal_Lifecycle_Start_BPMN_Element ;
+    pm:has_bpmn_source_digest "016ab0457be2f25a346b8f53112db246aca341f0f4ad6585e0e21f440b92f3a4"^^xsd:string ;
+    pm:has_bpmn_source_path "meal_order_matching/bpmn/Meal_Order_Lifecycle.bpmn"^^xsd:string .
+
+pm:Meal_Order_Matching_BPMN_Model a owl:NamedIndividual,
+        pm:BPMN_Model ;
+    rdfs:label "Meal Order Matching BPMN Model"@en ;
+    pm:has_bpmn_element pm:Meal_Matching_Assess_BPMN_Element,
+        pm:Meal_Matching_Candidate_BPMN_Element,
+        pm:Meal_Matching_Close_BPMN_Element,
+        pm:Meal_Matching_Deadline_BPMN_Element,
+        pm:Meal_Matching_Deadline_Time_BPMN_Element,
+        pm:Meal_Matching_Deadline_Timer_BPMN_Element,
+        pm:Meal_Matching_Defer_BPMN_Element,
+        pm:Meal_Matching_F01_BPMN_Element,
+        pm:Meal_Matching_F02_BPMN_Element,
+        pm:Meal_Matching_F03_BPMN_Element,
+        pm:Meal_Matching_F04_BPMN_Element,
+        pm:Meal_Matching_F05_BPMN_Element,
+        pm:Meal_Matching_F06_BPMN_Element,
+        pm:Meal_Matching_F07_BPMN_Element,
+        pm:Meal_Matching_F07_Condition_BPMN_Element,
+        pm:Meal_Matching_F08_BPMN_Element,
+        pm:Meal_Matching_F09_BPMN_Element,
+        pm:Meal_Matching_F10_BPMN_Element,
+        pm:Meal_Matching_F11_BPMN_Element,
+        pm:Meal_Matching_F12_BPMN_Element,
+        pm:Meal_Matching_F13_BPMN_Element,
+        pm:Meal_Matching_F14_BPMN_Element,
+        pm:Meal_Matching_F15_BPMN_Element,
+        pm:Meal_Matching_Feasible_BPMN_Element,
+        pm:Meal_Matching_Input_Merge_BPMN_Element,
+        pm:Meal_Matching_Inputs_BPMN_Element,
+        pm:Meal_Matching_New_Inputs_BPMN_Element,
+        pm:Meal_Matching_New_Inputs_Message_Definition_BPMN_Element,
+        pm:Meal_Matching_Offer_Update_Message_BPMN_Element,
+        pm:Meal_Matching_Pending_Association_BPMN_Element,
+        pm:Meal_Matching_Pending_BPMN_Element,
+        pm:Meal_Matching_Process_BPMN_Element,
+        pm:Meal_Matching_Proposed_BPMN_Element,
+        pm:Meal_Matching_Requirements_BPMN_Element,
+        pm:Meal_Matching_Scope_BPMN_Element,
+        pm:Meal_Matching_Select_BPMN_Element,
+        pm:Meal_Matching_Start_BPMN_Element,
+        pm:Meal_Matching_Unmatched_BPMN_Element,
+        pm:Meal_Matching_Wait_BPMN_Element,
+        pm:Meal_Matching_Waiting_Association_BPMN_Element,
+        pm:Meal_Matching_Waiting_BPMN_Element ;
+    pm:has_bpmn_source_digest "5b19c7d295133024734b86dfb022bc85880112c96def37c79ae7efd84d6bf399"^^xsd:string ;
+    pm:has_bpmn_source_path "meal_order_matching/bpmn/Meal_Order_Matching.bpmn"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_Rasoi_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Rasoi Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Rasoi_Message"^^xsd:string ;
+    pm:has_bpmn_name "Cooking authorization for Rasoi"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_Spice_Garden_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Spice Garden Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Spice_Garden_Message"^^xsd:string ;
+    pm:has_bpmn_name "Cooking authorization for Spice Garden"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_Udupi_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Udupi Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Udupi_Message"^^xsd:string ;
+    pm:has_bpmn_name "Cooking authorization for Udupi"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Collaboration_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Collaboration BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Illustrative proposed collaboration for Round 2. All participant processes are non-executable. Pools identify independent participants; message flows carry authorizations and readiness notices, not food. The plan is unstarted, and no approval, confirmation or reservation evidence is supplied."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Collaboration"^^xsd:string ;
+    pm:has_bpmn_name "Candidate meal-order collaboration"@en ;
+    pm:has_bpmn_type "collaboration"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Authorize_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Authorize_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_Coordinator_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Pool_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Pool_BPMN_Element ;
+    pm:has_example_reference pm:Meal_Order_Candidate_Plan_Round_2 .
+
+pm:Meal_Collaboration_Commitment_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Commitment Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Commitment_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "Updated review, confirmation or reservation evidence"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Coordinator_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Coordinator Process BPMN Element"@en ;
+    rdfs:comment """Candidate plan only. No cooking, pickup or delivery has occurred.
+Approval, provider confirmation and reservation are pending in the fixture.
+Message flows carry notices. The 150 portions of spare declared capacity are not reserved."""@en ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "The candidate-plan wrapper spans this coordinator process and the three kitchen processes. Task-level bindings identify planned Steps in that one candidate plan; an unbound participant process is not silently declared a separate domain Plan."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Coordinator_Process"^^xsd:string ;
+    pm:has_bpmn_name "Coordinator obligations"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Authorize_BPMN_Element,
+        pm:Meal_Collaboration_Authorized_BPMN_Element,
+        pm:Meal_Collaboration_Await_Rasoi_BPMN_Element,
+        pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element,
+        pm:Meal_Collaboration_Await_Udupi_BPMN_Element,
+        pm:Meal_Collaboration_C01_BPMN_Element,
+        pm:Meal_Collaboration_C02_BPMN_Element,
+        pm:Meal_Collaboration_C03_BPMN_Element,
+        pm:Meal_Collaboration_C04_BPMN_Element,
+        pm:Meal_Collaboration_C05_BPMN_Element,
+        pm:Meal_Collaboration_C06_BPMN_Element,
+        pm:Meal_Collaboration_C07_BPMN_Element,
+        pm:Meal_Collaboration_C08_BPMN_Element,
+        pm:Meal_Collaboration_C09_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_1_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_2_BPMN_Element,
+        pm:Meal_Collaboration_C_Fork_3_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_1_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_2_BPMN_Element,
+        pm:Meal_Collaboration_C_Join_3_BPMN_Element,
+        pm:Meal_Collaboration_Commitment_Update_BPMN_Element,
+        pm:Meal_Collaboration_End_BPMN_Element,
+        pm:Meal_Collaboration_Guards_Association_BPMN_Element,
+        pm:Meal_Collaboration_Guards_BPMN_Element,
+        pm:Meal_Collaboration_Pickup_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Fork_BPMN_Element,
+        pm:Meal_Collaboration_Ready_Join_BPMN_Element,
+        pm:Meal_Collaboration_Rejected_BPMN_Element,
+        pm:Meal_Collaboration_Review_BPMN_Element,
+        pm:Meal_Collaboration_Scope_BPMN_Element,
+        pm:Meal_Collaboration_Start_BPMN_Element .
+
+pm:Meal_Collaboration_Rasoi_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Process BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Process"^^xsd:string ;
+    pm:has_bpmn_name "Rasoi Collective cooking obligations"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Rasoi_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_End_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F01_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F02_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_F03_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Report_BPMN_Element,
+        pm:Meal_Collaboration_Rasoi_Start_BPMN_Element .
+
+pm:Meal_Collaboration_Ready_Rasoi_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Rasoi Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Rasoi_Message"^^xsd:string ;
+    pm:has_bpmn_name "Ready-for-pickup notice from Rasoi"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Spice_Garden_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Spice Garden Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Spice_Garden_Message"^^xsd:string ;
+    pm:has_bpmn_name "Ready-for-pickup notice from Spice Garden"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Udupi_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Udupi Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Udupi_Message"^^xsd:string ;
+    pm:has_bpmn_name "Ready-for-pickup notice from Udupi"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Process BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Process"^^xsd:string ;
+    pm:has_bpmn_name "Spice Garden cooking obligations"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Spice_Garden_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_End_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F01_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F02_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_F03_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element,
+        pm:Meal_Collaboration_Spice_Garden_Start_BPMN_Element .
+
+pm:Meal_Collaboration_Udupi_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Process BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Process"^^xsd:string ;
+    pm:has_bpmn_name "Udupi Kitchen cooking obligations"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Udupi_Cook_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_End_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F01_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F02_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_F03_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Report_BPMN_Element,
+        pm:Meal_Collaboration_Udupi_Start_BPMN_Element .
+
+pm:Meal_Lifecycle_Authorization_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorization Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorization_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "Updated authorization evidence for the exact lifecycle context"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Lifecycle_Batch_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Batch Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Batch_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "Updated batch evidence for the exact lifecycle context"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Lifecycle_Commitment_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Commitment Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Commitment_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "Updated commitment evidence for the exact lifecycle context"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Lifecycle_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Process BPMN Element"@en ;
+    rdfs:comment """Added illustrative revision: Rasoi capacity 300 → 250 before approval.
+Round 2 remains intact; a new Round 3 snapshot yields 315 / 360 / 225 meals.
+Declared capacity is 1,000; allocations and reservations total 900."""@en,
+        """Planned Steps, decisions and operational Activities remain distinct.
+Approval produces a new Plan version; it does not start cooking.
+Only explicitly recorded synthetic starts/completions create the demonstration trace.
+Readiness is assessed from all three allocations, quantity, specification and time."""@en,
+        """This is a non-executable coordinator view. The three kitchens can work independently
+after authorization; their separate internal processes are not repeated here.
+Messages denote evidence updates. Delivery, actual pickup and buyer handover are outside scope."""@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Descriptive coordinator view of the added illustrative lifecycle. Rasoi rejects the original Round 2 slice and supplies a new offer with capacity 250; an immutable Round 3 snapshot is rematched to 315/360/225 meals. Provider responses and reservations precede a separate coordinator review. An accepted review produces a distinct approved Plan. Authorization is distinct from execution. The fixture records a labeled synthetic execution trace and pickup-readiness evidence; these are not real catering events. Pending evidence waits, explicit refusals return for revision, and failed readiness does not reach the ready endpoint. No message subscription, timer or Camunda engine configuration is implemented here."@en ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Process"^^xsd:string ;
+    pm:has_bpmn_name "Revise, approve and assess a meal-order collaboration"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_Accepted_BPMN_Element,
+        pm:Meal_Lifecycle_Approved_Plan_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Problem_BPMN_Element,
+        pm:Meal_Lifecycle_Authorization_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Authorize_BPMN_Element,
+        pm:Meal_Lifecycle_Authorized_BPMN_Element,
+        pm:Meal_Lifecycle_Batch_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Boundary_BPMN_Element,
+        pm:Meal_Lifecycle_Changed_Offer_BPMN_Element,
+        pm:Meal_Lifecycle_Collect_BPMN_Element,
+        pm:Meal_Lifecycle_Commitment_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Committed_BPMN_Element,
+        pm:Meal_Lifecycle_Deferred_BPMN_Element,
+        pm:Meal_Lifecycle_Evidence_BPMN_Element,
+        pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element,
+        pm:Meal_Lifecycle_F01_BPMN_Element,
+        pm:Meal_Lifecycle_F02_BPMN_Element,
+        pm:Meal_Lifecycle_F03_BPMN_Element,
+        pm:Meal_Lifecycle_F04_BPMN_Element,
+        pm:Meal_Lifecycle_F05_BPMN_Element,
+        pm:Meal_Lifecycle_F06_BPMN_Element,
+        pm:Meal_Lifecycle_F07_BPMN_Element,
+        pm:Meal_Lifecycle_F08_BPMN_Element,
+        pm:Meal_Lifecycle_F09_BPMN_Element,
+        pm:Meal_Lifecycle_F10_BPMN_Element,
+        pm:Meal_Lifecycle_F11_BPMN_Element,
+        pm:Meal_Lifecycle_F12_BPMN_Element,
+        pm:Meal_Lifecycle_F13_BPMN_Element,
+        pm:Meal_Lifecycle_F14_BPMN_Element,
+        pm:Meal_Lifecycle_F15_BPMN_Element,
+        pm:Meal_Lifecycle_F16_BPMN_Element,
+        pm:Meal_Lifecycle_F17_BPMN_Element,
+        pm:Meal_Lifecycle_F18_BPMN_Element,
+        pm:Meal_Lifecycle_F19_BPMN_Element,
+        pm:Meal_Lifecycle_F20_BPMN_Element,
+        pm:Meal_Lifecycle_F21_BPMN_Element,
+        pm:Meal_Lifecycle_F22_BPMN_Element,
+        pm:Meal_Lifecycle_F23_BPMN_Element,
+        pm:Meal_Lifecycle_F24_BPMN_Element,
+        pm:Meal_Lifecycle_F25_BPMN_Element,
+        pm:Meal_Lifecycle_F26_BPMN_Element,
+        pm:Meal_Lifecycle_F27_BPMN_Element,
+        pm:Meal_Lifecycle_Feasible_BPMN_Element,
+        pm:Meal_Lifecycle_Provider_Rejected_BPMN_Element,
+        pm:Meal_Lifecycle_Readiness_BPMN_Element,
+        pm:Meal_Lifecycle_Readiness_Problem_BPMN_Element,
+        pm:Meal_Lifecycle_Ready_BPMN_Element,
+        pm:Meal_Lifecycle_Ready_End_BPMN_Element,
+        pm:Meal_Lifecycle_Rematch_BPMN_Element,
+        pm:Meal_Lifecycle_Review_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Rejected_BPMN_Element,
+        pm:Meal_Lifecycle_Review_Wait_BPMN_Element,
+        pm:Meal_Lifecycle_Scope_BPMN_Element,
+        pm:Meal_Lifecycle_Start_BPMN_Element ;
+    pm:has_example_reference pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_semantic_reference pm:Collaboration_Design_Methodology .
+
+pm:Meal_Lifecycle_Review_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Review Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Review_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "Updated review evidence for the exact lifecycle context"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Matching_Offer_Update_Message_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Offer Update Message BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Offer_Update_Message"^^xsd:string ;
+    pm:has_bpmn_name "New candidate offer or evidence snapshot available"@en ;
+    pm:has_bpmn_type "message"^^xsd:string .
+
+pm:Meal_Matching_Process_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Process BPMN Element"@en ;
+    rdfs:comment """900 meals; eligible declared capacity at least 990; at most three providers.
+Round 1: 750 eligible capacity, Deferred. Round 2: 1,050, Proposed.
+The input fixture, method and candidate operational plan have separate identities."""@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{\"isExecutable\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "A descriptive refinement of the collaboration design method for the two-round meal-order fixture. The Python matcher implements validation, eligibility, selection and allocation. It does not run the message/timer wait, issue confirmations or execute the catering plan. Each retry uses a distinct immutable input snapshot. The visible timer is an unconfigured deadline requirement."@en ;
+    pm:has_bpmn_identifier "Meal_Matching_Process"^^xsd:string ;
+    pm:has_bpmn_name "Design a meal-order candidate plan"@en ;
+    pm:has_bpmn_type "process"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Matching_Assess_BPMN_Element,
+        pm:Meal_Matching_Candidate_BPMN_Element,
+        pm:Meal_Matching_Close_BPMN_Element,
+        pm:Meal_Matching_Deadline_BPMN_Element,
+        pm:Meal_Matching_Defer_BPMN_Element,
+        pm:Meal_Matching_F01_BPMN_Element,
+        pm:Meal_Matching_F02_BPMN_Element,
+        pm:Meal_Matching_F03_BPMN_Element,
+        pm:Meal_Matching_F04_BPMN_Element,
+        pm:Meal_Matching_F05_BPMN_Element,
+        pm:Meal_Matching_F06_BPMN_Element,
+        pm:Meal_Matching_F07_BPMN_Element,
+        pm:Meal_Matching_F08_BPMN_Element,
+        pm:Meal_Matching_F09_BPMN_Element,
+        pm:Meal_Matching_F10_BPMN_Element,
+        pm:Meal_Matching_F11_BPMN_Element,
+        pm:Meal_Matching_F12_BPMN_Element,
+        pm:Meal_Matching_F13_BPMN_Element,
+        pm:Meal_Matching_F14_BPMN_Element,
+        pm:Meal_Matching_F15_BPMN_Element,
+        pm:Meal_Matching_Feasible_BPMN_Element,
+        pm:Meal_Matching_Input_Merge_BPMN_Element,
+        pm:Meal_Matching_Inputs_BPMN_Element,
+        pm:Meal_Matching_New_Inputs_BPMN_Element,
+        pm:Meal_Matching_Pending_Association_BPMN_Element,
+        pm:Meal_Matching_Pending_BPMN_Element,
+        pm:Meal_Matching_Proposed_BPMN_Element,
+        pm:Meal_Matching_Requirements_BPMN_Element,
+        pm:Meal_Matching_Scope_BPMN_Element,
+        pm:Meal_Matching_Select_BPMN_Element,
+        pm:Meal_Matching_Start_BPMN_Element,
+        pm:Meal_Matching_Unmatched_BPMN_Element,
+        pm:Meal_Matching_Wait_BPMN_Element,
+        pm:Meal_Matching_Waiting_Association_BPMN_Element,
+        pm:Meal_Matching_Waiting_BPMN_Element ;
+    pm:has_example_reference pm:Meal_Order_Matching_Plan ;
+    pm:has_semantic_reference pm:Collaboration_Design_Methodology .
+
+pm:Meal_Collaboration_Authorize_Rasoi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Rasoi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Rasoi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Rasoi"^^xsd:string ;
+    pm:has_bpmn_name "Authorization"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorize_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Rasoi_Start_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_Spice_Garden_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Spice Garden BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Spice_Garden_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Spice_Garden"^^xsd:string ;
+    pm:has_bpmn_name "Authorization"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorize_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Spice_Garden_Start_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_Udupi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize Udupi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Udupi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize_Udupi"^^xsd:string ;
+    pm:has_bpmn_name "Authorization"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorize_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Udupi_Start_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Await_Rasoi_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Rasoi Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Rasoi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Rasoi_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_Await_Spice_Garden_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Spice Garden Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Spice_Garden_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Spice_Garden_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_Await_Udupi_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Udupi Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Udupi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Udupi_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_C01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Review_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Review_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Authorized_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C03"^^xsd:string ;
+    pm:has_bpmn_name "All evidenced"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Authorize_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_C03_Condition_BPMN_Element .
+
+pm:Meal_Collaboration_C03_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C03 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."@en ;
+    pm:has_bpmn_expression_text "review_approved_and_all_allocations_confirmed_and_reserved"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C03_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Collaboration_C04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C04"^^xsd:string ;
+    pm:has_bpmn_name "Pending or unknown"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Commitment_Update_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C05_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C05 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C05"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Commitment_Update_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Review_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C06_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C06 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C06"^^xsd:string ;
+    pm:has_bpmn_name "Explicit rejection"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Rejected_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_C06_Condition_BPMN_Element .
+
+pm:Meal_Collaboration_C06_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C06 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."@en ;
+    pm:has_bpmn_expression_text "candidate_rejected"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C06_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Collaboration_C07_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C07 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C07"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorize_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Ready_Fork_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C08_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C08 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C08"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Ready_Join_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Pickup_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C09_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C09 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C09"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Pickup_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Fork_1_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Fork 1 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Fork_1"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Ready_Fork_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Fork_2_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Fork 2 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Fork_2"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Ready_Fork_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Udupi_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Fork_3_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Fork 3 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Fork_3"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Ready_Fork_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Rasoi_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Join_1_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Join 1 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Join_1"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Ready_Join_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Join_2_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Join 2 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Join_2"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Await_Udupi_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Ready_Join_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_C_Join_3_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration C Join 3 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_C_Join_3"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Await_Rasoi_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Ready_Join_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Commitment_Update_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Commitment Update Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Commitment_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Commitment_Update_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_Coordinator_Pool_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Coordinator Pool BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"processRef\":\"Meal_Collaboration_Coordinator_Process\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Coordinator_Pool"^^xsd:string ;
+    pm:has_bpmn_name "Meal-order coordinator"@en ;
+    pm:has_bpmn_type "participant"^^xsd:string .
+
+pm:Meal_Collaboration_Guards_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Guards Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Guards_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Guards_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Rasoi_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Rasoi_Cook_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Rasoi_Cook_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Rasoi_Report_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Rasoi_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Rasoi_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_Pool_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Pool BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"processRef\":\"Meal_Collaboration_Rasoi_Process\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Pool"^^xsd:string ;
+    pm:has_bpmn_name "Rasoi Collective"@en ;
+    pm:has_bpmn_type "participant"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_Start_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Start Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Rasoi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Start_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Rasoi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Rasoi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Rasoi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Rasoi"^^xsd:string ;
+    pm:has_bpmn_name "Ready notice"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Rasoi_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Rasoi_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Spice_Garden_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Spice Garden BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Spice_Garden_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Spice_Garden"^^xsd:string ;
+    pm:has_bpmn_name "Ready notice"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Udupi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Udupi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Ready_Udupi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Udupi"^^xsd:string ;
+    pm:has_bpmn_name "Ready notice"@en ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Udupi_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Await_Udupi_BPMN_Element ;
+    pm:has_bpmn_type "messageFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Scope_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Scope BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Scope"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Collaboration_Coordinator_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Candidate plan only. No cooking, pickup or delivery has occurred.
+Approval, provider confirmation and reservation are pending in the fixture.
+Message flows carry notices. The 150 portions of spare declared capacity are not reserved."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Spice_Garden_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Spice_Garden_Cook_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Spice_Garden_Cook_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Spice_Garden_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_Pool_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Pool BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"processRef\":\"Meal_Collaboration_Spice_Garden_Process\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Pool"^^xsd:string ;
+    pm:has_bpmn_name "Spice Garden"@en ;
+    pm:has_bpmn_type "participant"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_Start_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Start Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Spice_Garden_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Start_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Udupi_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Udupi_Cook_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Udupi_Cook_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Udupi_Report_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Collaboration_Udupi_Report_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Collaboration_Udupi_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_Pool_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Pool BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"processRef\":\"Meal_Collaboration_Udupi_Process\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Pool"^^xsd:string ;
+    pm:has_bpmn_name "Udupi Kitchen"@en ;
+    pm:has_bpmn_type "participant"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Start Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Collaboration_Authorize_Udupi_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Start_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Lifecycle_Authorization_Wait_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorization Wait Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Lifecycle_Authorization_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorization_Wait_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Lifecycle_Batch_Wait_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Batch Wait Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Lifecycle_Batch_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Batch_Wait_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Lifecycle_Boundary_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Boundary BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Boundary"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Lifecycle_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: This is a non-executable coordinator view. The three kitchens can work independently
+after authorization; their separate internal processes are not repeated here.
+Messages denote evidence updates. Delivery, actual pickup and buyer handover are outside scope."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Lifecycle_Commitment_Wait_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Commitment Wait Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Lifecycle_Commitment_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Commitment_Wait_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Lifecycle_Evidence_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Evidence BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Evidence"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Lifecycle_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Planned Steps, decisions and operational Activities remain distinct.
+Approval produces a new Plan version; it does not start cooking.
+Only explicitly recorded synthetic starts/completions create the demonstration trace.
+Readiness is assessed from all three allocations, quantity, specification and time."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Lifecycle_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Changed_Offer_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Changed_Offer_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Rematch_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Rematch_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Feasible_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F04"^^xsd:string ;
+    pm:has_bpmn_name "No eligible coalition"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Feasible_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Deferred_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F05_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F05 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F05"^^xsd:string ;
+    pm:has_bpmn_name "Proposed"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Feasible_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Collect_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F05_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F05_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F05 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "matching_outcome_is_proposed"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F05_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F06_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F06 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F06"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Collect_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Committed_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F07_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F07 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F07"^^xsd:string ;
+    pm:has_bpmn_name "Pending or unknown"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Committed_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Commitment_Wait_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F08_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F08 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F08"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Commitment_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Collect_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F09_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F09 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F09"^^xsd:string ;
+    pm:has_bpmn_name "Explicit refusal"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Committed_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Provider_Rejected_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F09_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F09_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F09 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "current_provider_response_is_rejected"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F09_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F10_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F10 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F10"^^xsd:string ;
+    pm:has_bpmn_name "All evidenced"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Committed_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Review_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F10_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F10_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F10 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "all_current_provider_confirmations_and_reservations_satisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F10_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F11_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F11 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F11"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Review_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Accepted_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F12_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F12 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F12"^^xsd:string ;
+    pm:has_bpmn_name "Pending or unknown"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Accepted_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Review_Wait_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F13_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F13 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F13"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Review_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Review_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F14_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F14 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F14"^^xsd:string ;
+    pm:has_bpmn_name "Rejected"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Accepted_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Review_Rejected_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F14_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F14_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F14 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "coordinator_review_is_rejected"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F14_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F15_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F15 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F15"^^xsd:string ;
+    pm:has_bpmn_name "Accepted"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Accepted_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Approved_Plan_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F15_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F15_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F15 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "coordinator_accepts_exact_candidate_and_commitment_gate_satisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F15_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F16_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F16 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F16"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Approved_Plan_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Authorize_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F17_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F17 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F17"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Authorize_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Authorized_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F18_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F18 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F18"^^xsd:string ;
+    pm:has_bpmn_name "Pending or unknown"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Authorization_Wait_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F19_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F19 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F19"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Authorization_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Authorize_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F20_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F20 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F20"^^xsd:string ;
+    pm:has_bpmn_name "Explicitly unsatisfied"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Authorization_Problem_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F20_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F20_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F20 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "authorization_assessment_is_unsatisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F20_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F21_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F21 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F21"^^xsd:string ;
+    pm:has_bpmn_name "Satisfied"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Authorized_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F21_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F21_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F21 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "authorization_assessment_is_satisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F21_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F22_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F22 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F22"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Readiness_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F23_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F23 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F23"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Readiness_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Ready_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F24_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F24 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F24"^^xsd:string ;
+    pm:has_bpmn_name "Pending or unknown"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Batch_Wait_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F25_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F25 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F25"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Batch_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Lifecycle_F26_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F26 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F26"^^xsd:string ;
+    pm:has_bpmn_name "Unsatisfied"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Readiness_Problem_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F26_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F26_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F26 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "pickup_readiness_assessment_is_unsatisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F26_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_F27_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F27 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F27"^^xsd:string ;
+    pm:has_bpmn_name "Satisfied"@en ;
+    pm:has_bpmn_source pm:Meal_Lifecycle_Ready_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Lifecycle_Ready_End_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_F27_Condition_BPMN_Element .
+
+pm:Meal_Lifecycle_F27_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle F27 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic business condition for the descriptive model; not a configured Camunda expression."@en ;
+    pm:has_bpmn_expression_text "pickup_readiness_assessment_is_satisfied"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_F27_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Lifecycle_Review_Wait_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Review Wait Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Lifecycle_Review_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Review_Wait_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Lifecycle_Scope_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Scope BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Scope"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Lifecycle_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Added illustrative revision: Rasoi capacity 300 → 250 before approval.
+Round 2 remains intact; a new Round 3 snapshot yields 315 / 360 / 225 meals.
+Declared capacity is 1,000; allocations and reservations total 900."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Matching_Deadline_Time_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Deadline Time BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic deadline; no fixture date or timer is executed by this model."@en ;
+    pm:has_bpmn_expression_text "matching_deadline"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Deadline_Time"^^xsd:string ;
+    pm:has_bpmn_type "timeDate"^^xsd:string .
+
+pm:Meal_Matching_Deadline_Timer_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Deadline Timer BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "A future application must supply the matching deadline and implement the timer. This example does not claim a running subscription."@en ;
+    pm:has_bpmn_identifier "Meal_Matching_Deadline_Timer"^^xsd:string ;
+    pm:has_bpmn_type "timerEventDefinition"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Matching_Deadline_Time_BPMN_Element .
+
+pm:Meal_Matching_F01_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F01 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F01"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Start_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Requirements_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F02_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F02 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F02"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Requirements_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Input_Merge_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F03_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F03 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F03"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Input_Merge_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F04_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F04 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F04"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Inputs_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Assess_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F05_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F05 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F05"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Assess_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Select_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F06_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F06 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F06"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Select_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Feasible_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F07_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F07 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F07"^^xsd:string ;
+    pm:has_bpmn_name "Yes"@en ;
+    pm:has_bpmn_source pm:Meal_Matching_Feasible_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Candidate_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Matching_F07_Condition_BPMN_Element .
+
+pm:Meal_Matching_F07_Condition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F07 Condition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"{http://www.w3.org/2001/XMLSchema-instance}type\":\"bpmn:tFormalExpression\"}"^^xsd:string ;
+    pm:has_bpmn_documentation "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."@en ;
+    pm:has_bpmn_expression_text "eligible_coalition_available"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F07_Condition"^^xsd:string ;
+    pm:has_bpmn_type "conditionExpression"^^xsd:string .
+
+pm:Meal_Matching_F08_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F08 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F08"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Candidate_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Proposed_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F09_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F09 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F09"^^xsd:string ;
+    pm:has_bpmn_name "No eligible coalition"@en ;
+    pm:has_bpmn_source pm:Meal_Matching_Feasible_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Defer_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F10_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F10 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F10"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Defer_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Wait_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F11_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F11 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F11"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_New_Inputs_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F12_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F12 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F12"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Deadline_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F13_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F13 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F13"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_New_Inputs_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Input_Merge_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F14_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F14 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F14"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Deadline_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Close_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_F15_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching F15 BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_F15"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Close_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Unmatched_BPMN_Element ;
+    pm:has_bpmn_type "sequenceFlow"^^xsd:string .
+
+pm:Meal_Matching_New_Inputs_Message_Definition_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching New Inputs Message Definition BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"messageRef\":\"Meal_Matching_Offer_Update_Message\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_New_Inputs_Message_Definition"^^xsd:string ;
+    pm:has_bpmn_type "messageEventDefinition"^^xsd:string .
+
+pm:Meal_Matching_Pending_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Pending Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Pending_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Candidate_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Pending_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Meal_Matching_Scope_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Scope BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Scope"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Matching_Process\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: 900 meals; eligible declared capacity at least 990; at most three providers.
+Round 1: 750 eligible capacity, Deferred. Round 2: 1,050, Proposed.
+The input fixture, method and candidate operational plan have separate identities."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Matching_Waiting_Association_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Waiting Association BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"associationDirection\":\"None\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Waiting_Association"^^xsd:string ;
+    pm:has_bpmn_source pm:Meal_Matching_Wait_BPMN_Element ;
+    pm:has_bpmn_target pm:Meal_Matching_Waiting_BPMN_Element ;
+    pm:has_bpmn_type "association"^^xsd:string .
+
+pm:Meal_Collaboration_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_End"^^xsd:string ;
+    pm:has_bpmn_name """Ready for coordinated
+pickup; delivery unmodeled"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Collaboration_Guards_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Guards BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Guards"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Collaboration_Authorized\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Positive evidence for approval, confirmations and reservations is required.
+Unknown stays pending; explicit rejection returns for revision."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Collaboration_Rasoi_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_End"^^xsd:string ;
+    pm:has_bpmn_name "Batch ready for pickup"@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Collaboration_Rejected_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rejected BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rejected"^^xsd:string ;
+    pm:has_bpmn_name """Return candidate
+for revision"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Collaboration_Spice_Garden_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_End"^^xsd:string ;
+    pm:has_bpmn_name "Batch ready for pickup"@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Collaboration_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Start"^^xsd:string ;
+    pm:has_bpmn_name "Candidate proposed"@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Meal_Collaboration_Udupi_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_End"^^xsd:string ;
+    pm:has_bpmn_name "Batch ready for pickup"@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Authorization_Problem_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorization Problem BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorization_Problem"^^xsd:string ;
+    pm:has_bpmn_name """Authorization blocked;
+resolve before cooking"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Deferred_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Deferred BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Deferred"^^xsd:string ;
+    pm:has_bpmn_name """Deferred; preserve
+inputs and assessments"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Provider_Rejected_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Provider Rejected BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Provider_Rejected"^^xsd:string ;
+    pm:has_bpmn_name """Explicit refusal;
+return for revision"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Readiness_Problem_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Readiness Problem BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Readiness_Problem"^^xsd:string ;
+    pm:has_bpmn_name """Readiness unsatisfied;
+resolve batch or timing problem"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Ready_End_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Ready End BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Ready_End"^^xsd:string ;
+    pm:has_bpmn_name """Meals ready for pickup
+(synthetic demonstration)"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Review_Rejected_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Review Rejected BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Review_Rejected"^^xsd:string ;
+    pm:has_bpmn_name """Review rejected;
+return for revision"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Lifecycle_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Start"^^xsd:string ;
+    pm:has_bpmn_name """Round 2 candidate;
+commitments pending"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Meal_Matching_Pending_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Pending BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Pending"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Matching_Candidate\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: Candidate selection does not approve the specification, reserve capacity, confirm providers or authorize cooking.
+See the separate collaboration model for those planned gates."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Matching_Proposed_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Proposed BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Proposed"^^xsd:string ;
+    pm:has_bpmn_name """Candidate proposed;
+commitments pending"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Matching_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Start"^^xsd:string ;
+    pm:has_bpmn_name "Order available"@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string .
+
+pm:Meal_Matching_Unmatched_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Unmatched BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Unmatched"^^xsd:string ;
+    pm:has_bpmn_name """No candidate by
+the deadline"""@en ;
+    pm:has_bpmn_type "endEvent"^^xsd:string .
+
+pm:Meal_Matching_Waiting_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Waiting BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Waiting"^^xsd:string ;
+    pm:has_bpmn_metadata "{\"kind\":\"Comment\",\"profile\":\"https://in2use.com/process_model/bpmn-annotations/1\",\"target_id\":\"Meal_Matching_Wait\"}"^^xsd:string ;
+    pm:has_bpmn_text """Comment: The message/timer race specifies intended behavior.
+The local CLI reproduces the two rounds from explicit snapshots; it does not run this wait."""@en ;
+    pm:has_bpmn_type "textAnnotation"^^xsd:string .
+
+pm:Meal_Collaboration_Commitment_Update_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Commitment Update BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Commitment_Update"^^xsd:string ;
+    pm:has_bpmn_name "Wait for updated evidence"@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Commitment_Update_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Pickup_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Pickup BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Verify readiness for the agreed pickup deadline and coordinate collection. This task is not a delivery-route optimizer or a claim of completed pickup, transport or buyer handover."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Pickup"^^xsd:string ;
+    pm:has_bpmn_name """Verify all batches ready;
+coordinate pickup slots"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Coordinate_Pickup_Round_2 .
+
+pm:Meal_Collaboration_Rasoi_Cook_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Cook BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Cook"^^xsd:string ;
+    pm:has_bpmn_name """Cook and pack 257 meals
+STD-VEG-THALI-v1"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Cook_Rasoi_Round_2 ;
+    pm:has_semantic_reference pm:Cook_Meal_Batch_Step .
+
+pm:Meal_Collaboration_Rasoi_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Start"^^xsd:string ;
+    pm:has_bpmn_name """Cooking authorization
+received"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Rasoi_Start_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Spice_Garden_Cook_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Cook BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Cook"^^xsd:string ;
+    pm:has_bpmn_name """Cook and pack 300 meals
+STD-VEG-THALI-v1"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Cook_Spice_Garden_Round_2 ;
+    pm:has_semantic_reference pm:Cook_Meal_Batch_Step .
+
+pm:Meal_Collaboration_Spice_Garden_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Start"^^xsd:string ;
+    pm:has_bpmn_name """Cooking authorization
+received"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Spice_Garden_Start_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Udupi_Cook_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Cook BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."@en ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Cook"^^xsd:string ;
+    pm:has_bpmn_name """Cook and pack 343 meals
+STD-VEG-THALI-v1"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Cook_Udupi_Round_2 ;
+    pm:has_semantic_reference pm:Cook_Meal_Batch_Step .
+
+pm:Meal_Collaboration_Udupi_Start_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Start BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Start"^^xsd:string ;
+    pm:has_bpmn_name """Cooking authorization
+received"""@en ;
+    pm:has_bpmn_type "startEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element .
+
+pm:Meal_Lifecycle_Approved_Plan_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Approved Plan BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Approved_Plan"^^xsd:string ;
+    pm:has_bpmn_name """Create distinct approved Plan;
+retain candidate and decision"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Publish_Approved_Plan .
+
+pm:Meal_Lifecycle_Authorization_Wait_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorization Wait BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorization_Wait"^^xsd:string ;
+    pm:has_bpmn_name """Wait for authorization
+evidence"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_Authorization_Wait_Message_Definition_BPMN_Element .
+
+pm:Meal_Lifecycle_Batch_Wait_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Batch Wait BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Batch_Wait"^^xsd:string ;
+    pm:has_bpmn_name """Wait for completion
+or batch evidence"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_Batch_Wait_Message_Definition_BPMN_Element .
+
+pm:Meal_Lifecycle_Changed_Offer_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Changed Offer BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Changed_Offer"^^xsd:string ;
+    pm:has_bpmn_name """Record refusal and
+new Rasoi offer: 250"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Review_Changed_Offer .
+
+pm:Meal_Lifecycle_Commitment_Wait_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Commitment Wait BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Commitment_Wait"^^xsd:string ;
+    pm:has_bpmn_name """Wait for provider
+evidence update"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_Commitment_Wait_Message_Definition_BPMN_Element .
+
+pm:Meal_Lifecycle_Readiness_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Readiness BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Readiness"^^xsd:string ;
+    pm:has_bpmn_name """Assess quantity, shared spec
+and pickup deadline evidence"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Assess_Pickup_Readiness .
+
+pm:Meal_Lifecycle_Rematch_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Rematch BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Rematch"^^xsd:string ;
+    pm:has_bpmn_name """Rematch immutable Round 3;
+allocate 315 / 360 / 225"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Rematch .
+
+pm:Meal_Lifecycle_Review_Wait_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Review Wait BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Review_Wait"^^xsd:string ;
+    pm:has_bpmn_name """Wait for coordinator
+review evidence"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Lifecycle_Review_Wait_Message_Definition_BPMN_Element .
+
+pm:Meal_Matching_Assess_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Assess BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_documentation "Missing registry or credential evidence is Unknown. An incompatible menu is Unsatisfied. Malformed structural input is reported as an error; it must not be treated as a business deferral. Error recovery is outside this descriptive successful-input view."@en ;
+    pm:has_bpmn_identifier "Meal_Matching_Assess"^^xsd:string ;
+    pm:has_bpmn_name """Validate inputs and
+assess offer eligibility"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Assess_Offers .
+
+pm:Meal_Matching_Close_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Close BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Close"^^xsd:string ;
+    pm:has_bpmn_name """Record unmatched demand
+and notify the requester"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Close_Unmatched .
+
+pm:Meal_Matching_Deadline_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Deadline BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Deadline"^^xsd:string ;
+    pm:has_bpmn_name "Matching deadline"@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Matching_Deadline_Timer_BPMN_Element .
+
+pm:Meal_Matching_Defer_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Defer BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Defer"^^xsd:string ;
+    pm:has_bpmn_name """Record Deferred;
+retain this round
+and its evidence"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Record_Deferral ;
+    pm:has_semantic_reference pm:B2B_Define_Coordination_Mechanisms .
+
+pm:Meal_Matching_Inputs_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Inputs BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Inputs"^^xsd:string ;
+    pm:has_bpmn_name """Capture versioned offers
+and evidence snapshot"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Capture_Inputs .
+
+pm:Meal_Matching_New_Inputs_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching New Inputs BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_New_Inputs"^^xsd:string ;
+    pm:has_bpmn_name "New inputs available"@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Matching_New_Inputs_Message_Definition_BPMN_Element .
+
+pm:Meal_Matching_Requirements_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Requirements BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Requirements"^^xsd:string ;
+    pm:has_bpmn_name """Instantiate goals and
+matching requirements"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Define_Requirements ;
+    pm:has_semantic_reference pm:B2B_Decompose_Goals .
+
+pm:Meal_Matching_Select_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Select BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Select"^^xsd:string ;
+    pm:has_bpmn_name """Select coalition and
+allocate exactly 900 meals"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Select_Coalition ;
+    pm:has_semantic_reference pm:B2B_Assign_Subgoals_To_Suppliers .
+
+pm:Meal_Collaboration_Await_Rasoi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Rasoi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Rasoi"^^xsd:string ;
+    pm:has_bpmn_name """Rasoi
+ready notice"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Await_Rasoi_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Await_Spice_Garden_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Spice Garden BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Spice_Garden"^^xsd:string ;
+    pm:has_bpmn_name """Spice Garden
+ready notice"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Await_Spice_Garden_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Await_Udupi_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Await Udupi BPMN Element"@en ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Await_Udupi"^^xsd:string ;
+    pm:has_bpmn_name """Udupi
+ready notice"""@en ;
+    pm:has_bpmn_type "intermediateCatchEvent"^^xsd:string ;
+    pm:has_contained_bpmn_element pm:Meal_Collaboration_Await_Udupi_Message_Definition_BPMN_Element .
+
+pm:Meal_Collaboration_Rasoi_Report_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Rasoi Report BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Rasoi_Report"^^xsd:string ;
+    pm:has_bpmn_name """Check batch ready by 18:00;
+send pickup-ready notice"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Report_Ready_Rasoi_Round_2 .
+
+pm:Meal_Collaboration_Review_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Review BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Review"^^xsd:string ;
+    pm:has_bpmn_name """Review candidate; obtain
+confirmations and reservations"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Review_Commitments_Round_2 .
+
+pm:Meal_Collaboration_Spice_Garden_Report_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Spice Garden Report BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Spice_Garden_Report"^^xsd:string ;
+    pm:has_bpmn_name """Check batch ready by 18:00;
+send pickup-ready notice"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Report_Ready_Spice_Garden_Round_2 .
+
+pm:Meal_Collaboration_Udupi_Report_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Udupi Report BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Udupi_Report"^^xsd:string ;
+    pm:has_bpmn_name """Check batch ready by 18:00;
+send pickup-ready notice"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Report_Ready_Udupi_Round_2 .
+
+pm:Meal_Lifecycle_Authorize_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorize BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorize"^^xsd:string ;
+    pm:has_bpmn_name """Record cooking authorization
+for approved allocations"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Authorize_Cooking .
+
+pm:Meal_Lifecycle_Collect_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Collect BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Collect"^^xsd:string ;
+    pm:has_bpmn_name """Obtain exact-allocation
+responses and reservations"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Collect_Commitments .
+
+pm:Meal_Lifecycle_Execution_Evidence_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Execution Evidence BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Execution_Evidence"^^xsd:string ;
+    pm:has_bpmn_name """Collect three kitchens’ cooking
+and batch evidence (synthetic)"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Record_Cooking_Evidence .
+
+pm:Meal_Lifecycle_Feasible_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Feasible BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Lifecycle_F04\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Feasible"^^xsd:string ;
+    pm:has_bpmn_name """Admissible
+candidate?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Lifecycle_Review_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Review BPMN Element"@en ;
+    skos:scopeNote "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."@en ;
+    pm:has_binding_context pm:Meal_Order_Lifecycle_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Review"^^xsd:string ;
+    pm:has_bpmn_name """Record separate
+coordinator review decision"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Lifecycle_Review_Plan .
+
+pm:Meal_Matching_Candidate_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Candidate BPMN Element"@en ;
+    rdfs:comment """Candidate selection does not approve the specification, reserve capacity, confirm providers or authorize cooking.
+See the separate collaboration model for those planned gates."""@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Matching_Plan ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Candidate"^^xsd:string ;
+    pm:has_bpmn_name """Build candidate cooking
+and pickup specification"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Matching_Produce_Candidate .
+
+pm:Meal_Matching_Feasible_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Feasible BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Matching_F09\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Feasible"^^xsd:string ;
+    pm:has_bpmn_name """Eligible coalition
+available?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Matching_Input_Merge_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Input Merge BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Converging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Input_Merge"^^xsd:string ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Fork_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Fork BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Fork"^^xsd:string ;
+    pm:has_bpmn_type "parallelGateway"^^xsd:string .
+
+pm:Meal_Collaboration_Ready_Join_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Ready Join BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"gatewayDirection\":\"Converging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Ready_Join"^^xsd:string ;
+    pm:has_bpmn_type "parallelGateway"^^xsd:string .
+
+pm:Meal_Lifecycle_Accepted_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Accepted BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Lifecycle_F12\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Accepted"^^xsd:string ;
+    pm:has_bpmn_name """Coordinator accepts
+this exact candidate?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Lifecycle_Authorized_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Authorized BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Lifecycle_F18\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Authorized"^^xsd:string ;
+    pm:has_bpmn_name """Valid authorization
+for this approved Plan?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Lifecycle_Committed_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Committed BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Lifecycle_F07\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Committed"^^xsd:string ;
+    pm:has_bpmn_name """All providers confirmed
+and capacity reserved?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Lifecycle_Ready_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Lifecycle Ready BPMN Element"@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Lifecycle_F24\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Lifecycle_Ready"^^xsd:string ;
+    pm:has_bpmn_name """All 900 meals ready
+by the pickup deadline?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+
+pm:Meal_Matching_Wait_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Matching Wait BPMN Element"@en ;
+    rdfs:comment """The message/timer race specifies intended behavior.
+The local CLI reproduces the two rounds from explicit snapshots; it does not run this wait."""@en ;
+    pm:has_bpmn_attributes "{\"eventGatewayType\":\"Exclusive\",\"gatewayDirection\":\"Diverging\",\"instantiate\":\"false\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Matching_Wait"^^xsd:string ;
+    pm:has_bpmn_name """New inputs or
+matching deadline?"""@en ;
+    pm:has_bpmn_type "eventBasedGateway"^^xsd:string .
+
+pm:Meal_Collaboration_Authorize_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorize BPMN Element"@en ;
+    skos:scopeNote "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."@en ;
+    pm:has_binding_context pm:Meal_Order_Candidate_Plan_Round_2 ;
+    pm:has_bpmn_attributes "{}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorize"^^xsd:string ;
+    pm:has_bpmn_name """Authorize the three
+cooking allocations"""@en ;
+    pm:has_bpmn_type "task"^^xsd:string ;
+    pm:has_example_reference pm:Meal_Order_Authorize_Cooking_Round_2 .
+
+pm:Meal_Collaboration_Authorized_BPMN_Element a owl:NamedIndividual,
+        pm:BPMN_Element ;
+    rdfs:label "Meal Collaboration Authorized BPMN Element"@en ;
+    rdfs:comment """Positive evidence for approval, confirmations and reservations is required.
+Unknown stays pending; explicit rejection returns for revision."""@en ;
+    pm:has_bpmn_attributes "{\"default\":\"Meal_Collaboration_C04\",\"gatewayDirection\":\"Diverging\"}"^^xsd:string ;
+    pm:has_bpmn_identifier "Meal_Collaboration_Authorized"^^xsd:string ;
+    pm:has_bpmn_name """Approved, confirmed
+and reserved?"""@en ;
+    pm:has_bpmn_type "exclusiveGateway"^^xsd:string .
+

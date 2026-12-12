@@ -1,0 +1,513 @@
+@prefix pm: <https://in2use.com/process_model/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Approved schema increment: one primitive class and two object properties.
+# This is a generation input. The canonical working ontology remains RDF/XML.
+# All data below are synthetic, in the existing namespace and default graph.
+
+pm:Capacity_Reservation_Record a owl:Class ;
+    rdfs:subClassOf pm:Document_Version ;
+    rdfs:label "Capacity Reservation Record"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "An immutable record of an identified issuer's assertion that a stated quantity of capacity has been reserved for an exact planned assignment over an identified interval. It supplies evidence about a reservation; creating or storing the record does not itself reserve external capacity, prove authenticity, or establish that a reservation remains effective at a later time."@en .
+
+pm:has_record_issuer a owl:ObjectProperty ;
+    rdfs:domain pm:Document_Version ;
+    rdfs:range prov:Agent ;
+    rdfs:label "has record issuer"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Identifies the agent presented as issuing the record and taking responsibility for its assertion or decision. The link does not authenticate the issuer or establish that the issuer has the authority required by an application policy."@en .
+
+pm:has_reserved_interval a owl:ObjectProperty ;
+    rdfs:domain pm:Capacity_Reservation_Record ;
+    rdfs:range time:ProperInterval ;
+    rdfs:label "has reserved interval"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Identifies the interval for which the record asserts that its stated capacity quantity is reserved for its documented assignment. This is the production-capacity interval, not the record's creation time or an automatic guarantee that the record remains current."@en .
+
+pm:Meal_Order_Coordinator a prov:Agent ;
+    rdfs:label "Meal Order Coordinator"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "The fictional coordination agent stipulated by the meal lifecycle demonstration policy to review and approve the exact collaboration specification and issue cooking authorization. This example-specific authority is supplied synthetic data, not a conclusion about governance in every collaboration or an attribution to a real person."@en .
+
+pm:Meal_Lifecycle_Evidence_Policy_V1 a pm:Document_Version ;
+    rdfs:label "Meal Lifecycle Evidence Policy V1"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    prov:generatedAtTime "2027-03-10T12:30:00+05:30"^^xsd:dateTime ;
+    skos:definition "Immutable synthetic evidence acceptance policy for the bounded meal confirmation, approval, revision and ready-for-pickup demonstration."@en ;
+    skos:scopeNote "All providers, responses, reservation records, reviewer decisions and execution templates in this fixture are fictional. Only records explicitly included in the selected review input may be assessed. An identified provider issuer is accepted as authoritative for its exact assignment under this demonstration assumption; the fictional Meal Order Coordinator has authority to approve the collaboration plan and issue cooking authorization. Scoped responses, reservations and coordinator decisions apply only at the exact review as-of instant linked by time:hasTime, distinct from record creation time. At that stipulated instant no outside capacity contention, intervening withdrawal or cancellation is represented for these exact records. A record's existence does not establish a current hold at any other time. No external authenticity check or reservation-system transaction occurs. Reserve exactly the 900 allocated meals across the selected providers; the ten-percent matching buffer remains declared, unreserved headroom. Changes to provider, offer, quantity, item/process specification or production window require new requests and evidence. An approved copy with a validated one-to-one unchanged-term mapping may use the exact candidate-bound evidence. Explicit synthetic trace templates provide the source of any later depicted authorization, cooking execution and ready reports; no such execution follows from approval alone. Readiness ends at meals ready for pickup and excludes pickup, transport and buyer handover."@en .
+
+pm:Rasoi_Collective_Offer_V2 a pm:Capacity_Offer ;
+    rdfs:label "Rasoi Collective Offer V2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Immutable synthetic revision of Rasoi Collective's offer reducing its declared meal capacity from 300 to 250 for the same item, process and production interval, before final plan approval or reservation."@en ;
+    pm:has_previous_version pm:Rasoi_Collective_Offer_V1 ;
+    pm:has_document_series pm:Rasoi_Collective_Offer_Series ;
+    pm:has_offering_agent pm:Rasoi_Collective ;
+    pm:has_declared_capacity "250"^^xsd:nonNegativeInteger ;
+    pm:has_item_specification pm:Standard_Vegetarian_Thali_V1 ;
+    pm:has_documented_specification pm:Cook_Meal_Batch_Step ;
+    pm:has_availability_interval pm:Meal_Production_Window_V1 ;
+    prov:generatedAtTime "2027-03-10T12:40:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Lifecycle_Evidence_Policy_V1 .
+
+pm:Meal_Registry_Snapshot_Round_3 a pm:Registry_Snapshot ;
+    rdfs:label "Meal Registry Snapshot Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Immutable synthetic positive active-registration evidence for the revised matching round, applicable at 2027-03-10 12:45 +05:30."@en ;
+    skos:scopeNote "Partial-world evidence: these providers are stipulated active under the same demonstration registration criterion as Round 2, at this new exact as-of time. Absence is Unknown and does not establish nonexistence or non-registration. This is a new synthetic observation, not a live network lookup or a silent extension of an old snapshot's freshness."@en ;
+    pm:has_as_of_time "2027-03-10T12:45:00+05:30"^^xsd:dateTime ;
+    pm:has_registered_provider pm:Cloud_Kitchen, pm:Rasoi_Collective, pm:Spice_Garden, pm:Trattoria, pm:Udupi_Kitchen ;
+    prov:wasDerivedFrom pm:Meal_Matching_Demonstration_Registry, pm:Meal_Registry_Snapshot_Round_2, pm:Meal_Matching_Evidence_Assumptions_V1, pm:Meal_Lifecycle_Evidence_Policy_V1 .
+
+pm:Meal_Matching_Inputs_Round_3 a pm:Matching_Input_Snapshot ;
+    rdfs:label "Meal Matching Inputs Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Immutable exact matching input membership following Rasoi Collective's declared capacity reduction to 250. The original Round 2 snapshot, offer versions and assessments remain unchanged."@en ;
+    skos:scopeNote "Only the listed offer and evidence versions apply. Rasoi V2 replaces V1 within this new snapshot; other offers, requirements and applicable credential records are retained. No confirmation, reservation, approval or cooking execution is established by this matching input."@en ;
+    pm:has_as_of_time "2027-03-10T12:45:00+05:30"^^xsd:dateTime ;
+    pm:has_matching_requirements pm:Meal_Order_Matching_Requirements_V1 ;
+    pm:has_candidate_offer pm:Cloud_Kitchen_Offer_V1, pm:Ghost_Kitchen_Offer_V1, pm:Rasoi_Collective_Offer_V2, pm:Spice_Garden_Offer_V1, pm:Trattoria_Offer_V1, pm:Udupi_Kitchen_Offer_V1 ;
+    pm:has_credential_record pm:Rasoi_Collective_FSSAI_Record_V1, pm:Spice_Garden_FSSAI_Record_V1, pm:Trattoria_FSSAI_Record_V1, pm:Udupi_Kitchen_FSSAI_Record_V1 ;
+    pm:has_registry_snapshot pm:Meal_Registry_Snapshot_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Matching_Inputs_Round_2, pm:Meal_Matching_Evidence_Assumptions_V1, pm:Meal_Lifecycle_Evidence_Policy_V1 .
+
+# time:hasTime means the exact evidence applicability instant only in this
+# documented review-input contract. Do not use has_as_of_time on these records:
+# its existing domain is the union of matching and registry snapshots.
+
+pm:Meal_Order_Review_As_Of_Round_2 a time:Instant ;
+    rdfs:label "Meal Order Review As Of Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T12:40:00+05:30"^^xsd:dateTimeStamp ;
+    skos:definition "The exact synthetic evidence applicability instant for meal lifecycle review 2, distinct from document creation and assessment execution times."@en .
+
+pm:Meal_Order_Candidate_Description_Round_2 a pm:Document_Version ;
+    rdfs:label "Meal Order Candidate Description Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Candidate_Plan_Round_2, pm:Meal_Order_Assignment_Spice_Garden_Round_2, pm:Meal_Order_Assignment_Udupi_Round_2, pm:Meal_Order_Assignment_Rasoi_Round_2 ;
+    prov:wasDerivedFrom pm:Meal_Matching_Inputs_Round_2, pm:Meal_Matching_Decision_Round_2 ;
+    prov:generatedAtTime "2027-03-10T12:30:00+05:30"^^xsd:dateTime ;
+    skos:definition "An immutable description identifying this exact candidate plan and its three intended assignments. The document and the plan are distinct objects; the description does not approve the plan."@en .
+
+pm:Meal_Order_Provider_Request_Spice_Garden_Round_2 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Spice Garden Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Spice_Garden_Round_2 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:35:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 300 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Request_Udupi_Round_2 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Udupi Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Udupi_Round_2 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:35:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 343 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Request_Rasoi_Round_2 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Rasoi Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Rasoi_Round_2 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:35:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 257 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Response_Rasoi_Round_2 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Provider Response Rasoi Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Provider_Request_Rasoi_Round_2 ;
+    pm:has_record_issuer pm:Rasoi_Collective ;
+    pm:has_outcome pm:Rejected ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_2 ;
+    prov:generatedAtTime "2027-03-10T12:40:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Rasoi_Round_2, pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1, pm:Rasoi_Collective_Offer_V2 ;
+    skos:definition "The provider explicitly rejects the original 257-meal request after its declared available capacity is reduced to 250 in Rasoi Collective Offer V2. This is a pre-approval revision; no reservation is asserted."@en .
+
+pm:Meal_Order_Review_Decision_Round_2 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Review Decision Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Candidate_Description_Round_2 ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_outcome pm:Rejected ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_2 ;
+    prov:generatedAtTime "2027-03-10T12:40:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The fictional coordinator explicitly rejects approval of the Round 2 candidate in this lifecycle case following Rasoi's rejection; the original matching decision remains Proposed."@en .
+
+pm:Meal_Order_Review_Inputs_Round_2 a pm:Document_Version ;
+    rdfs:label "Meal Order Review Inputs Round 2"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_2 ;
+    prov:generatedAtTime "2027-03-10T12:40:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_2, pm:Meal_Lifecycle_Evidence_Policy_V1, pm:Meal_Order_Provider_Request_Spice_Garden_Round_2, pm:Meal_Order_Provider_Request_Udupi_Round_2, pm:Meal_Order_Provider_Request_Rasoi_Round_2, pm:Meal_Order_Provider_Response_Rasoi_Round_2, pm:Meal_Order_Review_Decision_Round_2 ;
+    skos:definition "Immutable exact review-input membership for Round 2 of the synthetic lifecycle. Direct prov:wasDerivedFrom members identify the candidate description, all requests, each supplied response and reservation, the coordinator decision and the policy. Missing records are missing evidence, not fabricated negative records."@en ;
+    skos:scopeNote "The evaluator uses only the direct membership and the identified immutable dependencies; it must not search all graph records for a more convenient response. time:hasTime identifies the exact applicability instant. Supplied assertions are evaluated under Meal Lifecycle Evidence Policy V1, not treated as external facts."@en .
+
+pm:Meal_Order_Review_As_Of_Round_3 a time:Instant ;
+    rdfs:label "Meal Order Review As Of Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T12:50:00+05:30"^^xsd:dateTimeStamp ;
+    skos:definition "The exact synthetic evidence applicability instant for meal lifecycle review 3, distinct from document creation and assessment execution times."@en .
+
+pm:Meal_Order_Candidate_Description_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Candidate Description Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Candidate_Plan_Round_3, pm:Meal_Order_Assignment_Spice_Garden_Round_3, pm:Meal_Order_Assignment_Udupi_Round_3, pm:Meal_Order_Assignment_Rasoi_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Matching_Inputs_Round_3, pm:Meal_Matching_Decision_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:45:00+05:30"^^xsd:dateTime ;
+    skos:definition "An immutable description identifying this exact candidate plan and its three intended assignments. The document and the plan are distinct objects; the description does not approve the plan."@en .
+
+pm:Meal_Order_Provider_Request_Spice_Garden_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Spice Garden Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Spice_Garden_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:46:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 315 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Response_Spice_Garden_Round_3 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Provider Response Spice Garden Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Provider_Request_Spice_Garden_Round_3 ;
+    pm:has_record_issuer pm:Spice_Garden ;
+    pm:has_outcome pm:Approved ;
+    rdfs:comment "Approved here means this provider accepts its own identified assignment request; it does not approve the whole collaboration plan."@en ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Spice_Garden_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The provider explicitly accepts its exact candidate assignment request. This response is evidence of that bounded confirmation; a separate reservation record is required, and no cooking has started."@en .
+
+pm:Meal_Order_Capacity_Reservation_Spice_Garden_Round_3 a pm:Capacity_Reservation_Record ;
+    rdfs:label "Meal Order Capacity Reservation Spice Garden Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Spice_Garden ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Spice_Garden_Round_3 ;
+    pm:has_quantity "315"^^xsd:nonNegativeInteger ;
+    pm:has_reserved_interval pm:Meal_Production_Window_V1 ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Spice_Garden_Round_3, pm:Meal_Order_Provider_Response_Spice_Garden_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Synthetic provider-issued assertion of reserved capacity for the exact 315-meal candidate assignment over the production interval, accepted only under the bounded policy and exact review as-of instant. This record is not an external booking transaction, a permanent reservation status, or evidence of cooking execution."@en .
+
+pm:Meal_Order_Provider_Request_Udupi_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Udupi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Udupi_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:46:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 360 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Response_Udupi_Round_3 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Provider Response Udupi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Provider_Request_Udupi_Round_3 ;
+    pm:has_record_issuer pm:Udupi_Kitchen ;
+    pm:has_outcome pm:Approved ;
+    rdfs:comment "Approved here means this provider accepts its own identified assignment request; it does not approve the whole collaboration plan."@en ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Udupi_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The provider explicitly accepts its exact candidate assignment request. This response is evidence of that bounded confirmation; a separate reservation record is required, and no cooking has started."@en .
+
+pm:Meal_Order_Capacity_Reservation_Udupi_Round_3 a pm:Capacity_Reservation_Record ;
+    rdfs:label "Meal Order Capacity Reservation Udupi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Udupi_Kitchen ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Udupi_Round_3 ;
+    pm:has_quantity "360"^^xsd:nonNegativeInteger ;
+    pm:has_reserved_interval pm:Meal_Production_Window_V1 ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Udupi_Round_3, pm:Meal_Order_Provider_Response_Udupi_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Synthetic provider-issued assertion of reserved capacity for the exact 360-meal candidate assignment over the production interval, accepted only under the bounded policy and exact review as-of instant. This record is not an external booking transaction, a permanent reservation status, or evidence of cooking execution."@en .
+
+pm:Meal_Order_Provider_Request_Rasoi_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Provider Request Rasoi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Rasoi_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    prov:generatedAtTime "2027-03-10T12:46:00+05:30"^^xsd:dateTime ;
+    skos:definition "The synthetic request for the assigned provider to accept its exact candidate allocation of 225 specified meals and reserve that same quantity for the production interval. Provider, offer, quantity, role and item/process/window terms are fixed by the referenced assignment and candidate inputs."@en .
+
+pm:Meal_Order_Provider_Response_Rasoi_Round_3 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Provider Response Rasoi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Provider_Request_Rasoi_Round_3 ;
+    pm:has_record_issuer pm:Rasoi_Collective ;
+    pm:has_outcome pm:Approved ;
+    rdfs:comment "Approved here means this provider accepts its own identified assignment request; it does not approve the whole collaboration plan."@en ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Rasoi_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The provider explicitly accepts its exact candidate assignment request. This response is evidence of that bounded confirmation; a separate reservation record is required, and no cooking has started."@en .
+
+pm:Meal_Order_Capacity_Reservation_Rasoi_Round_3 a pm:Capacity_Reservation_Record ;
+    rdfs:label "Meal Order Capacity Reservation Rasoi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Rasoi_Collective ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Rasoi_Round_3 ;
+    pm:has_quantity "225"^^xsd:nonNegativeInteger ;
+    pm:has_reserved_interval pm:Meal_Production_Window_V1 ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Provider_Request_Rasoi_Round_3, pm:Meal_Order_Provider_Response_Rasoi_Round_3, pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Synthetic provider-issued assertion of reserved capacity for the exact 225-meal candidate assignment over the production interval, accepted only under the bounded policy and exact review as-of instant. This record is not an external booking transaction, a permanent reservation status, or evidence of cooking execution."@en .
+
+pm:Meal_Order_Review_Decision_Round_3 a pm:Decision_Result, pm:Document_Version ;
+    rdfs:label "Meal Order Review Decision Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_subject_version pm:Meal_Order_Candidate_Description_Round_3 ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    pm:has_outcome pm:Approved ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The fictional coordinator explicitly accepts the exact Round 3 candidate for approval under the stipulated authority and evidence policy. The executable review must still validate all three confirmations and reservation records before constructing a distinct approved plan."@en .
+
+pm:Meal_Order_Review_Inputs_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Review Inputs Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    time:hasTime pm:Meal_Order_Review_As_Of_Round_3 ;
+    prov:generatedAtTime "2027-03-10T12:50:00+05:30"^^xsd:dateTime ;
+    prov:wasDerivedFrom pm:Meal_Order_Candidate_Description_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1, pm:Meal_Order_Provider_Request_Spice_Garden_Round_3, pm:Meal_Order_Provider_Response_Spice_Garden_Round_3, pm:Meal_Order_Capacity_Reservation_Spice_Garden_Round_3, pm:Meal_Order_Provider_Request_Udupi_Round_3, pm:Meal_Order_Provider_Response_Udupi_Round_3, pm:Meal_Order_Capacity_Reservation_Udupi_Round_3, pm:Meal_Order_Provider_Request_Rasoi_Round_3, pm:Meal_Order_Provider_Response_Rasoi_Round_3, pm:Meal_Order_Capacity_Reservation_Rasoi_Round_3, pm:Meal_Order_Review_Decision_Round_3 ;
+    skos:definition "Immutable exact review-input membership for Round 3 of the synthetic lifecycle. Direct prov:wasDerivedFrom members identify the candidate description, all requests, each supplied response and reservation, the coordinator decision and the policy. Missing records are missing evidence, not fabricated negative records."@en ;
+    skos:scopeNote "The evaluator uses only the direct membership and the identified immutable dependencies; it must not search all graph records for a more convenient response. time:hasTime identifies the exact applicability instant. Supplied assertions are evaluated under Meal Lifecycle Evidence Policy V1, not treated as external facts."@en .
+
+pm:Meal_Lifecycle_Evidence_Applicability_Condition a pm:State_Description ;
+    rdfs:label "Meal Lifecycle Evidence Applicability Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether the identified supplied record has the required type, exact subject and issuer, and is applicable at the selected review as-of instant under the explicit evidence policy. An inapplicable record does not establish real-world rejection or absence of another reservation."@en ;
+    pm:has_state_test pm:Meal_Lifecycle_Evidence_Applicability_Test .
+
+pm:Meal_Lifecycle_Evidence_Applicability_Test a pm:State_Test ;
+    rdfs:label "Meal Lifecycle Evidence Applicability Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether the identified supplied record has the required type, exact subject and issuer, and is applicable at the selected review as-of instant under the explicit evidence policy. An inapplicable record does not establish real-world rejection or absence of another reservation."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: evidence_applicability. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Provider_Confirmation_Condition a pm:State_Description ;
+    rdfs:label "Meal Provider Confirmation Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether an applicable explicitly included provider response accepts the exact candidate assignment request. An applicable rejection establishes failure for that request; missing or inapplicable response evidence remains Unknown."@en ;
+    pm:has_state_test pm:Meal_Provider_Confirmation_Test .
+
+pm:Meal_Provider_Confirmation_Test a pm:State_Test ;
+    rdfs:label "Meal Provider Confirmation Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether an applicable explicitly included provider response accepts the exact candidate assignment request. An applicable rejection establishes failure for that request; missing or inapplicable response evidence remains Unknown."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: provider_confirmation. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Reservation_Coverage_Condition a pm:State_Description ;
+    rdfs:label "Meal Reservation Coverage Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether applicable explicitly included provider-issued reservation evidence covers the exact candidate assignment quantity and production interval. The fixture requires exactly the allocated quantity; headroom is unreserved. A recorded mismatch is not a market-wide assertion that no other reservation exists."@en ;
+    pm:has_state_test pm:Meal_Reservation_Coverage_Test .
+
+pm:Meal_Reservation_Coverage_Test a pm:State_Test ;
+    rdfs:label "Meal Reservation Coverage Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether applicable explicitly included provider-issued reservation evidence covers the exact candidate assignment quantity and production interval. The fixture requires exactly the allocated quantity; headroom is unreserved. A recorded mismatch is not a market-wide assertion that no other reservation exists."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: reservation_coverage. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Coordinator_Approval_Condition a pm:State_Description ;
+    rdfs:label "Meal Coordinator Approval Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether the explicitly identified authorized fictional coordinator accepts the exact candidate-description version at the selected review as-of instant. Provider confirmation does not substitute for this separate decision."@en ;
+    pm:has_state_test pm:Meal_Coordinator_Approval_Test .
+
+pm:Meal_Coordinator_Approval_Test a pm:State_Test ;
+    rdfs:label "Meal Coordinator Approval Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks whether the explicitly identified authorized fictional coordinator accepts the exact candidate-description version at the selected review as-of instant. Provider confirmation does not substitute for this separate decision."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: coordinator_approval. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Plan_Approval_Condition a pm:State_Description ;
+    rdfs:label "Meal Plan Approval Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Combines the exact candidate confirmation, reservation and coordinator review assessments. A distinct approved specification may be constructed only when every required component is Satisfied; the original candidate and its matching decision remain unchanged."@en ;
+    pm:has_state_test pm:Meal_Plan_Approval_Test .
+
+pm:Meal_Plan_Approval_Test a pm:State_Test ;
+    rdfs:label "Meal Plan Approval Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Combines the exact candidate confirmation, reservation and coordinator review assessments. A distinct approved specification may be constructed only when every required component is Satisfied; the original candidate and its matching decision remain unchanged."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: plan_approval. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Cooking_Authorization_Condition a pm:State_Description ;
+    rdfs:label "Meal Cooking Authorization Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks explicitly supplied authorization evidence for the exact approved specification and its allocations, under the stipulated coordinator authority. Approval by itself does not establish authorization or cooking execution."@en ;
+    pm:has_state_test pm:Meal_Cooking_Authorization_Test .
+
+pm:Meal_Cooking_Authorization_Test a pm:State_Test ;
+    rdfs:label "Meal Cooking Authorization Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks explicitly supplied authorization evidence for the exact approved specification and its allocations, under the stipulated coordinator authority. Approval by itself does not establish authorization or cooking execution."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: cooking_authorization. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Execution_Evidence_Condition a pm:State_Description ;
+    rdfs:label "Meal Execution Evidence Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks explicit operational execution evidence and its exact approved assignment mapping, quantities, item specification and times. The demonstration trace is synthetic and must not be presented as real production. Matching, confirmation and approval alone do not supply execution evidence."@en ;
+    pm:has_state_test pm:Meal_Execution_Evidence_Test .
+
+pm:Meal_Execution_Evidence_Test a pm:State_Test ;
+    rdfs:label "Meal Execution Evidence Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks explicit operational execution evidence and its exact approved assignment mapping, quantities, item specification and times. The demonstration trace is synthetic and must not be presented as real production. Matching, confirmation and approval alone do not supply execution evidence."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: execution_evidence. The concrete implementation identifier is recorded on the evaluation."@en .
+
+pm:Meal_Pickup_Readiness_Condition a pm:State_Description ;
+    rdfs:label "Meal Pickup Readiness Condition"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks applicable ready reports and execution evidence for all exact approved assignments, requiring the specified quantities to total 900 without duplicate counting and readiness within the agreed production window. An applicable demonstrated shortfall or late completion is Unsatisfied even if another report is missing; absent evidence without a demonstrated failure remains Unknown. No pickup or delivery is established."@en ;
+    pm:has_state_test pm:Meal_Pickup_Readiness_Test .
+
+pm:Meal_Pickup_Readiness_Test a pm:State_Test ;
+    rdfs:label "Meal Pickup Readiness Test"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    skos:definition "Checks applicable ready reports and execution evidence for all exact approved assignments, requiring the specified quantities to total 900 without duplicate counting and readiness within the agreed production window. An applicable demonstrated shortfall or late completion is Unsatisfied even if another report is missing; absent evidence without a demonstrated failure remains Unknown. No pickup or delivery is established."@en ;
+    pm:has_evaluation_method pm:Python_Evaluation ;
+    pm:has_source_document pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    pm:has_source_locator "Meal lifecycle Python assessment dispatch key: pickup_readiness. The concrete implementation identifier is recorded on the evaluation."@en .
+
+# Explicit synthetic trace templates; no cooking Activity is asserted here.
+
+pm:Meal_Order_Authorization_Template_Instant_Round_3 a time:Instant ;
+    rdfs:label "Meal Order Authorization Template Instant Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T13:00:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Authorization_Template_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Authorization Template Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_documented_specification pm:Meal_Order_Candidate_Plan_Round_3 ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    time:hasTime pm:Meal_Order_Authorization_Template_Instant_Round_3 ;
+    prov:wasDerivedFrom pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "An explicit synthetic trace template stipulating that the fictional coordinator issues cooking authorization at 13:00 for the unchanged approved copy of the Round 3 candidate, only after review accepts it. This template is a source instruction for a depicted fictional trace; it is not an actual authorization decision or proof that any cooking began."@en .
+
+pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval_Beginning a time:Instant ;
+    rdfs:label "Meal Order Execution Template Spice Garden Round 3 Interval Beginning"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T15:00:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval_End a time:Instant ;
+    rdfs:label "Meal Order Execution Template Spice Garden Round 3 Interval End"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T17:50:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval a time:ProperInterval ;
+    rdfs:label "Meal Order Execution Template Spice Garden Round 3 Interval"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:hasBeginning pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval_Beginning ;
+    time:hasEnd pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval_End ;
+    skos:definition "The stipulated start and completion/ready times for this provider in the explicitly fictional execution trace. It does not establish an actual process interval in the real world."@en .
+
+pm:Meal_Order_Execution_Template_Spice_Garden_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Execution Template Spice Garden Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Spice_Garden_Round_3 ;
+    pm:has_record_issuer pm:Spice_Garden ;
+    pm:has_quantity "315"^^xsd:nonNegativeInteger ;
+    pm:has_item_specification pm:Standard_Vegetarian_Thali_V1 ;
+    time:hasTime pm:Meal_Order_Execution_Template_Spice_Garden_Round_3_Interval ;
+    prov:wasDerivedFrom pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Explicit synthetic trace template for this candidate assignment, stipulating 315 completed specified meals ready at 17:50 after a 15:00 start. Runtime trace generation must first map the exact unchanged terms to an accepted approved assignment and produce separate fictional execution and ready-report records. The template itself is not a cooking Activity or evidence of actual production."@en .
+
+pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval_Beginning a time:Instant ;
+    rdfs:label "Meal Order Execution Template Udupi Round 3 Interval Beginning"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T15:00:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval_End a time:Instant ;
+    rdfs:label "Meal Order Execution Template Udupi Round 3 Interval End"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T17:52:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval a time:ProperInterval ;
+    rdfs:label "Meal Order Execution Template Udupi Round 3 Interval"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:hasBeginning pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval_Beginning ;
+    time:hasEnd pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval_End ;
+    skos:definition "The stipulated start and completion/ready times for this provider in the explicitly fictional execution trace. It does not establish an actual process interval in the real world."@en .
+
+pm:Meal_Order_Execution_Template_Udupi_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Execution Template Udupi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Udupi_Round_3 ;
+    pm:has_record_issuer pm:Udupi_Kitchen ;
+    pm:has_quantity "360"^^xsd:nonNegativeInteger ;
+    pm:has_item_specification pm:Standard_Vegetarian_Thali_V1 ;
+    time:hasTime pm:Meal_Order_Execution_Template_Udupi_Round_3_Interval ;
+    prov:wasDerivedFrom pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Explicit synthetic trace template for this candidate assignment, stipulating 360 completed specified meals ready at 17:52 after a 15:00 start. Runtime trace generation must first map the exact unchanged terms to an accepted approved assignment and produce separate fictional execution and ready-report records. The template itself is not a cooking Activity or evidence of actual production."@en .
+
+pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval_Beginning a time:Instant ;
+    rdfs:label "Meal Order Execution Template Rasoi Round 3 Interval Beginning"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T15:00:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval_End a time:Instant ;
+    rdfs:label "Meal Order Execution Template Rasoi Round 3 Interval End"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:inXSDDateTimeStamp "2027-03-10T17:54:00+05:30"^^xsd:dateTimeStamp .
+
+pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval a time:ProperInterval ;
+    rdfs:label "Meal Order Execution Template Rasoi Round 3 Interval"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    time:hasBeginning pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval_Beginning ;
+    time:hasEnd pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval_End ;
+    skos:definition "The stipulated start and completion/ready times for this provider in the explicitly fictional execution trace. It does not establish an actual process interval in the real world."@en .
+
+pm:Meal_Order_Execution_Template_Rasoi_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Execution Template Rasoi Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_documented_specification pm:Meal_Order_Assignment_Rasoi_Round_3 ;
+    pm:has_record_issuer pm:Rasoi_Collective ;
+    pm:has_quantity "225"^^xsd:nonNegativeInteger ;
+    pm:has_item_specification pm:Standard_Vegetarian_Thali_V1 ;
+    time:hasTime pm:Meal_Order_Execution_Template_Rasoi_Round_3_Interval ;
+    prov:wasDerivedFrom pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "Explicit synthetic trace template for this candidate assignment, stipulating 225 completed specified meals ready at 17:54 after a 15:00 start. Runtime trace generation must first map the exact unchanged terms to an accepted approved assignment and produce separate fictional execution and ready-report records. The template itself is not a cooking Activity or evidence of actual production."@en .
+
+pm:Meal_Order_Execution_Trace_Template_Round_3 a pm:Document_Version ;
+    rdfs:label "Meal Order Execution Trace Template Round 3"@en ;
+    rdfs:isDefinedBy <https://in2use.com/process_model> ;
+    pm:has_documented_specification pm:Meal_Order_Candidate_Plan_Round_3 ;
+    pm:has_record_issuer pm:Meal_Order_Coordinator ;
+    prov:wasDerivedFrom pm:Meal_Order_Authorization_Template_Round_3, pm:Meal_Order_Execution_Template_Spice_Garden_Round_3, pm:Meal_Order_Execution_Template_Udupi_Round_3, pm:Meal_Order_Execution_Template_Rasoi_Round_3, pm:Meal_Lifecycle_Evidence_Policy_V1 ;
+    skos:definition "The bounded master source for an explicitly fictional Round 3 execution trace. Its direct provenance members specify one authorization template and exactly one provider template for each candidate assignment. Only an accepted review with a one-to-one unchanged-term approved mapping permits generating the depicted authorization, cooking and ready-report records. These templates are neither real operational evidence nor consequences inferred from approval alone. No pickup, transport or buyer handover is depicted."@en .

@@ -1,0 +1,3664 @@
+{
+  "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+  "scope": "Two descriptive meal-order models only. No general XML export or executable BPMN integration.",
+  "documents": [
+    {
+      "file": "Meal_Order_Matching.bpmn",
+      "source_path": "meal_order_matching/bpmn/Meal_Order_Matching.bpmn",
+      "sha256": "5b19c7d295133024734b86dfb022bc85880112c96def37c79ae7efd84d6bf399",
+      "model_iri": "https://in2use.com/process_model/Meal_Order_Matching_BPMN_Model",
+      "records": [
+        {
+          "id": "Meal_Matching_Assess",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Validate inputs and\nassess offer eligibility",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Missing registry or credential evidence is Unknown. An incompatible menu is Unsatisfied. Malformed structural input is reported as an error; it must not be treated as a business deferral. Error recovery is outside this descriptive successful-input view."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Assess_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Assess_Offers",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Candidate",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Build candidate cooking\nand pickup specification",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Candidate_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Produce_Candidate",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Close",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Record unmatched demand\nand notify the requester",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Close_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Close_Unmatched",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Deadline",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Matching deadline",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Deadline_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Deadline_Time",
+          "type": "timeDate",
+          "parent": "Meal_Matching_Deadline_Timer",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "matching_deadline",
+          "documentation": [
+            "Symbolic deadline; no fixture date or timer is executed by this model."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Deadline_Time_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Deadline_Timer",
+          "type": "timerEventDefinition",
+          "parent": "Meal_Matching_Deadline",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "A future application must supply the matching deadline and implement the timer. This example does not claim a running subscription."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Deadline_Timer_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Defer",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Record Deferred;\nretain this round\nand its evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Defer_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/B2B_Define_Coordination_Mechanisms",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Record_Deferral",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Start",
+          "target": "Meal_Matching_Requirements",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Requirements",
+          "target": "Meal_Matching_Input_Merge",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Input_Merge",
+          "target": "Meal_Matching_Inputs",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F04",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Inputs",
+          "target": "Meal_Matching_Assess",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F04_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F05",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Assess",
+          "target": "Meal_Matching_Select",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F05_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F06",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Select",
+          "target": "Meal_Matching_Feasible",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F06_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F07",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Yes",
+          "source": "Meal_Matching_Feasible",
+          "target": "Meal_Matching_Candidate",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F07_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F07_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Matching_F07",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "eligible_coalition_available",
+          "documentation": [
+            "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F07_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F08",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Candidate",
+          "target": "Meal_Matching_Proposed",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F08_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F09",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "No eligible coalition",
+          "source": "Meal_Matching_Feasible",
+          "target": "Meal_Matching_Defer",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F09_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F10",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Defer",
+          "target": "Meal_Matching_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F10_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F11",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Wait",
+          "target": "Meal_Matching_New_Inputs",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F11_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F12",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Wait",
+          "target": "Meal_Matching_Deadline",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F12_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F13",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_New_Inputs",
+          "target": "Meal_Matching_Input_Merge",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F13_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F14",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Deadline",
+          "target": "Meal_Matching_Close",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F14_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_F15",
+          "type": "sequenceFlow",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Matching_Close",
+          "target": "Meal_Matching_Unmatched",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_F15_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Feasible",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Matching_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Matching_F09"
+          },
+          "name": "Eligible coalition\navailable?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Feasible_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Input_Merge",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Matching_Process",
+          "attributes": {
+            "gatewayDirection": "Converging"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Input_Merge_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Inputs",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Capture versioned offers\nand evidence snapshot",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Inputs_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Capture_Inputs",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_New_Inputs",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "New inputs available",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_New_Inputs_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_New_Inputs_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Matching_New_Inputs",
+          "attributes": {
+            "messageRef": "Meal_Matching_Offer_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_New_Inputs_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Offer_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "New candidate offer or evidence snapshot available",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Offer_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Pending",
+          "type": "textAnnotation",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Candidate selection does not approve the specification, reserve capacity, confirm providers or authorize cooking.\nSee the separate collaboration model for those planned gates.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Matching_Candidate"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Pending_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Pending_Association",
+          "type": "association",
+          "parent": "Meal_Matching_Process",
+          "attributes": {
+            "associationDirection": "None"
+          },
+          "name": null,
+          "source": "Meal_Matching_Candidate",
+          "target": "Meal_Matching_Pending",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Pending_Association_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Design a meal-order candidate plan",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "A descriptive refinement of the collaboration design method for the two-round meal-order fixture. The Python matcher implements validation, eligibility, selection and allocation. It does not run the message/timer wait, issue confirmations or execute the catering plan. Each retry uses a distinct immutable input snapshot. The visible timer is an unconfigured deadline requirement."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Process_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/Collaboration_Design_Methodology",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Proposed",
+          "type": "endEvent",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Candidate proposed;\ncommitments pending",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Proposed_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Requirements",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Instantiate goals and\nmatching requirements",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Requirements_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/B2B_Decompose_Goals",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Define_Requirements",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Scope",
+          "type": "textAnnotation",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: 900 meals; eligible declared capacity at least 990; at most three providers.\nRound 1: 750 eligible capacity, Deferred. Round 2: 1,050, Proposed.\nThe input fixture, method and candidate operational plan have separate identities.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Matching_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Scope_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Select",
+          "type": "task",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Select coalition and\nallocate exactly 900 meals",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Select_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/B2B_Assign_Subgoals_To_Suppliers",
+            "example_iri": "https://in2use.com/process_model/Meal_Matching_Select_Coalition",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Matching_Plan",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Matching_Start",
+          "type": "startEvent",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "Order available",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Start_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Unmatched",
+          "type": "endEvent",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": "No candidate by\nthe deadline",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Unmatched_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Wait",
+          "type": "eventBasedGateway",
+          "parent": "Meal_Matching_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "eventGatewayType": "Exclusive",
+            "instantiate": "false"
+          },
+          "name": "New inputs or\nmatching deadline?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Waiting",
+          "type": "textAnnotation",
+          "parent": "Meal_Matching_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: The message/timer race specifies intended behavior.\nThe local CLI reproduces the two rounds from explicit snapshots; it does not run this wait.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Matching_Wait"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Waiting_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Matching_Waiting_Association",
+          "type": "association",
+          "parent": "Meal_Matching_Process",
+          "attributes": {
+            "associationDirection": "None"
+          },
+          "name": null,
+          "source": "Meal_Matching_Wait",
+          "target": "Meal_Matching_Waiting",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Matching_Waiting_Association_BPMN_Element"
+          }
+        }
+      ]
+    },
+    {
+      "file": "Meal_Order_Collaboration.bpmn",
+      "source_path": "meal_order_matching/bpmn/Meal_Order_Collaboration.bpmn",
+      "sha256": "6e067a1bcf584532a9aa08d969e69befb7eb8ff3976e89aa4020a8cd27d82ce3",
+      "model_iri": "https://in2use.com/process_model/Meal_Order_Collaboration_BPMN_Model",
+      "records": [
+        {
+          "id": "Meal_Collaboration_Authorize",
+          "type": "task",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Authorize the three\ncooking allocations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Authorize_Cooking_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Rasoi",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Rasoi_Message"
+          },
+          "name": "Authorization",
+          "source": "Meal_Collaboration_Authorize",
+          "target": "Meal_Collaboration_Rasoi_Start",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Rasoi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Rasoi_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Cooking authorization for Rasoi",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Rasoi_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Spice_Garden",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Spice_Garden_Message"
+          },
+          "name": "Authorization",
+          "source": "Meal_Collaboration_Authorize",
+          "target": "Meal_Collaboration_Spice_Garden_Start",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Spice_Garden_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Spice_Garden_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Cooking authorization for Spice Garden",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Spice_Garden_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Udupi",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Udupi_Message"
+          },
+          "name": "Authorization",
+          "source": "Meal_Collaboration_Authorize",
+          "target": "Meal_Collaboration_Udupi_Start",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Udupi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorize_Udupi_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Cooking authorization for Udupi",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorize_Udupi_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Authorized",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Collaboration_C04"
+          },
+          "name": "Approved, confirmed\nand reserved?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Authorized_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Rasoi",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Rasoi\nready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Rasoi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Rasoi_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Await_Rasoi",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Rasoi_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Rasoi_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Spice_Garden",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Spice Garden\nready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Spice_Garden_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Spice_Garden_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Await_Spice_Garden",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Spice_Garden_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Spice_Garden_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Udupi",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Udupi\nready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Udupi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Await_Udupi_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Await_Udupi",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Udupi_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Await_Udupi_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Start",
+          "target": "Meal_Collaboration_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Review",
+          "target": "Meal_Collaboration_Authorized",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "All evidenced",
+          "source": "Meal_Collaboration_Authorized",
+          "target": "Meal_Collaboration_Authorize",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C03_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Collaboration_C03",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "review_approved_and_all_allocations_confirmed_and_reserved",
+          "documentation": [
+            "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C03_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C04",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Collaboration_Authorized",
+          "target": "Meal_Collaboration_Commitment_Update",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C04_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C05",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Commitment_Update",
+          "target": "Meal_Collaboration_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C05_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C06",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Explicit rejection",
+          "source": "Meal_Collaboration_Authorized",
+          "target": "Meal_Collaboration_Rejected",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C06_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C06_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Collaboration_C06",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "candidate_rejected",
+          "documentation": [
+            "Symbolic condition for a descriptive, non-executable model. A runtime binding is required before deployment."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C06_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C07",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Authorize",
+          "target": "Meal_Collaboration_Ready_Fork",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C07_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C08",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Ready_Join",
+          "target": "Meal_Collaboration_Pickup",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C08_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C09",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Pickup",
+          "target": "Meal_Collaboration_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C09_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Fork_1",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Ready_Fork",
+          "target": "Meal_Collaboration_Await_Spice_Garden",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Fork_1_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Fork_2",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Ready_Fork",
+          "target": "Meal_Collaboration_Await_Udupi",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Fork_2_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Fork_3",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Ready_Fork",
+          "target": "Meal_Collaboration_Await_Rasoi",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Fork_3_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Join_1",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Await_Spice_Garden",
+          "target": "Meal_Collaboration_Ready_Join",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Join_1_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Join_2",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Await_Udupi",
+          "target": "Meal_Collaboration_Ready_Join",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Join_2_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_C_Join_3",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Await_Rasoi",
+          "target": "Meal_Collaboration_Ready_Join",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_C_Join_3_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Collaboration",
+          "type": "collaboration",
+          "parent": null,
+          "attributes": {},
+          "name": "Candidate meal-order collaboration",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Illustrative proposed collaboration for Round 2. All participant processes are non-executable. Pools identify independent participants; message flows carry authorizations and readiness notices, not food. The plan is unstarted, and no approval, confirmation or reservation evidence is supplied."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Collaboration_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Commitment_Update",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Wait for updated evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Commitment_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated review, confirmation or reservation evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Commitment_Update_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Commitment_Update",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Commitment_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Commitment_Update_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Coordinator_Pool",
+          "type": "participant",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "processRef": "Meal_Collaboration_Coordinator_Process"
+          },
+          "name": "Meal-order coordinator",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Coordinator_Pool_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Coordinator_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Coordinator obligations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "The candidate-plan wrapper spans this coordinator process and the three kitchen processes. Task-level bindings identify planned Steps in that one candidate plan; an unbound participant process is not silently declared a separate domain Plan."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Coordinator_Process_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_End",
+          "type": "endEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Ready for coordinated\npickup; delivery unmodeled",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Guards",
+          "type": "textAnnotation",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Positive evidence for approval, confirmations and reservations is required.\nUnknown stays pending; explicit rejection returns for revision.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Collaboration_Authorized"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Guards_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Guards_Association",
+          "type": "association",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {
+            "associationDirection": "None"
+          },
+          "name": null,
+          "source": "Meal_Collaboration_Authorized",
+          "target": "Meal_Collaboration_Guards",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Guards_Association_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Pickup",
+          "type": "task",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Verify all batches ready;\ncoordinate pickup slots",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Verify readiness for the agreed pickup deadline and coordinate collection. This task is not a delivery-route optimizer or a claim of completed pickup, transport or buyer handover."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Pickup_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Coordinate_Pickup_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Cook",
+          "type": "task",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": "Cook and pack 257 meals\nSTD-VEG-THALI-v1",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Cook_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/Cook_Meal_Batch_Step",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Cook_Rasoi_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_End",
+          "type": "endEvent",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": "Batch ready for pickup",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Rasoi_Start",
+          "target": "Meal_Collaboration_Rasoi_Cook",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Rasoi_Cook",
+          "target": "Meal_Collaboration_Rasoi_Report",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Rasoi_Report",
+          "target": "Meal_Collaboration_Rasoi_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Pool",
+          "type": "participant",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "processRef": "Meal_Collaboration_Rasoi_Process"
+          },
+          "name": "Rasoi Collective",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Pool_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Rasoi Collective cooking obligations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Process_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Report",
+          "type": "task",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": "Check batch ready by 18:00;\nsend pickup-ready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Report_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Report_Ready_Rasoi_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Start",
+          "type": "startEvent",
+          "parent": "Meal_Collaboration_Rasoi_Process",
+          "attributes": {},
+          "name": "Cooking authorization\nreceived",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Start_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rasoi_Start_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Rasoi_Start",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Rasoi_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rasoi_Start_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Fork",
+          "type": "parallelGateway",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Fork_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Join",
+          "type": "parallelGateway",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {
+            "gatewayDirection": "Converging"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Join_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Rasoi",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Rasoi_Message"
+          },
+          "name": "Ready notice",
+          "source": "Meal_Collaboration_Rasoi_Report",
+          "target": "Meal_Collaboration_Await_Rasoi",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Rasoi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Rasoi_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Ready-for-pickup notice from Rasoi",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Rasoi_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Spice_Garden",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Spice_Garden_Message"
+          },
+          "name": "Ready notice",
+          "source": "Meal_Collaboration_Spice_Garden_Report",
+          "target": "Meal_Collaboration_Await_Spice_Garden",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Spice_Garden_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Spice_Garden_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Ready-for-pickup notice from Spice Garden",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Spice_Garden_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Udupi",
+          "type": "messageFlow",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Ready_Udupi_Message"
+          },
+          "name": "Ready notice",
+          "source": "Meal_Collaboration_Udupi_Report",
+          "target": "Meal_Collaboration_Await_Udupi",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Udupi_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Ready_Udupi_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Ready-for-pickup notice from Udupi",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Ready_Udupi_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Rejected",
+          "type": "endEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Return candidate\nfor revision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Rejected_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Review",
+          "type": "task",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Review candidate; obtain\nconfirmations and reservations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Review_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Review_Commitments_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Scope",
+          "type": "textAnnotation",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Candidate plan only. No cooking, pickup or delivery has occurred.\nApproval, provider confirmation and reservation are pending in the fixture.\nMessage flows carry notices. The 150 portions of spare declared capacity are not reserved.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Collaboration_Coordinator_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Scope_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Cook",
+          "type": "task",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": "Cook and pack 300 meals\nSTD-VEG-THALI-v1",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Cook_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/Cook_Meal_Batch_Step",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Cook_Spice_Garden_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_End",
+          "type": "endEvent",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": "Batch ready for pickup",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Spice_Garden_Start",
+          "target": "Meal_Collaboration_Spice_Garden_Cook",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Spice_Garden_Cook",
+          "target": "Meal_Collaboration_Spice_Garden_Report",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Spice_Garden_Report",
+          "target": "Meal_Collaboration_Spice_Garden_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Pool",
+          "type": "participant",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "processRef": "Meal_Collaboration_Spice_Garden_Process"
+          },
+          "name": "Spice Garden",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Pool_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Spice Garden cooking obligations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Process_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Report",
+          "type": "task",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": "Check batch ready by 18:00;\nsend pickup-ready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Report_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Report_Ready_Spice_Garden_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Start",
+          "type": "startEvent",
+          "parent": "Meal_Collaboration_Spice_Garden_Process",
+          "attributes": {},
+          "name": "Cooking authorization\nreceived",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Start_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Spice_Garden_Start_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Spice_Garden_Start",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Spice_Garden_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Spice_Garden_Start_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Start",
+          "type": "startEvent",
+          "parent": "Meal_Collaboration_Coordinator_Process",
+          "attributes": {},
+          "name": "Candidate proposed",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Start_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Cook",
+          "type": "task",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": "Cook and pack 343 meals\nSTD-VEG-THALI-v1",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Planned production within the agreed 15:00-18:00 availability window. All commitments and authorization must be evidenced before a real execution starts. The candidate plan alone supplies no such evidence."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Cook_BPMN_Element",
+            "semantic_iri": "https://in2use.com/process_model/Cook_Meal_Batch_Step",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Cook_Udupi_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_End",
+          "type": "endEvent",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": "Batch ready for pickup",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Udupi_Start",
+          "target": "Meal_Collaboration_Udupi_Cook",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Udupi_Cook",
+          "target": "Meal_Collaboration_Udupi_Report",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Collaboration_Udupi_Report",
+          "target": "Meal_Collaboration_Udupi_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Pool",
+          "type": "participant",
+          "parent": "Meal_Collaboration_Collaboration",
+          "attributes": {
+            "processRef": "Meal_Collaboration_Udupi_Process"
+          },
+          "name": "Udupi Kitchen",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Pool_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Udupi Kitchen cooking obligations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Process_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Report",
+          "type": "task",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": "Check batch ready by 18:00;\nsend pickup-ready notice",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Report_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Report_Ready_Udupi_Round_2",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Candidate_Plan_Round_2",
+            "example_scope": "Explicit binding for this illustrative meal-order specification. No actual execution or commitment is asserted."
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Start",
+          "type": "startEvent",
+          "parent": "Meal_Collaboration_Udupi_Process",
+          "attributes": {},
+          "name": "Cooking authorization\nreceived",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Start_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Collaboration_Udupi_Start_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Collaboration_Udupi_Start",
+          "attributes": {
+            "messageRef": "Meal_Collaboration_Authorize_Udupi_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Collaboration_Udupi_Start_Message_Definition_BPMN_Element"
+          }
+        }
+      ]
+    },
+    {
+      "file": "Meal_Order_Lifecycle.bpmn",
+      "source_path": "meal_order_matching/bpmn/Meal_Order_Lifecycle.bpmn",
+      "sha256": "016ab0457be2f25a346b8f53112db246aca341f0f4ad6585e0e21f440b92f3a4",
+      "model_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_BPMN_Model",
+      "records": [
+        {
+          "id": "Meal_Lifecycle_Accepted",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F12"
+          },
+          "name": "Coordinator accepts\nthis exact candidate?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Accepted_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Approved_Plan",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Create distinct approved Plan;\nretain candidate and decision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Approved_Plan_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Publish_Approved_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Problem",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Authorization blocked;\nresolve before cooking",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Problem_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated authorization evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for authorization\nevidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorization_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Authorization_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Authorization_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorization_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorize",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record cooking authorization\nfor approved allocations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorize_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorize_Cooking",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Authorized",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F18"
+          },
+          "name": "Valid authorization\nfor this approved Plan?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Authorized_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated batch evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for completion\nor batch evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Batch_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Batch_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Batch_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Batch_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Boundary",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: This is a non-executable coordinator view. The three kitchens can work independently\nafter authorization; their separate internal processes are not repeated here.\nMessages denote evidence updates. Delivery, actual pickup and buyer handover are outside scope.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Boundary_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Changed_Offer",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record refusal and\nnew Rasoi offer: 250",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Changed_Offer_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Changed_Offer",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Collect",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Obtain exact-allocation\nresponses and reservations",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Collect_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Collect_Commitments",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated commitment evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for provider\nevidence update",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Commitment_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Commitment_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Commitment_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Commitment_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Committed",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F07"
+          },
+          "name": "All providers confirmed\nand capacity reserved?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Committed_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Deferred",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Deferred; preserve\ninputs and assessments",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Deferred_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Evidence",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Planned Steps, decisions and operational Activities remain distinct.\nApproval produces a new Plan version; it does not start cooking.\nOnly explicitly recorded synthetic starts/completions create the demonstration trace.\nReadiness is assessed from all three allocations, quantity, specification and time.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Evidence_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Execution_Evidence",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Collect three kitchens’ cooking\nand batch evidence (synthetic)",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Execution_Evidence_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Record_Cooking_Evidence",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F01",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Start",
+          "target": "Meal_Lifecycle_Changed_Offer",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F01_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F02",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Changed_Offer",
+          "target": "Meal_Lifecycle_Rematch",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F02_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F03",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Rematch",
+          "target": "Meal_Lifecycle_Feasible",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F03_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F04",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "No eligible coalition",
+          "source": "Meal_Lifecycle_Feasible",
+          "target": "Meal_Lifecycle_Deferred",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F04_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F05",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Proposed",
+          "source": "Meal_Lifecycle_Feasible",
+          "target": "Meal_Lifecycle_Collect",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F05_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F05_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F05",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "matching_outcome_is_proposed",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F05_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F06",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Collect",
+          "target": "Meal_Lifecycle_Committed",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F06_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F07",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Commitment_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F07_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F08",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Commitment_Wait",
+          "target": "Meal_Lifecycle_Collect",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F08_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F09",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicit refusal",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Provider_Rejected",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F09_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F09_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F09",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "current_provider_response_is_rejected",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F09_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F10",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "All evidenced",
+          "source": "Meal_Lifecycle_Committed",
+          "target": "Meal_Lifecycle_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F10_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F10_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F10",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "all_current_provider_confirmations_and_reservations_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F10_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F11",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Review",
+          "target": "Meal_Lifecycle_Accepted",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F11_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F12",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Review_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F12_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F13",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Review_Wait",
+          "target": "Meal_Lifecycle_Review",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F13_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F14",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Rejected",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Review_Rejected",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F14_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F14_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F14",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "coordinator_review_is_rejected",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F14_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F15",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Accepted",
+          "source": "Meal_Lifecycle_Accepted",
+          "target": "Meal_Lifecycle_Approved_Plan",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F15_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F15_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F15",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "coordinator_accepts_exact_candidate_and_commitment_gate_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F15_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F16",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Approved_Plan",
+          "target": "Meal_Lifecycle_Authorize",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F16_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F17",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Authorize",
+          "target": "Meal_Lifecycle_Authorized",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F17_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F18",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Authorization_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F18_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F19",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Authorization_Wait",
+          "target": "Meal_Lifecycle_Authorize",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F19_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F20",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicitly unsatisfied",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Authorization_Problem",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F20_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F20_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F20",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "authorization_assessment_is_unsatisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F20_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F21",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Satisfied",
+          "source": "Meal_Lifecycle_Authorized",
+          "target": "Meal_Lifecycle_Execution_Evidence",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F21_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F21_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F21",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "authorization_assessment_is_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F21_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F22",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Execution_Evidence",
+          "target": "Meal_Lifecycle_Readiness",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F22_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F23",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Readiness",
+          "target": "Meal_Lifecycle_Ready",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F23_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F24",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Pending or unknown",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Batch_Wait",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F24_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F25",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": "Meal_Lifecycle_Batch_Wait",
+          "target": "Meal_Lifecycle_Execution_Evidence",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F25_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F26",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Unsatisfied",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Readiness_Problem",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F26_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F26_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F26",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "pickup_readiness_assessment_is_unsatisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F26_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F27",
+          "type": "sequenceFlow",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Satisfied",
+          "source": "Meal_Lifecycle_Ready",
+          "target": "Meal_Lifecycle_Ready_End",
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F27_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_F27_Condition",
+          "type": "conditionExpression",
+          "parent": "Meal_Lifecycle_F27",
+          "attributes": {
+            "{http://www.w3.org/2001/XMLSchema-instance}type": "bpmn:tFormalExpression"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": "pickup_readiness_assessment_is_satisfied",
+          "documentation": [
+            "Symbolic business condition for the descriptive model; not a configured Camunda expression."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_F27_Condition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Feasible",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F04"
+          },
+          "name": "Admissible\ncandidate?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Feasible_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Process",
+          "type": "process",
+          "parent": null,
+          "attributes": {
+            "isExecutable": "false"
+          },
+          "name": "Revise, approve and assess a meal-order collaboration",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [
+            "Descriptive coordinator view of the added illustrative lifecycle. Rasoi rejects the original Round 2 slice and supplies a new offer with capacity 250; an immutable Round 3 snapshot is rematched to 315/360/225 meals. Provider responses and reservations precede a separate coordinator review. An accepted review produces a distinct approved Plan. Authorization is distinct from execution. The fixture records a labeled synthetic execution trace and pickup-readiness evidence; these are not real catering events. Pending evidence waits, explicit refusals return for revision, and failed readiness does not reach the ready endpoint. No message subscription, timer or Camunda engine configuration is implemented here."
+          ],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Process_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed.",
+            "semantic_iri": "https://in2use.com/process_model/Collaboration_Design_Methodology"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Provider_Rejected",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Explicit refusal;\nreturn for revision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Provider_Rejected_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Readiness",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Assess quantity, shared spec\nand pickup deadline evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Readiness_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Assess_Pickup_Readiness",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Readiness_Problem",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Readiness unsatisfied;\nresolve batch or timing problem",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Readiness_Problem_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Ready",
+          "type": "exclusiveGateway",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {
+            "gatewayDirection": "Diverging",
+            "default": "Meal_Lifecycle_F24"
+          },
+          "name": "All 900 meals ready\nby the pickup deadline?",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Ready_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Ready_End",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Meals ready for pickup\n(synthetic demonstration)",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Ready_End_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Rematch",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Rematch immutable Round 3;\nallocate 315 / 360 / 225",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Rematch_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Rematch",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review",
+          "type": "task",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Record separate\ncoordinator review decision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_BPMN_Element",
+            "example_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Plan",
+            "context_iri": "https://in2use.com/process_model/Meal_Order_Lifecycle_Plan",
+            "example_scope": "Planned lifecycle Step in the illustrative coordinator Plan. This BPMN specification does not assert that an execution has started or completed."
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Rejected",
+          "type": "endEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Review rejected;\nreturn for revision",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Rejected_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Update_Message",
+          "type": "message",
+          "parent": null,
+          "attributes": {},
+          "name": "Updated review evidence for the exact lifecycle context",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Update_Message_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Wait",
+          "type": "intermediateCatchEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Wait for coordinator\nreview evidence",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Wait_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Review_Wait_Message_Definition",
+          "type": "messageEventDefinition",
+          "parent": "Meal_Lifecycle_Review_Wait",
+          "attributes": {
+            "messageRef": "Meal_Lifecycle_Review_Update_Message"
+          },
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Review_Wait_Message_Definition_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Scope",
+          "type": "textAnnotation",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": null,
+          "source": null,
+          "target": null,
+          "text": "Comment: Added illustrative revision: Rasoi capacity 300 → 250 before approval.\nRound 2 remains intact; a new Round 3 snapshot yields 315 / 360 / 225 meals.\nDeclared capacity is 1,000; allocations and reservations total 900.",
+          "expression": null,
+          "documentation": [],
+          "annotations": [
+            {
+              "profile": "https://in2use.com/process_model/bpmn-annotations/1",
+              "kind": "Comment",
+              "target_id": "Meal_Lifecycle_Process"
+            }
+          ],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Scope_BPMN_Element"
+          }
+        },
+        {
+          "id": "Meal_Lifecycle_Start",
+          "type": "startEvent",
+          "parent": "Meal_Lifecycle_Process",
+          "attributes": {},
+          "name": "Round 2 candidate;\ncommitments pending",
+          "source": null,
+          "target": null,
+          "text": null,
+          "expression": null,
+          "documentation": [],
+          "annotations": [],
+          "binding": {
+            "profile": "https://in2use.com/process_model/bpmn-mapping/1",
+            "representation_iri": "https://in2use.com/process_model/Meal_Lifecycle_Start_BPMN_Element"
+          }
+        }
+      ]
+    }
+  ]
+}

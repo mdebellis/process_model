@@ -1,0 +1,738 @@
+{
+  "assessment_performed_at": "2026-12-09T23:42:32+00:00",
+  "time_note": "Computation performed at the stated assessment time against a stipulated future scenario. Snapshot as-of and production dates are synthetic, not observations.",
+  "rounds": [
+    {
+      "snapshot": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+      "run_name": "Round_1",
+      "evaluated_at": "2026-12-09T23:42:32+00:00",
+      "as_of": "2027-03-10T12:00:00+05:30",
+      "decision": "Deferred",
+      "required_quantity": 900,
+      "capacity_threshold": 990,
+      "eligible_capacity": 750,
+      "selected_capacity": 0,
+      "unreserved_headroom": 0,
+      "allocations": [],
+      "assessments": [
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: no acceptable covering record is supplied; the provider's credential status remains unknown. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Provider is absent from the supplied partial-world registration evidence; nonexistence is not established.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: no acceptable covering record is supplied; the provider's credential status remains unknown. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_1"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Production_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_1"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Unsatisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Production_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_1"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "coalition_feasibility",
+          "entity_iri": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+          "result": "Unsatisfied",
+          "explanation": "No eligible coalition under this snapshot and the declared positive-integer proportional-allocation rule meets threshold 990 within 3 providers (eligible declared capacity 750). This does not establish market-wide infeasibility.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1",
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1"
+          ]
+        }
+      ],
+      "evaluator": "meal_order_matching 0.1.0; model/core/graph_io SHA256=1b0f11dba12bc715d8b44480d938ac10d5cd6b963c5594d6b58d763e1f4cf8dc",
+      "limitations": "Illustrative evidence; pickup readiness only; no provider commitment, reservation or physical execution established"
+    },
+    {
+      "snapshot": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+      "run_name": "Round_2",
+      "evaluated_at": "2026-12-09T23:42:32+00:00",
+      "as_of": "2027-03-10T12:30:00+05:30",
+      "decision": "Proposed",
+      "required_quantity": 900,
+      "capacity_threshold": 990,
+      "eligible_capacity": 1050,
+      "selected_capacity": 1050,
+      "unreserved_headroom": 150,
+      "allocations": [
+        {
+          "offer_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Rasoi_Collective",
+          "quantity": 257
+        },
+        {
+          "offer_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Spice_Garden",
+          "quantity": 300
+        },
+        {
+          "offer_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "provider_iri": "https://in2use.com/process_model/Udupi_Kitchen",
+          "quantity": 343
+        }
+      ],
+      "assessments": [
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: no acceptable covering record is supplied; the provider's credential status remains unknown. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Cloud_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Cloud_Kitchen_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Provider is absent from the supplied partial-world registration evidence; nonexistence is not established.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Unknown",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: no acceptable covering record is supplied; the provider's credential status remains unknown. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Ghost_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Ghost_Kitchen_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Rasoi_Collective_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Rasoi_Collective_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Production_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Production_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Unsatisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Trattoria_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Trattoria_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Production_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "registry",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Provider is positively listed in applicable registry evidence. Scope: Partial-world evidence: the listed providers are stipulated active under the demonstration criterion corresponding to SUBSCRIBED. Only positive membership is represented. Absence is Unknown, not proof of non-registration or nonexistence. This snapshot is stipulated applicable exactly at its matching input as-of time; later reuse requires an explicit freshness rule. No live network lookup was performed. Assumptions: Illustrative partial-world active-registration snapshots are accepted only at exactly their stated as-of time; absence is Unknown",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Registry_Snapshot_Round_2"
+          ]
+        },
+        {
+          "test_key": "credential_record_validity",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+          "result": "Satisfied",
+          "explanation": "This record's stated validity covers the production interval. Evidence assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Credential_Validity_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "credential",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Required credential type https://in2use.com/process_model/FSSAI_Food_Licence: at least one supplied holder/type-matching record covers the production interval, under the stated evidence assumptions. Assumptions: Supplied synthetic credential records are accepted as authentic and unrevoked for this demonstration only; no external credential validation is performed",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_FSSAI_Record_V1",
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "item_specification",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer item specification must be identical to the order-line specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_900_Line_V1"
+          ]
+        },
+        {
+          "test_key": "process_specification",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer must explicitly document the required process specification.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "availability",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Offer availability must cover the complete required production interval; this is not a delivery-arrival check.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Availability_Window_V1",
+            "https://in2use.com/process_model/Meal_Production_Window_V1"
+          ]
+        },
+        {
+          "test_key": "capacity_allocation",
+          "entity_iri": "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Selected allocation is 257 positive integer meals and does not exceed this offer's declared capacity.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "capacity_allocation",
+          "entity_iri": "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Selected allocation is 300 positive integer meals and does not exceed this offer's declared capacity.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "capacity_allocation",
+          "entity_iri": "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+          "result": "Satisfied",
+          "explanation": "Selected allocation is 343 positive integer meals and does not exceed this offer's declared capacity.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1"
+          ]
+        },
+        {
+          "test_key": "coalition_feasibility",
+          "entity_iri": "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+          "result": "Satisfied",
+          "explanation": "A candidate coalition of 3 providers passes the supplied constraints: allocations total 900; selected capacity 1050 meets threshold 990; 150 unallocated declared capacity is headroom, not a reservation; commitments, reservations and execution remain unestablished.",
+          "evidence_iris": [
+            "https://in2use.com/process_model/Meal_Matching_Inputs_Round_2",
+            "https://in2use.com/process_model/Meal_Order_Matching_Requirements_V1",
+            "https://in2use.com/process_model/Rasoi_Collective_Offer_V1",
+            "https://in2use.com/process_model/Spice_Garden_Offer_V1",
+            "https://in2use.com/process_model/Udupi_Kitchen_Offer_V1"
+          ]
+        }
+      ],
+      "evaluator": "meal_order_matching 0.1.0; model/core/graph_io SHA256=1b0f11dba12bc715d8b44480d938ac10d5cd6b963c5594d6b58d763e1f4cf8dc",
+      "limitations": "Illustrative evidence; pickup readiness only; no provider commitment, reservation or physical execution established"
+    }
+  ],
+  "allegrograph": "Native API contract tested locally; no live server run",
+  "bpmn": "Descriptive non-executable specifications; no timers, messages or cooking executed by this demonstration"
+}

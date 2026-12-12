@@ -1,0 +1,102 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# Canonical synthetic lifecycle: original rejection, revised approval, reservations,
+# and pickup-readiness assessment. Replace the VALUES IRIs to inspect another run.
+# Unbound cells mean that the column does not apply to that kind of record.
+SELECT ?round ?stage ?record ?subject ?outcome ?provider ?issuer ?quantity
+WHERE {
+  VALUES (?round ?reviewDecision) {
+    (2 pm:Meal_Order_Review_Evaluation_Decision_Round_2_Lifecycle_Reference)
+    (3 pm:Meal_Order_Review_Evaluation_Decision_Round_3_Lifecycle_Reference)
+  }
+  ?reviewDecision pm:has_subject_version ?candidateDescription ;
+                  prov:wasDerivedFrom ?reviewInput .
+  ?candidateDescription pm:has_documented_specification ?candidatePlan .
+  ?candidatePlan a pm:Collaboration_Plan .
+  ?reviewInput a pm:Document_Version ;
+               prov:wasDerivedFrom ?candidateDescription .
+
+  {
+    ?record a pm:Decision_Result ;
+            pm:has_documented_specification ?candidatePlan ;
+            pm:has_outcome ?outcome ;
+            prov:wasDerivedFrom ?subject .
+    ?subject a pm:Matching_Input_Snapshot .
+    BIND("1 Matching decision" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewInput prov:wasDerivedFrom ?record, ?request .
+    ?record a pm:Decision_Result ;
+            pm:has_subject_version ?request ;
+            pm:has_record_issuer ?issuer ;
+            pm:has_outcome ?outcome .
+    ?request pm:has_documented_specification ?subject ;
+             prov:wasDerivedFrom ?candidateDescription .
+    ?subject a pm:Planned_Assignment ;
+             pm:has_assigned_agent ?provider ;
+             pm:has_quantity ?quantity .
+    BIND("2 Provider response" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewInput prov:wasDerivedFrom ?record .
+    ?record a pm:Capacity_Reservation_Record ;
+            pm:has_documented_specification ?subject ;
+            pm:has_record_issuer ?issuer ;
+            pm:has_quantity ?quantity .
+    ?subject a pm:Planned_Assignment ;
+             pm:has_assigned_agent ?provider .
+    BIND("3 Reservation evidence" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewInput prov:wasDerivedFrom ?record .
+    ?record a pm:Decision_Result ;
+            pm:has_subject_version ?candidateDescription ;
+            pm:has_record_issuer ?issuer ;
+            pm:has_outcome ?outcome .
+    BIND(?candidatePlan AS ?subject)
+    BIND("4 Coordinator decision" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewDecision pm:has_outcome ?outcome .
+    BIND(?reviewDecision AS ?record)
+    BIND(?candidatePlan AS ?subject)
+    BIND("5 Review evaluation" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewDecision pm:has_documented_specification ?record .
+    ?record a pm:Collaboration_Plan ;
+            prov:wasRevisionOf ?candidatePlan .
+    BIND(?candidatePlan AS ?subject)
+    BIND("6 Approved plan version" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewDecision pm:has_documented_specification ?subject .
+    ?subject a pm:Collaboration_Plan ;
+             prov:wasRevisionOf ?candidatePlan .
+    VALUES ?record { pm:Meal_Order_Cooking_Authorization_Lifecycle_Reference }
+    ?record a pm:Decision_Result ;
+            pm:has_documented_specification ?subject ;
+            pm:has_record_issuer ?issuer ;
+            pm:has_outcome ?outcome .
+    BIND("7 Cooking authorization" AS ?stage)
+  }
+  UNION
+  {
+    ?reviewDecision pm:has_documented_specification ?subject .
+    ?subject a pm:Collaboration_Plan ;
+             prov:wasRevisionOf ?candidatePlan .
+    VALUES ?record { pm:Meal_Order_Pickup_Readiness_Evaluation_Lifecycle_Reference }
+    ?record a pm:State_Evaluation ;
+            pm:has_evaluated_entity ?subject ;
+            pm:has_evaluation_result ?outcome .
+    BIND("8 Pickup readiness" AS ?stage)
+  }
+}
+ORDER BY ?round ?stage ?provider ?record
