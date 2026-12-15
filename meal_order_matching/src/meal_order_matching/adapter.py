@@ -100,19 +100,19 @@ class AllegroGraphReader:
 
 
 @contextmanager
-def connect_from_environment():
-    """Access an existing repository only; never create, clear or replace one."""
+def connect_from_environment(*, create=False):
+    """Open a transaction without clearing data. Only the initializer requests creation."""
     from franz.openrdf.connect import ag_connect
     repository = os.environ.get("AGRAPH_REPOSITORY")
-    if not repository:
-        raise InputValidationError("Set AGRAPH_REPOSITORY to an existing repository")
+    if not repository or not repository.strip():
+        raise InputValidationError("Set AGRAPH_REPOSITORY to the intended repository name")
     connection = ag_connect(
         repository, catalog=os.environ.get("AGRAPH_CATALOG") or None,
         host=os.environ.get("AGRAPH_HOST", "localhost"),
         port=int(os.environ.get("AGRAPH_PORT", "10035")),
         protocol=os.environ.get("AGRAPH_PROTOCOL", "http"),
         user=os.environ.get("AGRAPH_USER"), password=os.environ.get("AGRAPH_PASSWORD"),
-        create=False, clear=False,
+        create=create, clear=False,
     )
     try:
         connection.openSession(autocommit=False)

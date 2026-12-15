@@ -52,7 +52,21 @@ The primary runtime database interface is the **AllegroGraph Python client**. In
 python -m pip install -e "meal_order_matching[agraph]"
 ```
 
-Configure `AGRAPH_HOST`, `AGRAPH_PORT`, `AGRAPH_USER`, `AGRAPH_PASSWORD`, and `AGRAPH_REPOSITORY`; `AGRAPH_CATALOG` and `AGRAPH_PROTOCOL` are optional. Supply credentials through the environment, not files committed to this repository. Load the updated working ontology into the intended repository before running the example.
+Set `AGRAPH_HOST`, `AGRAPH_PORT`, `AGRAPH_USER`, `AGRAPH_PASSWORD`, and `AGRAPH_REPOSITORY` in your environment. The default catalog is the root catalog and the default protocol is HTTP. Use `AGRAPH_CATALOG` and `AGRAPH_PROTOCOL` to override them. Keep credentials out of Git.
+
+### First load into a new or empty repository
+
+**Skip this step if you already have the demo loaded.** Check that `AGRAPH_REPOSITORY` names the intended demo repository, for example `meal_order_matching`. From the project root, run the [initializer](../initialize_meal_demo.py) once with an account that can write to that repository and create it if needed.
+
+```sh
+python initialize_meal_demo.py
+```
+
+The script checks all graphs for existing statements and stops if it finds any. It loads the working RDF/XML into the default graph in one transaction. Run it with no other writers active. A failed import can leave a newly created repository empty. If the commit status is unknown, inspect the repository in WebView before retrying.
+
+### Run against an existing repository
+
+The matching commands and browser app use an existing repository. For an older demo that only has the original two rounds, see the [lifecycle upgrade instructions](docs/Lifecycle_Implementation.md).
 
 ```sh
 python -m meal_order_matching --agraph --snapshot Meal_Matching_Inputs_Round_1 --output meal_order_matching/output/agraph_round_1.ttl
@@ -80,7 +94,7 @@ The matcher operates on ordinary Python objects containing values and IRIs. It d
 
 ## Working ontology and history
 
-The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). It contains the schema and stable demonstration data. The separately maintained `process_model_with_examples_12-19-26.rdf` backup is not the working source.
+The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). It contains the schema and stable demonstration data.
 
 - Ontology IRI: `https://in2use.com/process_model`
 - Local entity namespace: `https://in2use.com/process_model/`
