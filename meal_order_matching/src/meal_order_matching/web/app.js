@@ -11,6 +11,8 @@ const esc = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const term = iri => iri ? `<code title="${esc(iri)}">${esc(short(iri))}</code>` : "";
 const icons = {
+  graph:"M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8l-4 7M13.5 8l4 7M8 18h8",
+  down:"M6 9l6 6 6-6",
   code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
   chat:"M20 11.5a8.5 8.5 0 0 1-8.5 8.5 10 10 0 0 1-4-.9L3 21l1.4-4.7a8.5 8.5 0 1 1 15.6-4.8ZM8 11.5h.1m3.4 0h.1m3.4 0h.1",
   chevron:"M9 6l6 6-6 6", right:"M4 12h16m-6-6 6 6-6 6", left:"M20 12H4m6-6-6 6 6 6",
@@ -164,6 +166,7 @@ function renderReview(r) {
 }
 function render() {
   const r = current();
+  renderContextChoices();
   renderOrder(r);
   renderSteps();
   renderOffers(r);
@@ -284,18 +287,80 @@ function queryTab(which) {
     $(`[data-action="${name}"]`).setAttribute("aria-pressed", String(name === which));
   }
 }
-async function copyText(text, feedback) {
-  try { await navigator.clipboard.writeText(text); feedback.textContent = "Copied"; }
+async function writeClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
   catch {
+    // Some standalone exports only support copying a selected text field.
     const area = document.createElement("textarea");
     area.readOnly = true;
     area.value = text;
-    area.setAttribute("aria-label","Text to copy");
-    feedback.after(area);
-    area.focus();
-    area.select();
-    if (document.execCommand("copy")) { feedback.textContent = "Copied"; area.remove(); }
-    else feedback.textContent = "Text selected. Press Ctrl+C or ⌘C.";
+    area.className = "sr-only";
+    const previous = document.activeElement;
+    (dialog.open ? dialog : document.body).append(area);
+    try {
+      area.focus({preventScroll:true});
+      area.select();
+      return document.execCommand("copy");
+    } catch { return false; }
+    finally { area.remove(); previous?.focus({preventScroll:true}); }
+  }
+}
+async function copyText(text, feedback) {
+  if (await writeClipboard(text)) {
+    feedback.textContent = "Copied";
+    return;
+  }
+  feedback.textContent = "Text selected. Press Ctrl+C or ⌘C.";
+  const area = document.createElement("textarea");
+  area.readOnly = true;
+  area.value = text;
+  area.setAttribute("aria-label","Text to copy");
+  feedback.after(area);
+  area.focus();
+  area.select();
+}
+
+const contextButton = $('[data-action="context"]');
+const contextMenu = $("#context-menu");
+const copyStatus = $("#copy-status");
+let copyTimer;
+function renderContextChoices() {
+  copyStatus.replaceChildren();
+  const titles = ["Capacity shortfall", "Proposal rejected", "Approval and pickup readiness"];
+  $("#context-choices").innerHTML = rounds.slice(0,index+1).map((r,i) =>
+    `<button data-action="copy-context" data-id="${i}">
+      <span class="sr-only">Copy context graph query for </span>
+      <span><strong>Round ${r.round}${i===index ? " · Current" : ""}</strong>${titles[i]}</span>
+      ${icon("copy")}</button>`).reverse().join("");
+}
+function setContextOpen(open) {
+  if (open) copyStatus.replaceChildren();
+  contextMenu.hidden = !open;
+  contextButton.setAttribute("aria-expanded", String(open));
+}
+function closeContext() {
+  setContextOpen(false);
+  contextButton.focus({preventScroll:true});
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !contextMenu.hidden) closeContext();
+});
+document.addEventListener("focusin", event => {
+  if (!contextMenu.hidden && !event.target.closest("#context-picker")) setContextOpen(false);
+});
+async function copyContext(i) {
+  closeContext();
+  clearTimeout(copyTimer);
+  copyStatus.replaceChildren();
+  const query = data.contextGraphs[i];
+  if (await writeClipboard(query)) {
+    copyStatus.innerHTML = icon("check") + `Round ${i+1} query copied. Paste it into Gruff.`;
+    copyTimer = setTimeout(() => copyStatus.replaceChildren(), 4000);
+  } else {
+    show(`Round ${i+1} context graph`, `<p>Automatic copying was blocked. Press Ctrl+C or ⌘C, then paste into Gruff.</p>
+      <textarea id="code" aria-label="SPARQL query" wrap="off" readonly>${esc(query)}</textarea>`, true);
+    $("#code").focus();
+    $("#code").select();
   }
 }
 function download() {
@@ -494,6 +559,7 @@ async function askGraph(r, send) {
 }
 
 document.addEventListener("click", event => {
+  if (!contextMenu.hidden && !event.target.closest("#context-picker")) setContextOpen(false);
   const el = event.target.closest("[data-action], [data-offer]");
   if (!el) return;
   const { action, id, offer } = el.dataset;
@@ -509,6 +575,8 @@ document.addEventListener("click", event => {
     case "requirements": openRequirements(r); break;
     case "explain": openExplanation(r); break;
     case "review": openReview(r); break;
+    case "context": setContextOpen(contextMenu.hidden); break;
+    case "copy-context": copyContext(Number(id)); break;
     case "queries": openQueries(id || "01-"+r.round); break;
     case "code": case "preview": queryTab(action); break;
     case "copy": copyText(activeQuery.text, $(".feedback")); break;

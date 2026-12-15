@@ -21,6 +21,21 @@ _REFERENCE_QUERIES = (
 )
 
 
+def context_graph_queries() -> list[str]:
+    """Prepare standalone Gruff queries without querying the repository at startup."""
+    template = (_QUERIES / "08_context_graph.rq").read_text(encoding="utf-8")
+    block = re.search(r"VALUES\s+\?decision\s*\{([^}]*)\}", template)
+    decisions = [f"pm:Meal_Matching_Decision_Round_{n}" for n in (1, 2, 3)]
+    if not block or block[1].split() != decisions:
+        raise InputValidationError("Expected three ordered decisions in 08_context_graph.rq")
+    queries = []
+    for n in range(1, len(decisions) + 1):
+        values = "\n    " + "\n    ".join(decisions[:n]) + "\n  "
+        title = f"# Meal order context through Round {n}\n"
+        queries.append(title + template[:block.start(1)] + values + template[block.end(1):])
+    return queries
+
+
 def _presets():
     inputs = (_QUERIES / "01_inputs.rq").read_text(encoding="utf-8")
     for number in (1, 2, 3):

@@ -22,11 +22,22 @@
       <span>Meal order matching</span>
     </div>
     <nav aria-label="Knowledge graph tools">
-      <button class="btn" data-action="queries"><span data-icon="code"></span>SPARQL queries</button>
+      <div id="context-picker">
+        <button class="btn" data-action="context" aria-expanded="false" aria-controls="context-menu">
+          <span data-icon="graph"></span>Context Graph<span data-icon="down"></span>
+        </button>
+        <div id="context-menu" hidden>
+          <div class="overline">Copy SPARQL for Gruff</div>
+          <div id="context-choices"></div>
+          <small>Each graph includes all earlier rounds.</small>
+        </div>
+      </div>
+      <button class="btn" data-action="queries" aria-label="SPARQL queries"><span data-icon="code"></span><span>SPARQL<span class="long-label"> queries</span></span></button>
       <button class="btn" data-action="ask"><span data-icon="chat"></span>Ask the graph</button>
     </nav>
   </div>
 </header>
+<div id="copy-status" role="status"></div>
 <main class="wrap">
   <section class="order" aria-label="Meal order">
     <svg class="thali" viewBox="0 0 166 141" role="img" aria-label="Illustration of a vegetarian thali">

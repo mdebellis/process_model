@@ -11,7 +11,7 @@ from . import ui_graphtalker
 from .graph_io import OfflineReader
 from .model import InputValidationError
 from .ui_data import build_demo
-from .ui_queries import query_library
+from .ui_queries import context_graph_queries, query_library
 
 
 WEB = Path(__file__).with_name("web")
@@ -36,7 +36,7 @@ def load_scenario(ontology=None):
 def page(data, *, agraph=False, token=None):
     """Produce one dependency-free page. Exports never include a server token."""
     source = "AllegroGraph" if agraph else "RDF/XML"
-    model = dict(data, source=source, token=token,
+    model = dict(data, source=source, token=token, contextGraphs=context_graph_queries(),
                  nativeUrl=ui_graphtalker.native_url() if agraph else None)
     if token:
         model["chat"] = dict(defaultIterations=ui_graphtalker.DEFAULT_ITERATIONS,

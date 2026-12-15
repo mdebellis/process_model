@@ -35,6 +35,8 @@ def test_portable_snapshot_and_new_file_only(tmp_path, configured):
     assert [r["eligible_capacity"] for r in state["rounds"]] == [750, 1050, 1000]
     assert state["rounds"][2]["readiness"]["ready_quantity"] == 900
     assert len(state["queries"]) == 7
+    assert [q.splitlines()[0] for q in state["contextGraphs"]] == [
+        f"# Meal order context through Round {n}" for n in (1, 2, 3)]
     assert ui.main(["--export", str(path)]) == 2
     assert path.read_text(encoding="utf-8") == doc
 
@@ -66,6 +68,7 @@ def test_agraph_without_dedicated_login_offers_only_handoff(configured, monkeypa
     client = ui.create_app({}, agraph=True).test_client()
     state = model(client.get("/").data)
     assert state["token"] is None
+    assert state["contextGraphs"] == ui.context_graph_queries()
     assert state["nativeUrl"].endswith("/repositories/meal_order_matching/graphtalker")
     assert client.post("/api/ask").status_code == 403
 

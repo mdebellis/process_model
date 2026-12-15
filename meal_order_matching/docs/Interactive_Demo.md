@@ -50,6 +50,10 @@ Open the new file in a browser with JavaScript enabled. Everything needed to rep
 
 ## Questions and SPARQL
 
+**Context Graph** copies a read-only SPARQL `CONSTRUCT` for the current round or any earlier round. Choose a round in the menu, paste into Gruff, run the query and choose **Create Visual Graph**. Each result already includes the earlier rounds. Choosing an earlier query leaves the demo and GraphTalker conversation where they were. If the browser blocks copying, the demo selects the query for you to copy with Ctrl+C or ⌘C.
+
+Try the first graph after asking GraphTalker which kitchens counted. Follow the coalition check to the offers for 350 and 400 meals. In Round 2, look for Rasoi’s rejection of the 257-meal assignment. In Round 3, follow the revised offer to the new proposal and compare the approved plan with the three readiness reports. The [context queries](../queries/README.md) run only when you paste and execute them in a query tool. Copying uses the browser clipboard and sends no request to Claude.
+
 **Ask the graph** offers guided questions with locally calculated answers and supporting identifiers. Selecting a question also fills in an editable prompt. Choose **Copy prompt** to paste the question and the round context into GraphTalker. In AllegroGraph mode, **Open GraphTalker** uses the browser's own login and permissions.
 
 **SPARQL queries** offers the [input query](../queries/01_inputs.rq) scoped to each of the three rounds, then [queries 04–07](../queries/README.md) for requirements and assignments, the original proposal graph, lifecycle history and approved plan graph. The previews put the most useful fields first. Copy or download the full query for the same default graph in Gruff or Stardog Studio. Choose **CONSTRUCT** for a connected graph without parallel predicates on a node pair. The two views contain 35 and 64 triples respectively. They use the canonical example records, independently of timestamped CLI runs. These buttons do not connect to Stardog.

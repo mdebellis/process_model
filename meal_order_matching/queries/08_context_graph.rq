@@ -1,0 +1,76 @@
+PREFIX pm: <https://in2use.com/process_model/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# The decisions in VALUES set the scope. Each displayed triple comes from the graph.
+CONSTRUCT {
+  ?rules pm:has_subject_order_line ?line ; pm:has_capacity_buffer_fraction ?buffer .
+  ?line pm:has_quantity ?meals ; pm:has_item_specification ?item .
+  ?snapshot pm:has_matching_requirements ?rules .
+  ?decision prov:wasDerivedFrom ?snapshot, ?check ; pm:has_outcome ?match .
+  ?check pm:has_applied_state_test pm:Meal_Coalition_Feasibility_Test ;
+         pm:has_evaluation_result ?result ; pm:has_evidence ?offer .
+  ?offer pm:has_offering_agent ?kitchen ; pm:has_declared_capacity ?capacity ;
+         pm:has_previous_version ?previousOffer .
+
+  ?deferred pm:has_resolving_decision ?decision .
+  ?decision pm:has_documented_specification ?plan, ?assignment .
+  ?assignment pm:has_selected_offer ?offer ; pm:has_quantity ?proposed .
+  ?plan prov:wasRevisionOf ?previousPlan .
+  ?description pm:has_documented_specification ?plan .
+  ?reply pm:has_subject_version ?request ; pm:has_outcome ?response .
+  ?request pm:has_documented_specification ?assignment .
+  ?review pm:has_subject_version ?description ; pm:has_outcome ?verdict .
+
+  ?approvedPlan prov:wasRevisionOf ?plan .
+  ?authorization prov:wasDerivedFrom ?review ; pm:has_documented_specification ?approvedPlan .
+  ?ready pm:has_evidence ?authorization, ?report ; pm:has_evaluation_result ?readiness .
+  ?report pm:has_record_issuer ?kitchen ; pm:has_quantity ?reported .
+}
+WHERE {
+  VALUES ?decision {
+    pm:Meal_Matching_Decision_Round_1
+    pm:Meal_Matching_Decision_Round_2
+    pm:Meal_Matching_Decision_Round_3
+  }
+  ?decision prov:wasDerivedFrom ?snapshot ; pm:has_outcome ?match .
+  ?snapshot pm:has_matching_requirements ?rules ; pm:has_candidate_offer ?offer .
+  ?rules pm:has_subject_order_line ?line ; pm:has_capacity_buffer_fraction ?buffer .
+  ?line pm:has_quantity ?meals ; pm:has_item_specification ?item .
+  ?offer pm:has_offering_agent ?kitchen ; pm:has_declared_capacity ?capacity .
+  {
+    # For a deferral, trace the offers counted by the coalition check.
+    ?decision pm:has_outcome pm:Deferred ; prov:wasDerivedFrom ?check .
+    ?check pm:has_applied_state_test pm:Meal_Coalition_Feasibility_Test ;
+           pm:has_evaluation_result ?result ; pm:has_evidence ?offer .
+  }
+  UNION
+  {
+    # For proposals, trace each allocation even if the provider did not respond.
+    ?decision pm:has_documented_specification ?plan, ?assignment .
+    ?plan a pm:Collaboration_Plan .
+    ?assignment pm:has_selected_offer ?offer ; pm:has_quantity ?proposed ;
+                pm:has_assigned_agent ?kitchen .
+    ?description prov:wasDerivedFrom ?decision ; pm:has_documented_specification ?plan .
+    ?review pm:has_subject_version ?description ; pm:has_outcome ?verdict ;
+            pm:has_record_issuer pm:Meal_Order_Coordinator .
+    OPTIONAL { ?deferred pm:has_resolving_decision ?decision }
+    OPTIONAL { ?offer pm:has_previous_version ?previousOffer }
+    OPTIONAL { ?plan prov:wasRevisionOf ?previousPlan }
+    OPTIONAL {
+      # Highlight the refusal that triggered revision. See query 07 for confirmations.
+      ?request prov:wasDerivedFrom ?description ; pm:has_documented_specification ?assignment .
+      ?reply pm:has_subject_version ?request ; pm:has_record_issuer ?kitchen ;
+             pm:has_outcome ?response .
+      FILTER (?response = pm:Rejected)
+    }
+
+    # Anchor the synthetic reports to the same review, plan and kitchen.
+    OPTIONAL {
+      VALUES ?ready { pm:Meal_Order_Pickup_Readiness_Evaluation_Lifecycle_Reference }
+      ?ready pm:has_evidence ?authorization, ?report ; pm:has_evaluation_result ?readiness .
+      ?authorization prov:wasDerivedFrom ?review ; pm:has_documented_specification ?approvedPlan .
+      ?approvedPlan prov:wasRevisionOf ?plan .
+      ?report pm:has_record_issuer ?kitchen ; pm:has_quantity ?reported .
+    }
+  }
+}
