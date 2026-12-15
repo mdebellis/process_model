@@ -7376,16 +7376,6 @@ A process specification object is itself an information artifact and may be crea
     
 
 
-    <!-- https://in2use.com/process_model/American_Civil_War -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/American_Civil_War">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/April_12_1861"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/May_26_1865"/>
-        <rdfs:label xml:lang="en">American Civil War</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Approval_Condition -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Approval_Condition">
@@ -7489,24 +7479,6 @@ ASK {
         <skos:definition xml:lang="en">In the selected tender execution, a completed submission has produced a submitted copy derived from the selected tender version, and that submission used an explicit approval decision from the same execution about that same version.</skos:definition>
         <skos:prefLabel xml:lang="en">Approved Tender Submitted</skos:prefLabel>
         <skos:scopeNote xml:lang="en">An illustrative operational goal added to exercise state evaluation on the existing synthetic tender run. The parent query requires both component conditions for the same run and version and requires the submission to use the approval decision. Goal decomposition alone does not execute these tests.</skos:scopeNote>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/April_12_1861 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/April_12_1861">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1861-04-12T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">April 12 1861</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/August_7_1945 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/August_7_1945">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1945-08-07T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">August 7 1945</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -8305,16 +8277,6 @@ ASK {
         <skos:altLabel xml:lang="en">Process model</skos:altLabel>
         <skos:changeNote xml:lang="en">2026-10-22 review: verified the original six enabled rules against the published W3C Time With SWRL Rules V2.ttl. Retained direct endpoint comparison; changed the before head to intervalBefore; completed finishes/finishedBy; used value comparisons for equal boundaries; guarded against zero/reversed durations. Fixed the January gMonth literal. Restored Bundle-to-Entity and qualified-association typing, corrected the agent domain to AgentInfluence, and added the SWRL equivalent of the PROV association chain. Retained the original header at pm:mergedSourceMetadata. P-Plan and SULO logical axioms and existing test individuals are otherwise unchanged.</skos:changeNote>
         <skos:changeNote xml:lang="en">2026-10-22 — Changed by ChatGPT. Synchronized the reusable process_model base with the later corrections in bro_pro_corrected.ttl before creating any domain-specific extension. Restored both prov:hadRole domains: prov:Influence and the union of prov:Association with prov:InstantaneousEvent. Restored prov:EmptyCollection as an owl:Class and subclass of prov:Collection, and prov:Collection as an owl:Class and subclass of prov:Entity, retaining the existing named-individual declaration for prov:EmptyCollection. Copied the corresponding PROV labels, definitions and source annotations, including the additional annotations on AgentInfluence, Association and Bundle. Verified that the earlier association repairs, seven direct-date Allen SWRL rules, qualified-association rule and January datatype correction were already present; preserved all eight rule bodies without duplication. Retained the ontology IRI, P-Plan and SULO definitions, all existing example individuals and dates, and earlier ontology metadata. No supply-chain vocabulary, test fixtures or inferred assertions were added.</skos:changeNote>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/Battle_Of_Gettysburg -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Battle_Of_Gettysburg">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/July_1_1863"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/July_3_1863"/>
-        <rdfs:label xml:lang="en">Battle Of Gettysburg</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -10718,16 +10680,6 @@ Conditional events wait for relevant evidence to change before reassessment.</ha
     
 
 
-    <!-- https://in2use.com/process_model/German_Invasion_Of_France -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/German_Invasion_Of_France">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/May_10_1940"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/June_25_1940"/>
-        <rdfs:label xml:lang="en">German Invasion Of France</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Implementation -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Implementation">
@@ -10780,16 +10732,6 @@ Conditional events wait for relevant evidence to change before reassessment.</ha
     
 
 
-    <!-- https://in2use.com/process_model/Invasion_Of_Poland -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Invasion_Of_Poland">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/September_1_1939"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/October_6_1939"/>
-        <rdfs:label xml:lang="en">Invasion Of Poland</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Invited_Partner -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Invited_Partner">
@@ -10809,42 +10751,6 @@ Conditional events wait for relevant evidence to change before reassessment.</ha
         <rdfs:comment xml:lang="en">A fictional person used only in the Customer Portal planning example.</rdfs:comment>
         <rdfs:label xml:lang="en">Jordan Lee</rdfs:label>
         <skos:prefLabel xml:lang="en">Jordan Lee</skos:prefLabel>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/July_1_1863 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/July_1_1863">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1863-07-01T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">July 1 1863</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/July_3_1863 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/July_3_1863">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1863-07-03T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">July 3 1863</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/July_4_1946 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/July_4_1946">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1946-07-04T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">July 4 1946</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/June_25_1940 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/June_25_1940">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1940-06-25T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">June 25 1940</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -13880,24 +13786,6 @@ FILTER(xsd:dateTime(STR(?other_components_time)) &lt;= xsd:dateTime(STR(?as_of))
     
 
 
-    <!-- https://in2use.com/process_model/May_10_1940 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/May_10_1940">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1940-05-10T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">May 10 1940</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/May_26_1865 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/May_26_1865">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1865-05-26T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">May 26 1865</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Merged_Source_Metadata -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Merged_Source_Metadata">
@@ -14043,24 +13931,6 @@ Ontology engineering by Simon J D Cox</skos:historyNote>
         <rdfs:label xml:lang="en">Northstar Retail</rdfs:label>
         <skos:definition xml:lang="en">Fictional client organization commissioning the Customer Portal project planned using Method Omega. This illustrative name does not identify or describe a real organization.</skos:definition>
         <skos:prefLabel xml:lang="en">Northstar Retail</skos:prefLabel>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/October_28_1944 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/October_28_1944">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1944-10-28T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">October 28 1944</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/October_6_1939 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/October_6_1939">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1939-10-06T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">October 6 1939</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -19151,24 +19021,6 @@ SELECT ?response WHERE {
     
 
 
-    <!-- https://in2use.com/process_model/September_1_1939 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/September_1_1939">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1939-09-01T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">September 1 1939</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/September_2_1945 -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/September_2_1945">
-        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">1945-09-02T00:00:00Z</time:inXSDDateTimeStamp>
-        <rdfs:label xml:lang="en">September 2 1945</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Source_Schema_Metadata -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Source_Schema_Metadata">
@@ -19189,16 +19041,6 @@ SELECT ?response WHERE {
         <skos:note xml:lang="en">The two added resource-dependency rules require distinct steps (owl:differentFrom or owl:AllDifferent) in the same explicitly identified plan. They infer candidate resource links, not execution order, resource contention, exclusive choices or authorization to execute a step. An ExclusiveChoice groups ConditionalTransition alternatives whose DecisionCondition records a decision variable and expected outcome. A workflow controller or human evaluates those conditions and selects the branch; OWL/SWRL here does not enforce executable XOR behavior. No closed-world completeness validation is supplied.</skos:note>
         <skos:note xml:lang="en">Use distinct p-plan:Variable individuals for distinct planned document versions and contributions. p-plan:isOutputVarOf is functional, so one output variable must not be assigned to two explicitly different producing steps. Actual artifacts are p-plan:Entity instances linked through correspondsToVariable; that mapping is also functional in the retained P-Plan ontology.</skos:note>
         <skos:scopeNote xml:lang="en">Reusable schema for collaboration plans and their executions. Worked scenario instances belong in separate example ontologies; the Figure 8 tendering plan is provided in supply_chain_figure8.ttl. TaskStep and EventStep separate planned work from planned start/end milestones. CommunicationStep can describe request/reply tasks. Manufacturing-specific MakePart, AssembleProduct and DeliverProduct categories remain for a later specialization.</skos:scopeNote>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/Soviet_Japanese_War_WWII -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Soviet_Japanese_War_WWII">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/August_7_1945"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/September_2_1945"/>
-        <rdfs:label xml:lang="en">Soviet Japanese War WWII</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -20030,16 +19872,6 @@ ASK {
     
 
 
-    <!-- https://in2use.com/process_model/The_Phony_War -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/The_Phony_War">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/September_1_1939"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/May_10_1940"/>
-        <rdfs:label xml:lang="en">The Phony War</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://in2use.com/process_model/Turbo_Co -->
 
     <owl:NamedIndividual rdf:about="https://in2use.com/process_model/Turbo_Co">
@@ -20049,16 +19881,6 @@ ASK {
         <skos:altLabel xml:lang="en">TurboCo</skos:altLabel>
         <skos:definition xml:lang="en">Illustrative lead supplier and assembler, following the role named in the draft paper.</skos:definition>
         <skos:prefLabel xml:lang="en">Turbo Co</skos:prefLabel>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://in2use.com/process_model/UK_Participation_In_WWII -->
-
-    <owl:NamedIndividual rdf:about="https://in2use.com/process_model/UK_Participation_In_WWII">
-        <time:hasBeginning rdf:resource="https://in2use.com/process_model/September_1_1939"/>
-        <time:hasEnd rdf:resource="https://in2use.com/process_model/July_4_1946"/>
-        <rdfs:label xml:lang="en">UK Participation In WWII</rdfs:label>
     </owl:NamedIndividual>
     
 

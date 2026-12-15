@@ -16,6 +16,7 @@ The native-client extra is needed for adapter contract tests using AllegroGraph 
 | [test_matching.py](test_matching.py) | Both documented rounds; incompatible versus unknown evidence; exact capacity thresholds; provider limits; deterministic selection and integer allocation; time/freshness boundaries; invalid inputs; out-of-snapshot assignments; duplicate or overlapping provider capacity. |
 | [test_graph_io.py](test_graph_io.py) | Reads the actual RDF/XML fixture; generates independent RDF result records; preserves input membership, IRIs, provenance and plan/assignment scope; checks CLI output and invalid-input behavior. |
 | [test_adapter.py](test_adapter.py) | Uses native client query/result conversion with a controlled transport to check numeric timezone recovery, asserted default-graph reads, term preservation, subject caching, and equality of both complete input snapshots despite incorrect datetime offset text; checks coherent insertion/commit requests and refusal to overwrite existing result subjects. |
+| [test_initialize_meal_demo.py](test_initialize_meal_demo.py) | Checks the configured target, refusal to load a nonempty repository, transactional RDF/XML import, rollback and error reporting with a simulated connection. |
 | [test_timestamp_verification.py](test_timestamp_verification.py) | Checks coverage of the read-only timestamp verifier against the full RDF/XML parse and distinguishes equivalent timezone representations from changed instants. |
 | [test_boundary_review.py](test_boundary_review.py) | Protects existing files, prepares output before database mutation, and reports uncertain or confirmed writes when subsequent operations fail. |
 | [test_ontology.py](test_ontology.py) | Checks the new vocabulary, typed fixture values, explicit snapshot membership, evidence semantics, and local reference resolution. |
@@ -24,6 +25,7 @@ The native-client extra is needed for adapter contract tests using AllegroGraph 
 | [test_lifecycle.py](test_lifecycle.py) | Confirmation, reservation, separate approval and authorization, immutable approved mappings, stale/incorrect evidence, and synthetic readiness including missing, short, late and duplicate reports. |
 | [test_lifecycle_io.py](test_lifecycle_io.py) | Scoped RDF loading, native-reader parity, synthetic record/Activity separation, CLI output and persistence failure boundaries. |
 | Lifecycle ontology, generation and query tests | Protect the reviewed one-class/two-property schema, generated-block preservation, import additions that preserve old subjects, exact result queries and connected graph views. |
+| [test_ui.py](test_ui.py) and [test_ui_graphtalker.py](test_ui_graphtalker.py) | Exercise the local replay, portable export and simulated GraphTalker requests. Check reader permissions, iteration limits, round selection, follow-ups, resets, expiry and handling of interrupted answers. |
 
 The important result checks are:
 

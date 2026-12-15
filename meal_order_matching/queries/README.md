@@ -11,6 +11,17 @@ These SPARQL queries inspect the example in the existing default graph. Load the
 | [05_round_2_connected_graph.rq](05_round_2_connected_graph.rq) | Construct one connected Round 2 view for Gruff using asserted links, with no parallel predicates between the same pair of displayed nodes. |
 | [06_lifecycle_trace.rq](06_lifecycle_trace.rq) | Follow the synthetic revision through matching, provider responses, reservation evidence, review, a distinct approved plan, cooking authorization and pickup readiness. |
 | [07_revised_approved_connected_graph.rq](07_revised_approved_connected_graph.rq) | Connect the revised Round 3 requirements and matching inputs to the candidate, exact provider evidence, review decision, approved plan and allocations. |
+| [08_context_graph.rq](08_context_graph.rq) | Follow the decisions from the initial shortfall through rejection, revision, approval and synthetic pickup readiness in one cumulative Gruff view. |
+
+The [demo](../docs/Interactive_Demo.md) uses query 08 for **Context Graph**. It copies a standalone query with the first one, two or three reference decisions in `VALUES ?decision`. The file as written includes all three. To run an earlier view by hand, remove later decisions from that block. Use the asserted default graph with the complete reference example. Each view is connected and preserves every triple of the preceding view.
+
+| Through | Triples | What the view adds |
+|---|---:|---|
+| Round 1 | 16 | Order, buffer, deferred decision, unsuccessful coalition check and the two offers counted toward capacity. |
+| Round 2 | 38 | Rasoi’s offer, three proposed allocations, Rasoi’s refusal and the coordinator’s rejection. |
+| Round 3 | 72 | Revised offer and assignments, approval, separate approved plan, cooking authorization, kitchen reports and readiness result. |
+
+These views select existing links for readability. Query 01 shows all candidate offers, including those that could not count. Queries 06 and 07 provide more detail on confirmations and reservations.
 
 Queries 01–03 contain a `VALUES ?snapshot` block for the two example inputs. Edit that block to inspect one snapshot or another explicitly identified input set. Multiple runs over the same snapshot can produce separate decisions; retain the decision identifier when comparing their results.
 

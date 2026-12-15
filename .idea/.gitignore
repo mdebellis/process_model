@@ -1,6 +1,9 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+# PyCharm generates module definitions for the local interpreter and source roots.
+/modules.xml
+/*.iml
 # Editor-based HTTP Client requests
 /httpRequests/
 # Ignored default folder with query files

@@ -2,13 +2,21 @@
 
 A worked example of the Collaboration Design Method (CDM): combine several kitchens' declared spare capacity to fulfill one order for identical meals, and explain how the provider selection was made.
 
+**[Explore all three rounds in a browser](docs/Interactive_Demo.md)**. Choose a kitchen to inspect the evidence, follow the rejected proposal through revision and approval, or take a connected SPARQL query into Gruff. From the repository root, run `python -m pip install -e "meal_order_matching[ui]"` and `python -m meal_order_matching.ui`. Open [the local app](http://127.0.0.1:5050/). The same interface supports a portable offline copy and an optional AllegroGraph connection.
+
 The implementation combines the process ontology, a deterministic Python matcher, a command-line interface, a native AllegroGraph adapter, inspection queries, and descriptive BPMN models. The scenario and its evidence are illustrative. A user-operated Windows/AllegroGraph 9.1.0 pilot passed all 346 source timestamp checks after correcting the reader's handling of returned timezone text. Both live matching rounds then matched the reference, including all 67 assessments, and reported successful persistence. A separate WebView query retrieved the expected four rows for those exact live decisions and assignments. See the [live check report](../validation/meal_order_matching_live_checks.json) and [timestamp investigation](docs/AllegroGraph_Timestamps.md).
 
 The completed [lifecycle example](docs/Lifecycle_Implementation.md) adds provider confirmation, reservation evidence, a distinct approved Plan, a capacity revision and an explicitly synthetic trace to **meals ready for pickup**. The user-operated AllegroGraph 9.1.0 lifecycle run passed on 11 December 2026: its complete CLI result, including all 42 assessments, matches the reference after normalizing run identities and calculation metadata. The CLI reported successful persistence, and a separate Gruff query retrieved the expected four rows for the exact live decisions, allocations, ready quantities, authorization and readiness. See the [lifecycle live check report](../validation/meal_order_lifecycle_live_checks.json).
 
-Validation passed **172 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged. Three BPMN views pass schema/binding checks and bpmn-js import with zero warnings, and their rendered layouts were visually reviewed. See the [increment checks](../validation/meal_order_lifecycle_checks.json), [reasoning report](../validation/meal_order_lifecycle_reasoning.json) and [previews](bpmn/README.md). Native Camunda execution has not been tested.
+The lifecycle increment passed **172 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged. Three BPMN views pass schema/binding checks and bpmn-js import with zero warnings, and their rendered layouts were visually reviewed. See the [increment checks](../validation/meal_order_lifecycle_checks.json), [reasoning report](../validation/meal_order_lifecycle_reasoning.json) and [previews](bpmn/README.md). Native Camunda execution has not been tested.
 
 ## Demonstration
+
+For Windows with an existing local AllegroGraph repository and GraphTalker reader, use the [one-command launcher](docs/Interactive_Demo.md#one-command-windows-launch-with-graphtalker). **Context Graph** copies a cumulative SPARQL query for Gruff. **Ask the graph** supports follow-ups across rounds.
+
+The UI branch passed **244 local tests**. In separate live checks, GraphTalker identified the Round 1 shortfall of 240 meals and Gruff displayed all three context graphs. Chromium checks used a simulated service for formatted answers and session behavior. The launcher was syntax-checked only.
+
+The working ontology omits seven historical OWL-Time examples and twelve dates. All ten SWRL rules passed the OWLAPI and Pellet checks. Existing AllegroGraph repositories retain their previously loaded data.
 
 The order requests **900 identical vegetarian meals**, ready for pickup by **18:00**, at the end of the required kitchen-production window, 15:00–18:00 on the illustrative date **10 March 2027, UTC+05:30**. The input snapshots represent information supplied at 12:00 and 12:30 that day.
 
@@ -50,7 +58,21 @@ The primary runtime database interface is the **AllegroGraph Python client**. In
 python -m pip install -e "meal_order_matching[agraph]"
 ```
 
-Configure `AGRAPH_HOST`, `AGRAPH_PORT`, `AGRAPH_USER`, `AGRAPH_PASSWORD`, and `AGRAPH_REPOSITORY`; `AGRAPH_CATALOG` and `AGRAPH_PROTOCOL` are optional. Supply credentials through the environment, not files committed to this repository. Load the updated working ontology into the intended repository before running the example.
+Set `AGRAPH_HOST`, `AGRAPH_PORT`, `AGRAPH_USER`, `AGRAPH_PASSWORD`, and `AGRAPH_REPOSITORY` in your environment. The default catalog is the root catalog and the default protocol is HTTP. Use `AGRAPH_CATALOG` and `AGRAPH_PROTOCOL` to override them. Keep credentials out of Git.
+
+### First load into a new or empty repository
+
+**Skip this step if you already have the demo loaded.** Check that `AGRAPH_REPOSITORY` names the intended demo repository, for example `meal_order_matching`. From the project root, run the [initializer](../initialize_meal_demo.py) once with an account that can write to that repository and create it if needed.
+
+```sh
+python initialize_meal_demo.py
+```
+
+The script checks all graphs for existing statements and stops if it finds any. It loads the working RDF/XML into the default graph in one transaction. Run it with no other writers active. A failed import can leave a newly created repository empty. If the commit status is unknown, inspect the repository in WebView before retrying.
+
+### Run against an existing repository
+
+The matching commands and browser app use an existing repository. For an older demo that only has the original two rounds, see the [lifecycle upgrade instructions](docs/Lifecycle_Implementation.md).
 
 ```sh
 python -m meal_order_matching --agraph --snapshot Meal_Matching_Inputs_Round_1 --output meal_order_matching/output/agraph_round_1.ttl
@@ -78,7 +100,7 @@ The matcher operates on ordinary Python objects containing values and IRIs. It d
 
 ## Working ontology and history
 
-The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). It contains the schema and stable demonstration data. The separately maintained `process_model_with_examples_12-19-26.rdf` backup is not the working source.
+The working ontology is [ontologies/process_model_with_examples.rdf](../ontologies/process_model_with_examples.rdf). It contains the schema and stable demonstration data.
 
 - Ontology IRI: `https://in2use.com/process_model`
 - Local entity namespace: `https://in2use.com/process_model/`
