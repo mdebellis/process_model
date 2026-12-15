@@ -37,7 +37,7 @@ The user-operated live check passed on 9 December 2026 (America/Los_Angeles). To
 python -m meal_order_matching.verify_timestamps
 ```
 
-This read-only check compares all **346 explicit named datetime assertions** in the authoritative RDF/XML with values obtained through the reader. It compares instants and datatypes, allowing equivalent timezone representations. It uses only the standard library and the native AllegroGraph client, with no RDFLib runtime dependency. Its bounded XML extraction is separately checked against RDFLib's complete parse of the authoritative file.
+This read-only check compares explicit named datetime assertions in the authoritative RDF/XML with values obtained through the reader. The original pilot covered 346 assertions. The expanded lifecycle example after removal of historical test data contains 468. It compares instants and datatypes, allowing equivalent timezone representations. It uses only the standard library and the native AllegroGraph client, with no RDFLib runtime dependency. Its bounded XML extraction is separately checked against RDFLib's complete parse of the authoritative file.
 
 The returned result was `status: passed`, `checked: 346`, `mismatches: []`, and `database_modified: false`. The subsequent live Round 1 report uses `2027-03-10T12:00:00+05:30`; Round 2 uses `2027-03-10T12:30:00+05:30`. Both reports match the reference business fields, allocations and all 67 assessments, and both report `persisted: true`. Their run identities and comparison results are in the [live check report](../../validation/meal_order_matching_live_checks.json).
 

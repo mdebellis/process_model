@@ -8,9 +8,15 @@ The implementation combines the process ontology, a deterministic Python matcher
 
 The completed [lifecycle example](docs/Lifecycle_Implementation.md) adds provider confirmation, reservation evidence, a distinct approved Plan, a capacity revision and an explicitly synthetic trace to **meals ready for pickup**. The user-operated AllegroGraph 9.1.0 lifecycle run passed on 11 December 2026: its complete CLI result, including all 42 assessments, matches the reference after normalizing run identities and calculation metadata. The CLI reported successful persistence, and a separate Gruff query retrieved the expected four rows for the exact live decisions, allocations, ready quantities, authorization and readiness. See the [lifecycle live check report](../validation/meal_order_lifecycle_live_checks.json).
 
-Validation passed **172 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged. Three BPMN views pass schema/binding checks and bpmn-js import with zero warnings, and their rendered layouts were visually reviewed. See the [increment checks](../validation/meal_order_lifecycle_checks.json), [reasoning report](../validation/meal_order_lifecycle_reasoning.json) and [previews](bpmn/README.md). Native Camunda execution has not been tested.
+The lifecycle increment passed **172 local tests**. Pellet/OWLAPI found the complete ontology consistent, with no unsatisfiable named classes; all ten original SWRL rules remain unchanged. Three BPMN views pass schema/binding checks and bpmn-js import with zero warnings, and their rendered layouts were visually reviewed. See the [increment checks](../validation/meal_order_lifecycle_checks.json), [reasoning report](../validation/meal_order_lifecycle_reasoning.json) and [previews](bpmn/README.md). Native Camunda execution has not been tested.
 
 ## Demonstration
+
+For Windows with an existing local AllegroGraph repository and GraphTalker reader, use the [one-command launcher](docs/Interactive_Demo.md#one-command-windows-launch-with-graphtalker). **Context Graph** copies a cumulative SPARQL query for Gruff. **Ask the graph** supports follow-ups across rounds.
+
+The UI branch passed **244 local tests**. In separate live checks, GraphTalker identified the Round 1 shortfall of 240 meals and Gruff displayed all three context graphs. Chromium checks used a simulated service for formatted answers and session behavior. The launcher was syntax-checked only.
+
+The working ontology omits seven historical OWL-Time examples and twelve dates. All ten SWRL rules passed the OWLAPI and Pellet checks. Existing AllegroGraph repositories retain their previously loaded data.
 
 The order requests **900 identical vegetarian meals**, ready for pickup by **18:00**, at the end of the required kitchen-production window, 15:00–18:00 on the illustrative date **10 March 2027, UTC+05:30**. The input snapshots represent information supplied at 12:00 and 12:30 that day.
 

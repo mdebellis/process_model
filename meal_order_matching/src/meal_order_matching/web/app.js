@@ -432,7 +432,62 @@ function questionRound(question, selectedRound) {
   const named = question.match(/\brounds?\s*([123])\b/i);
   return named ? rounds[Number(named[1])-1] : selectedRound;
 }
-function turnText(turn, latest = false) {
+// Only these Markdown constructs create elements. All model content stays text.
+function answerBody(text) {
+  const body = document.createElement("section");
+  body.className = "chat-answer";
+  function child(parent, tag, value = "") {
+    const el = document.createElement(tag);
+    parent.append(el);
+    for (const part of value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)) {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4 ||
+          part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+        const bold = part.startsWith("**");
+        const span = document.createElement(bold ? "strong" : "code");
+        span.textContent = bold ? part.slice(2,-2) : part.slice(1,-1);
+        el.append(span);
+      } else el.append(part);
+    }
+    return el;
+  }
+  const cells = line => line.trim().replace(/^\||\|$/g,"").split("|").map(s => s.trim());
+  const lines = text.split(/\r?\n/);
+  let list;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    const item = line.match(/^([-*+]|\d+[.)])\s+(.+)/);
+    if (item) {
+      const tag = item[1].length === 1 ? "ul" : "ol";
+      if (list?.localName !== tag) {
+        list = child(body, tag);
+        if (tag === "ol") list.start = parseInt(item[1], 10);
+      }
+      child(list, "li", item[2]);
+      continue;
+    }
+    list = null;
+    if (!line) continue;
+    if (line.startsWith("```")) {
+      const start = ++i;
+      while (i < lines.length && lines[i].trim() !== "```") i++;
+      child(body, "pre").textContent = lines.slice(start, i).join("\n");
+    } else if (line.includes("|") && lines[i+1]?.includes("|") &&
+               cells(lines[i+1]).every(c => /^:?-+:?$/.test(c))) {
+      const table = child(child(body, "figure"), "table");
+      const header = child(child(table, "thead"), "tr");
+      for (const cell of cells(line)) child(header, "th", cell);
+      const rows = child(table, "tbody");
+      i++;
+      while (lines[i+1]?.includes("|")) {
+        const row = child(rows, "tr");
+        for (const cell of cells(lines[++i])) child(row, "td", cell);
+      }
+    } else if (/^#{1,6}\s/.test(line)) child(body, "h4", line.replace(/^#+\s+/, ""));
+    else child(body, "p", line);
+  }
+  return body;
+}
+function renderTurn(turn, latest = false) {
   const usage = turn.count == null ? `Limit ${turn.limit}` : `${turn.count} of ${turn.limit} iterations`;
   let answer = turn.answer;
   if (turn.limited) {
@@ -441,7 +496,13 @@ function turnText(turn, latest = false) {
       ? " Increase Max iterations and send again to continue with the available context."
       : " Try a narrower follow-up question.";
   }
-  return `${turn.question}\n\n${answer}\n\nGraphTalker · Round ${turn.round} · ${usage}`;
+  const entry = document.createElement("article");
+  const question = document.createElement("strong");
+  question.textContent = turn.question;
+  const footer = document.createElement("small");
+  footer.textContent = `GraphTalker · Round ${turn.round} · ${usage}`;
+  entry.append(question, answerBody(answer), footer);
+  return entry;
 }
 function paintChat() {
   const button = $('[data-action="send"]');
@@ -454,11 +515,12 @@ function paintChat() {
   const earlier = chat.turns.slice(0,-1);
   $("#earlier").hidden = !earlier.length;
   $("#earlier summary").textContent = `Earlier questions (${earlier.length})`;
-  $("#earlier div").textContent = earlier.map(turn => turnText(turn)).join("\n\n");
+  $("#earlier div").replaceChildren(...earlier.map(turn => renderTurn(turn)));
   $("#chat-status").textContent = chat.notice;
   $("#reply").classList.toggle("limited", Boolean(last?.limited && !busy));
-  $("#reply").textContent = busy ? `Waiting for GraphTalker… Up to ${chat.pending.limit} iterations.`
-    : last ? turnText(last, true) : "";
+  if (!last && !busy) $("#reply").replaceChildren();
+  else $("#reply").replaceChildren(busy ? `Waiting for GraphTalker… Up to ${chat.pending.limit} iterations.`
+    : renderTurn(last, true));
 }
 function newConversation() {
   if (chat.pending) return;

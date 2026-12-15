@@ -28,6 +28,16 @@ For a local demonstration the `ui` extra alone is enough. Keep the editable inst
 
 Open [http://127.0.0.1:5050/](http://127.0.0.1:5050/). Leave the terminal running and press **Ctrl+C** there to stop it. If port 5050 is busy, append `--port 5051` and use that port in the browser. Flask serves this single-user demo on loopback only.
 
+### One-command Windows launch with GraphTalker
+
+Once the local AllegroGraph repository and the [reader account](#optional-direct-graphtalker-questions) are configured, run this from the repository root in a new PowerShell session.
+
+```powershell
+.\Start-MealDemo.ps1
+```
+
+Enter the **AllegroGraph password for meal_demo_reader**. Open [the demo](http://127.0.0.1:5050/) when Flask starts. Press **Ctrl+C** in the terminal to stop it. The launcher uses the existing project virtual environment and regular AllegroGraph connection settings. It supplies the local HTTP protocol, the `meal_order_matching` repository and the separate reader credentials to the child process only. It does not save passwords or initialize the database. For a remote server or HTTPS use the manual steps below.
+
 ### Existing AllegroGraph repository
 
 Use the same host, port, user, password and optional catalog settings as the [matching CLI](../README.md#use-allegrograph). For the local HTTP server with the complete lifecycle example already loaded, run the following.
@@ -76,6 +86,8 @@ $env:GRAPH_TALKER_PASSWORD = $reader.GetNetworkCredential().Password
 ### Asking follow-up questions
 
 **Max iterations** starts at 25. Enter a whole number from 1 to 100 for the next question. This demo setting remains in effect as you move between rounds. The limit applies separately to each submission. Higher limits can use more Claude credit. The reply shows the iteration count when GraphTalker reports it.
+
+GraphTalker answers display headings, bold text, lists, code and simple tables. HTML stays literal.
 
 The first question opens a conversation. Subsequent questions in the same page can use previous queries and evidence, even after closing **Ask the graph** or changing rounds. Choose **Earlier questions** to review past exchanges. Use **New conversation** to clear the displayed history and send the next question with a fresh context. Separate tabs and page reloads start independently. The demo lets a conversation expire after ten minutes without a new question. If the session ends, include the relevant details in your next question.
 

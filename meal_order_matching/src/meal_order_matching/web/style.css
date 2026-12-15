@@ -344,3 +344,11 @@ hr{border:0;border-top:1px solid var(--line)}
   .split{padding-block:10px}
   .legend .hint{margin-left:0}
 }
+#reply article,#earlier article{white-space:normal;overflow-wrap:anywhere}
+#earlier article{margin-bottom:16px}
+.chat-answer{margin:10px 0}
+.chat-answer :is(p,h4,ul,ol,figure,pre){margin:8px 0}
+.chat-answer :is(ul,ol){padding-left:1.6em}
+.chat-answer :is(figure,pre){overflow:auto}
+.chat-answer table{white-space:normal;background:white}
+.chat-answer :is(td,th){padding:6px 9px;vertical-align:top}
