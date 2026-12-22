@@ -1,0 +1,154 @@
+:gruff-layout
+(:info nil)
+(:zoom-divisor 1)
+(:canvas-size 1440 744)
+(:scroll-position 0 0)
+(:root-node nil)
+(:triples
+ (("<https://in2use.com/process_model/Rasoi_Collective_Offer_V2>"
+   "<https://in2use.com/process_model/has_declared_capacity>"
+   "\"250\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Rasoi_Collective_Offer_V2>"
+   "<https://in2use.com/process_model/has_previous_version>"
+   "<https://in2use.com/process_model/Rasoi_Collective_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Rasoi_Collective_Offer_V2>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"225\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Udupi_Kitchen_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"360\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Spice_Garden_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"315\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_3>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_3>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_3>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Udupi_Kitchen_Offer_V1>"
+   "<https://in2use.com/process_model/has_declared_capacity>"
+   "\"400\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_2>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Udupi_Kitchen_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_2>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"343\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Spice_Garden_Offer_V1>"
+   "<https://in2use.com/process_model/has_declared_capacity>"
+   "\"350\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_2>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Spice_Garden_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_2>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"300\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Rasoi_Collective_Offer_V1>"
+   "<https://in2use.com/process_model/has_declared_capacity>"
+   "\"300\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_2>"
+   "<https://in2use.com/process_model/has_selected_offer>"
+   "<https://in2use.com/process_model/Rasoi_Collective_Offer_V1>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_2>"
+   "<https://in2use.com/process_model/has_quantity>"
+   "\"257\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_2>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_2>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_2>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_2>"
+   :default-graph nil)
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_2>"
+   "<https://in2use.com/process_model/has_documented_specification>"
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_2>"
+   :default-graph nil)))
+(:boxes
+ (("\"250\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (1002 685 33 22)
+   "<https://in2use.com/process_model/Rasoi_Collective_Offer_V2>")
+  ("\"225\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (1226 585 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3>")
+  ("<https://in2use.com/process_model/Rasoi_Collective_Offer_V2>"
+   (800 571 65 50))
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_3>"
+   (1021 564 90 64))
+  ("\"400\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (519 232 33 22)
+   "<https://in2use.com/process_model/Udupi_Kitchen_Offer_V1>")
+  ("\"360\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (918 435 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3>")
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_3>"
+   (1021 309 91 64))
+  ("\"350\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (889 173 33 22)
+   "<https://in2use.com/process_model/Spice_Garden_Offer_V1>")
+  ("\"315\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (1226 75 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3>")
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_3>"
+   (1025 47 82 78))
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_3>"
+   (1320 309 80 64))
+  ("\"343\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (490 435 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_2>")
+  ("<https://in2use.com/process_model/Udupi_Kitchen_Offer_V1>"
+   (677 316 86 50))
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Udupi_Round_2>"
+   (329 309 91 64))
+  ("\"300\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (182 75 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_2>")
+  ("<https://in2use.com/process_model/Spice_Garden_Offer_V1>"
+   (678 61 85 50))
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Spice_Garden_Round_2>"
+   (333 47 82 78))
+  ("\"300\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (406 685 33 22)
+   "<https://in2use.com/process_model/Rasoi_Collective_Offer_V1>")
+  ("\"257\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+   (182 585 33 22)
+   "<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_2>")
+  ("<https://in2use.com/process_model/Rasoi_Collective_Offer_V1>"
+   (576 571 65 50))
+  ("<https://in2use.com/process_model/Meal_Order_Assignment_Rasoi_Round_2>"
+   (329 564 90 64))
+  ("<https://in2use.com/process_model/Meal_Matching_Decision_Round_2>"
+   (40 309 80 64))))
