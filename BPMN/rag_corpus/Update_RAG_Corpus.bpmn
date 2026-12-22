@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="948ef41" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="948ef41" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:process id="Process_1fc6fna" name="RAG Corpus" isExecutable="true">
     <bpmn:startEvent id="Event_083pvoc" name="New Relevant Documents Discovered">
       <bpmn:outgoing>Flow_0e0xaud</bpmn:outgoing>
@@ -16,7 +16,7 @@
     <bpmn:sequenceFlow id="Flow_1oyms5c" sourceRef="Activity_0mf8j3z" targetRef="Activity_0z2dxor" />
     <bpmn:serviceTask id="Activity_0z2dxor" name="Extract text, remove duplicates, and create chunks">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="Use_Python_Libraries_For_Doc_Scraping" />
+        <zeebe:taskDefinition type="use_python_libraries_for_doc_scraping" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1oyms5c</bpmn:incoming>
       <bpmn:outgoing>Flow_11cmv85</bpmn:outgoing>
@@ -24,17 +24,23 @@
     <bpmn:sequenceFlow id="Flow_11cmv85" sourceRef="Activity_0z2dxor" targetRef="Activity_18od5p9" />
     <bpmn:serviceTask id="Activity_18od5p9" name="Perform post processing (create author objects, FTI links,...)">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="Use_Python_Libraries_For_Entity_Recognition" />
+        <zeebe:taskDefinition type="use_python_libraries_for_entity_recognition" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_11cmv85</bpmn:incoming>
       <bpmn:outgoing>Flow_1xs13l2</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_1xs13l2" sourceRef="Activity_18od5p9" targetRef="Activity_0o8d1x2" />
     <bpmn:serviceTask id="Activity_0o8d1x2" name="Run Materializer">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="run_materializer" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1xs13l2</bpmn:incoming>
       <bpmn:outgoing>Flow_0ustx5q</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_0sa7q0g" name="Generate Vectors">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="generate_vectors" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ustx5q</bpmn:incoming>
       <bpmn:outgoing>Flow_1vpx9lz</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -49,6 +55,9 @@
     </bpmn:userTask>
     <bpmn:sequenceFlow id="Flow_1h6tsuu" sourceRef="Activity_0keqfkw" targetRef="Activity_0ya5ojz" />
     <bpmn:serviceTask id="Activity_0keqfkw" name="Run Automated Tests">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="run_automated_tests" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1vpx9lz</bpmn:incoming>
       <bpmn:incoming>Flow_1ib2wvr</bpmn:incoming>
       <bpmn:outgoing>Flow_1h6tsuu</bpmn:outgoing>
@@ -56,14 +65,18 @@
     <bpmn:endEvent id="Event_0f8cr6k" name="Release New Corpus to Production">
       <bpmn:incoming>Flow_0hi8g7z</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:exclusiveGateway id="Gateway_0pn05kn" name="New Corpus Passes All Tests?">
+    <bpmn:exclusiveGateway id="Gateway_0pn05kn" name="Corpus Ready for Publication?">
       <bpmn:incoming>Flow_04s9dr2</bpmn:incoming>
       <bpmn:outgoing>Flow_0hi8g7z</bpmn:outgoing>
       <bpmn:outgoing>Flow_13ime28</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_04s9dr2" sourceRef="Activity_0ya5ojz" targetRef="Gateway_0pn05kn" />
-    <bpmn:sequenceFlow id="Flow_0hi8g7z" name="Yes" sourceRef="Gateway_0pn05kn" targetRef="Event_0f8cr6k" />
-    <bpmn:sequenceFlow id="Flow_13ime28" name="No" sourceRef="Gateway_0pn05kn" targetRef="Activity_10064n3" />
+    <bpmn:sequenceFlow id="Flow_0hi8g7z" name="Yes" sourceRef="Gateway_0pn05kn" targetRef="Event_0f8cr6k">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=tests_passed and publication_approved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_13ime28" name="No" sourceRef="Gateway_0pn05kn" targetRef="Activity_10064n3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(tests_passed and publication_approved)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0kcwdwi" sourceRef="Activity_10064n3" targetRef="Gateway_06qburr" />
     <bpmn:userTask id="Activity_10064n3" name="Repair Data Errors">
       <bpmn:extensionElements>
@@ -77,8 +90,12 @@
       <bpmn:outgoing>Flow_1ib2wvr</bpmn:outgoing>
       <bpmn:outgoing>Flow_1549ubu</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:sequenceFlow id="Flow_1ib2wvr" name="Yes" sourceRef="Gateway_06qburr" targetRef="Activity_0keqfkw" />
-    <bpmn:sequenceFlow id="Flow_1549ubu" name="No" sourceRef="Gateway_06qburr" targetRef="Activity_0mf8j3z" />
+    <bpmn:sequenceFlow id="Flow_1ib2wvr" name="Yes" sourceRef="Gateway_06qburr" targetRef="Activity_0keqfkw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=minor_errors</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1549ubu" name="No" sourceRef="Gateway_06qburr" targetRef="Activity_0mf8j3z">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(minor_errors)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1fc6fna">
