@@ -11,7 +11,7 @@
     },
     {
       "label": "Corrective Actions",
-      "type": "textfield",
+      "type": "textarea",
       "layout": {
         "row": "Row_14v8hxc",
         "columns": null
@@ -19,7 +19,10 @@
       "id": "Field_00gs5o7",
       "key": "corrective_actions",
       "description": "Describe the errors identified and the corrections made.",
-      "properties": {}
+      "properties": {},
+      "validate": {
+        "required": true
+      }
     },
     {
       "label": "Required Reprocessing",
@@ -40,7 +43,10 @@
       },
       "id": "Field_0fgx2er",
       "key": "repair_scope",
-      "description": "Select the processing required following the repairs."
+      "description": "Select the processing required following the repairs.",
+      "validate": {
+        "required": true
+      }
     },
     {
       "computeOn": "change",
