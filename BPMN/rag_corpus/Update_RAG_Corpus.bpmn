@@ -82,6 +82,7 @@
     <bpmn:userTask id="Activity_10064n3" name="Repair Data Errors">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Repair_Data_Errors_Form" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_13ime28</bpmn:incoming>
       <bpmn:outgoing>Flow_0kcwdwi</bpmn:outgoing>
