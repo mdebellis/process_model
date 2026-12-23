@@ -15,8 +15,22 @@ class CorpusTest(unittest.TestCase):
     def test_model_contract(self):
         model = ET.parse(stub.HERE / "Update_RAG_Corpus.bpmn").find("{*}process")
         self.assertEqual(model.get("id"), stub.PROCESS_ID)
-        self.assertEqual({x.get("type") for x in model.iterfind(".//{*}taskDefinition")},
-                         set(stub.HANDLERS))
+        expected = set(stub.HANDLERS)
+        start = model.find("{*}startEvent").get("id")
+        select = model.find("{*}userTask[@name='Select and Approve Documents']").get("id")
+        edges = [(f.get("sourceRef"), f.get("targetRef")) for f in model.findall("{*}sequenceFlow")]
+        first, = [b for a, b in edges if a == start]
+        if first == select:
+            # Original BPMN is still supported via the Python launcher.
+            expected.remove(stub.INITIALIZE)
+        else:
+            init = model.find(f"{{*}}serviceTask[@id='{first}']")
+            self.assertIsNotNone(init)
+            self.assertEqual(init.find(".//{*}taskDefinition").get("type"), stub.INITIALIZE)
+            self.assertEqual([a for a, b in edges if b == first], [start])
+            self.assertEqual([b for a, b in edges if a == first], [select])
+        self.assertCountEqual([x.get("type") for x in model.iterfind(".//{*}taskDefinition")],
+                              expected)
         forms = {}
         for name in ["Select_Documents", "Review_Evaluation", "Repair_Data_Errors"]:
             form = json.loads((stub.HERE / (name + ".form")).read_text(encoding="utf-8"))
@@ -36,6 +50,28 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(options["valuesKey"], "candidate_documents")
         self.assertEqual(fields["selection_comments"]["type"], "textarea")
         self.assertTrue(all(d["label"] for d in self.v[options["valuesKey"]]))
+
+    @patch("rag_stubs.post")
+    def test_play_without_variables(self, post):
+        stub.handle(dict(jobKey="123", processDefinitionId=stub.PROCESS_ID,
+                         type=stub.INITIALIZE, variables={}, processInstanceKey="456"))
+        post.assert_called_once_with("jobs/123/completion", {"variables": stub.inputs("pass")})
+
+    def test_launcher_inputs_preserved(self):
+        for scenario in stub.SCENARIOS:
+            v = stub.inputs(scenario)
+            self.assertEqual(stub.initialize_corpus_update(v), {})
+            partial = {"test_scenario": scenario}
+            partial.update(stub.initialize_corpus_update(partial))
+            self.assertEqual(partial, v)
+
+    @patch("rag_stubs.post")
+    def test_initializer_guard(self, post):
+        for process, v in [("other", {}), (stub.PROCESS_ID, {"rag_stub": False})]:
+            with self.assertRaises(RuntimeError):
+                stub.handle(dict(jobKey="123", processDefinitionId=process,
+                                 type=stub.INITIALIZE, variables=v))
+        post.assert_not_called()
 
     def test_pass(self):
         for handler in stub.HANDLERS.values():
