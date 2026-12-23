@@ -4,6 +4,8 @@ Deploy the three .form files and then Update_RAG_Corpus.bpmn in Desktop
 Modeler to c8run (local). In separate terminals in this directory run
     python rag_stubs.py work
     python rag_stubs.py start minor
+With initialize_corpus_update after the start event, Desktop Modeler Play
+can replace the start command for a pass run. Keep the worker running.
 Use Tasklist for human steps. Watch the worker console for simulated results.
 Stop the worker with Ctrl+C. To resume polling use work, not start (which
 creates a new instance). Run python -m unittest -v test_rag_stubs offline.
@@ -35,6 +37,17 @@ def inputs(scenario):
     if not ids or len(set(ids)) != len(ids) or not all(ids):
         raise ValueError("Expected unique, nonempty candidate IDs")
     return dict(data, rag_stub=True, test_scenario=scenario, evaluation_round=0)
+
+
+INITIALIZE = "initialize_corpus_update"
+
+
+def initialize_corpus_update(v):
+    """Supply defaults for Play and keep any explicit launcher inputs."""
+    scenario = v.get("test_scenario", "pass")
+    if scenario not in SCENARIOS:
+        raise ValueError("Unknown test scenario")
+    return {k: value for k, value in inputs(scenario).items() if k not in v}
 
 
 def scrape(v):
@@ -81,6 +94,7 @@ def evaluate(v):
 
 
 HANDLERS = {
+    INITIALIZE: initialize_corpus_update,
     "use_python_libraries_for_doc_scraping": scrape,
     "use_python_libraries_for_entity_recognition": recognize,
     "run_materializer": materialize,
@@ -105,7 +119,9 @@ def post(path, payload):
 
 def handle(job):
     key, kind, v = job["jobKey"], job["type"], job["variables"]
-    if job["processDefinitionId"] != PROCESS_ID or v.get("rag_stub") is not True:
+    # Only the initialization task may opt an unmarked Play instance into the demo.
+    bootstrap = kind == INITIALIZE and "rag_stub" not in v
+    if job["processDefinitionId"] != PROCESS_ID or (not bootstrap and v.get("rag_stub") is not True):
         raise RuntimeError(f"Unrelated job {key}. Leaving its lease to expire.")
     prefix = f"jobs/{key}/"
     print(job["processInstanceKey"], kind, flush=True)
@@ -118,7 +134,7 @@ def handle(job):
         return
     try:
         output = HANDLERS[kind](v)
-    except (KeyError, ValueError, TypeError) as error:
+    except (KeyError, ValueError, TypeError, OSError) as error:
         post(prefix + "failure", {"retries": 0, "errorMessage": str(error)})
         raise
     post(prefix + "completion", {"variables": output})
@@ -128,7 +144,7 @@ def handle(job):
 
 
 def work():
-    print("Polling local Camunda for five RAG job types. Ctrl+C stops polling.")
+    print(f"Polling local Camunda for {len(HANDLERS)} RAG job types. Ctrl+C stops polling.")
     while True:
         for kind in HANDLERS:
             result = post("jobs/activation", {
