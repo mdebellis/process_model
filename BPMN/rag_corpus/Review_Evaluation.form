@@ -1,5 +1,26 @@
 {
-  "components": [],
+  "components": [
+    {
+      "text": "## Review Corpus Evaluation Results\n\nReview the automated test results for the proposed\nClimate Obstruction Graph RAG corpus.\n\nDetermine whether the new corpus is suitable for\npublication. Record any concerns or corrective\nactions in the comments field below.",
+      "type": "text",
+      "layout": {
+        "row": "Row_0iptc7x",
+        "columns": null
+      },
+      "id": "Field_1eyjsjg"
+    },
+    {
+      "label": "Approve publication of the new corpus",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1a34ppy",
+        "columns": null
+      },
+      "id": "Field_0q3mwyv",
+      "key": "publication_approved",
+      "description": "Select to authorize publication of this corpus."
+    }
+  ],
   "type": "default",
   "id": "Review_Evaluation_Form",
   "executionPlatform": "Camunda Cloud",
