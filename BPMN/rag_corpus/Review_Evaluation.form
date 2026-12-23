@@ -19,6 +19,17 @@
       "id": "Field_0q3mwyv",
       "key": "publication_approved",
       "description": "Select to authorize publication of this corpus."
+    },
+    {
+      "label": "Reviewer Comments",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0q0umti",
+        "columns": null
+      },
+      "id": "Field_1ip7b6u",
+      "key": "review_comments",
+      "description": "Describe any problems, recommendations or reasons for rejecting publication."
     }
   ],
   "type": "default",

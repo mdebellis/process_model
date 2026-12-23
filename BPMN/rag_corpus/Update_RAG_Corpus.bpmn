@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="948ef41" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:process id="Process_1fc6fna" name="RAG Corpus" isExecutable="true">
     <bpmn:startEvent id="Event_083pvoc" name="New Relevant Documents Discovered">
       <bpmn:outgoing>Flow_0e0xaud</bpmn:outgoing>
@@ -49,6 +49,7 @@
     <bpmn:userTask id="Activity_0ya5ojz" name="Review evaluation results and approve publication">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Review_Evaluation_Form" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1h6tsuu</bpmn:incoming>
       <bpmn:outgoing>Flow_04s9dr2</bpmn:outgoing>
@@ -156,14 +157,6 @@
         <di:waypoint x="218" y="140" />
         <di:waypoint x="290" y="140" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1549ubu_di" bpmnElement="Flow_1549ubu">
-        <di:waypoint x="1075" y="310" />
-        <di:waypoint x="340" y="310" />
-        <di:waypoint x="340" y="180" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="700" y="292" width="15" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1oyms5c_di" bpmnElement="Flow_1oyms5c">
         <di:waypoint x="390" y="140" />
         <di:waypoint x="440" y="140" />
@@ -192,13 +185,6 @@
         <di:waypoint x="1320" y="140" />
         <di:waypoint x="1415" y="140" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1ib2wvr_di" bpmnElement="Flow_1ib2wvr">
-        <di:waypoint x="1100" y="285" />
-        <di:waypoint x="1100" y="180" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1106" y="230" width="18" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0hi8g7z_di" bpmnElement="Flow_0hi8g7z">
         <di:waypoint x="1465" y="140" />
         <di:waypoint x="1562" y="140" />
@@ -216,6 +202,21 @@
       <bpmndi:BPMNEdge id="Flow_0kcwdwi_di" bpmnElement="Flow_0kcwdwi">
         <di:waypoint x="1390" y="310" />
         <di:waypoint x="1125" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ib2wvr_di" bpmnElement="Flow_1ib2wvr">
+        <di:waypoint x="1100" y="285" />
+        <di:waypoint x="1100" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1106" y="230" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1549ubu_di" bpmnElement="Flow_1549ubu">
+        <di:waypoint x="1075" y="310" />
+        <di:waypoint x="340" y="310" />
+        <di:waypoint x="340" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="700" y="292" width="15" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
