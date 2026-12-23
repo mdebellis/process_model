@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "text": "## Repair Corpus Data Errors\n\nReview the errors identified during automated testing\nand publication review.\n\nPerform the necessary corrections and determine\nwhich processing activities must be repeated.\n\nRecord the cause of the errors and the corrective\nactions taken.",
+      "type": "text",
+      "layout": {
+        "row": "Row_0oadbx3",
+        "columns": null
+      },
+      "id": "Field_1ifu67f"
+    },
+    {
+      "label": "Corrective Actions",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_14v8hxc",
+        "columns": null
+      },
+      "id": "Field_00gs5o7",
+      "key": "corrective_actions",
+      "description": "Describe the errors identified and the corrections made.",
+      "properties": {}
+    },
+    {
+      "label": "Required Reprocessing",
+      "values": [
+        {
+          "label": "Minor errors — Repeat automated tests only",
+          "value": "minor"
+        },
+        {
+          "label": "Major errors — Repeat document selection and processing",
+          "value": "major"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1jkii2f",
+        "columns": null
+      },
+      "id": "Field_0fgx2er",
+      "key": "repair_scope",
+      "description": "Select the processing required following the repairs."
+    },
+    {
+      "computeOn": "change",
+      "type": "expression",
+      "layout": {
+        "row": "Row_1iqg9y2",
+        "columns": null
+      },
+      "id": "Field_0v4cqxo",
+      "key": "minor_errors",
+      "expression": "=repair_scope = \"minor\""
+    },
+    {
+      "text": "### Additional processing required\n\nThe document selection and approval process will be repeated. Existing chunks, inferred statements and embeddings may need to be regenerated.",
+      "type": "text",
+      "layout": {
+        "row": "Row_1mq7xq8",
+        "columns": null
+      },
+      "id": "Field_1azgc20",
+      "conditional": {
+        "hide": "=repair_scope != \"major\""
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Repair_Data_Errors_Form",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}
