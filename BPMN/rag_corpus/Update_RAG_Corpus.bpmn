@@ -8,6 +8,7 @@
     <bpmn:userTask id="Activity_0mf8j3z" name="Select and Approve Documents">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Select_Documents_Form" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0e0xaud</bpmn:incoming>
       <bpmn:incoming>Flow_1549ubu</bpmn:incoming>

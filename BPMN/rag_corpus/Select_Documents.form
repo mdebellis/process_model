@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "text": "## Select and Approve Documents\n\nReview the candidate documents identified for inclusion in the Climate Obstruction Graph RAG corpus.\n\nSelect all documents that are relevant to the research objectives and meet the corpus quality requirements.\n\nDocuments that are not selected will be excluded from this update.",
+      "type": "text",
+      "layout": {
+        "row": "Row_1z0fjhs",
+        "columns": null
+      },
+      "id": "Field_04kw1jk"
+    },
+    {
+      "label": "Candidate Documents",
+      "type": "checklist",
+      "layout": {
+        "row": "Row_1u7xx8h",
+        "columns": null
+      },
+      "id": "Field_0fxfxl3",
+      "key": "approved_documents",
+      "description": "Select one or more documents for inclusion in the corpus.",
+      "valuesKey": "candidate_documents",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Selection Comments",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1rcyjvv",
+        "columns": null
+      },
+      "id": "Field_1qhi1m8",
+      "key": "selection_comments",
+      "description": "Explain any exclusions, potential duplicates or other selection considerations."
+    }
+  ],
+  "type": "default",
+  "id": "Select_Documents_Form",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}
